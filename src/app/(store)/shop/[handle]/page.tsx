@@ -11,7 +11,7 @@ import { ORDER_QUESTIONS } from '@/lib/growth-content';
 import { SITE_URL } from '@/lib/site';
 import { productSchema } from '@/lib/product-schema';
 import { formatDeliveryDate } from '@/lib/delivery';
-import { DIWALI_HANDLES, DISPLAY_NAMES, REAL_PUMPKIN_HANDLES, seasonalDeliveryRange, TORAN_HANDLE } from '@/lib/seasonal';
+import { REAL_PUMPKIN_HANDLES, seasonalDeliveryRange } from '@/lib/seasonal';
 import { getCatalog } from '@/lib/shopify/catalog';
 import { isHamperProduct } from '@/lib/hamper-products';
 import '@/styles/shop.css';
@@ -20,7 +20,7 @@ export const revalidate = 300;
 
 async function findProduct(handle: string) {
   const { products } = await getCatalog();
-  // Hamper items are sold only through the hamper builder: no product page of their own.
+  // The retired hamper pieces (cc-<code>) have no product page.
   return products.find((product) => product.id === handle && !isHamperProduct(product.id));
 }
 
@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/shop/[handle]'>): Promise<Metadata> {
   const product = await findProduct((await params).handle);
   if (!product) return {};
-  const title = DISPLAY_NAMES[product.id]?.en ?? product.name;
+  const title = product.name;
   const description = product.answerSummary || product.description || `${product.name} from Maison Botanique, Dubai.`;
   return {
     title,
@@ -113,16 +113,11 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
   const product = await findProduct((await params).handle);
   if (!product) notFound();
   const range = seasonalDeliveryRange(product.id);
-  const diwali = DIWALI_HANDLES.includes(product.id);
   const faqs = FAQS_BY_PRODUCT[product.id];
   const details = [...DETAILS, ...(faqs ?? []).map((faq) => ({ title: faq.question, body: faq.answer }))].map((item, index) => {
     if (index === 0 && range) return { ...item, body: {
       en: `This seasonal piece is delivered ${formatDeliveryDate(range.from, false)} – ${formatDeliveryDate(range.to, false)}. Choose a three-hour window for your order; delivery fees appear at checkout.`,
       ar: `يتوفر توصيل هذا المنتج الموسمي من ${formatDeliveryDate(range.from, true)} إلى ${formatDeliveryDate(range.to, true)}. اختر فترة توصيل من ثلاث ساعات لطلبك؛ وتظهر الرسوم عند الدفع.`,
-    } };
-    if (index === 1 && product.id === TORAN_HANDLE) return { ...item, body: {
-      en: 'Fresh marigolds naturally vary a little in shade and fullness from the photograph.',
-      ar: 'تختلف أزهار القطيفة الطازجة طبيعياً قليلاً في اللون والكثافة عما يظهر في الصورة.',
     } };
     if (index === 1 && REAL_PUMPKIN_HANDLES.includes(product.id)) return { ...item, body: {
       en: 'The pumpkin is real and natural, so its shape and shade vary slightly from the photograph. Flowers are natural and seasonal; if a stem is not at its best, we replace it with one of equal quality.',
@@ -132,10 +127,7 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
       en: 'Keep it in a cool place away from direct sun and air-conditioning vents. The pumpkin is compostable: once it starts to soften, remove the flowers and liner and compost the pumpkin.',
       ar: 'ضعها في مكان بارد بعيداً عن الشمس المباشرة وفتحات التكييف. اليقطينة قابلة للتحلل: عندما تبدأ بالليونة، أزل الزهور والبطانة وضع اليقطينة في السماد.',
     } };
-    if (index === 2 && range) return { ...item, body: product.id === TORAN_HANDLE ? {
-      en: 'Keep the fresh toran in a cool, shaded place until you hang it. Avoid direct sun and heat.',
-      ar: 'احفظ إكليل القطيفة الطازج في مكان بارد ومظلل حتى تعلّقه، بعيداً عن الشمس المباشرة والحرارة.',
-    } : {
+    if (index === 2 && range) return { ...item, body: {
       en: 'Keep the arrangement in a cool place away from direct sun and air-conditioning vents. Handle the vessel and flowers gently.',
       ar: 'ضع التنسيق في مكان بارد بعيداً عن الشمس المباشرة وفتحات التكييف، وتعامل مع الوعاء والزهور برفق.',
     } };
@@ -144,12 +136,12 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema({ ...product, name: DISPLAY_NAMES[product.id]?.en ?? product.name }, SITE_URL, faqs?.map((faq) => ({ question: faq.question.en, answer: faq.answer.en })))).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema(product, SITE_URL, faqs?.map((faq) => ({ question: faq.question.en, answer: faq.answer.en })))).replace(/</g, '\\u003c') }} />
       <div className="section section--top product-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/shop"><T en="Shop" ar="المتجر" /></Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page"><T en={DISPLAY_NAMES[product.id]?.en ?? product.name} ar={DISPLAY_NAMES[product.id]?.ar ?? product.nameAr} /></span>
+          <span aria-current="page"><T en={product.name} ar={product.nameAr} /></span>
         </nav>
         <div className="product-layout">
           <div className="product-gallery" style={{ backgroundColor: product.bg }}>
@@ -173,23 +165,11 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
         <OrderQuestions questions={ORDER_QUESTIONS.filter(({ question }) => ['Can I include a handwritten card?', 'Which size is in the photograph?'].includes(question.en))} />
       </div>
       <section className="section section--sand" aria-labelledby="related-title">
-        {diwali ? (
-          <>
-            <SectionHeading id="related-title"
-              eyebrow={{ en: 'You may also love', ar: 'قد يعجبك أيضاً' }}
-              title={{ en: 'More for Diwali.', ar: 'المزيد لديوالي.' }}
-              link={{ href: '/diwali', label: { en: 'See the Diwali Edition', ar: 'إصدار ديوالي' } }} />
-            <CatalogRail exclude={product.id} handles={DIWALI_HANDLES} listId="related_diwali" label={{ en: 'More for Diwali', ar: 'المزيد لديوالي' }} />
-          </>
-        ) : (
-          <>
-            <SectionHeading id="related-title"
-              eyebrow={{ en: 'You may also love', ar: 'قد يعجبك أيضاً' }}
-              title={{ en: 'More from the edit.', ar: 'المزيد من المختارات.' }}
-              link={{ href: '/shop', label: { en: 'Shop the collection', ar: 'تسوّق المجموعة' } }} />
-            <CatalogRail exclude={product.id} limit={8} listId="related" label={{ en: 'More from the edit', ar: 'المزيد من المختارات' }} />
-          </>
-        )}
+        <SectionHeading id="related-title"
+          eyebrow={{ en: 'You may also love', ar: 'قد يعجبك أيضاً' }}
+          title={{ en: 'More from the edit.', ar: 'المزيد من المختارات.' }}
+          link={{ href: '/shop', label: { en: 'Shop the collection', ar: 'تسوّق المجموعة' } }} />
+        <CatalogRail exclude={product.id} limit={8} listId="related" label={{ en: 'More from the edit', ar: 'المزيد من المختارات' }} />
       </section>
     </>
   );

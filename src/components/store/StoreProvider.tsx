@@ -19,10 +19,8 @@ interface StoreValue {
   setLocale: (locale: Locale) => void;
   /** Picks the English or Arabic string for the current locale. */
   t: <T,>(en: T, ar: T) => T;
-  /** The shop's products. The partner's hamper items (cc-<code>) are left out: they are sold only through the hamper builder. */
+  /** The shop's products. The partner's hamper items (cc-<code>) are left out: they are no longer sold. */
   products: Product[];
-  /** The hamper items, for the hamper builder. */
-  hamperProducts: Product[];
   collections: Collection[];
   live: boolean;
   cart: ShopCart;
@@ -122,7 +120,6 @@ export default function StoreProvider({ catalog: cards, children }: { catalog: B
     setLocale,
     t: (en, ar) => (locale === 'ar' ? ar : en),
     products: catalog.products.filter((product) => !isHamperProduct(product.id)),
-    hamperProducts: catalog.products.filter((product) => isHamperProduct(product.id)),
     collections: catalog.collections,
     live: catalog.source === 'shopify',
     cart,

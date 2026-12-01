@@ -86,8 +86,6 @@ test('delivery fee wording matches the owner rule everywhere it appears (AED 35 
     'src/components/store/SiteFooter.tsx', 'src/components/store/Residences.tsx',
     'src/app/(store)/delivery/page.tsx', 'src/app/(store)/faq/page.tsx'
   ];
-  // The Diwali page and product pages read the fee from DELIVERY_FEES through this component.
-  assert.match(readFileSync(new URL('src/components/store/DiwaliEdition.tsx', root), 'utf8'), /<DeliveryFeeLine/);
   for (const file of files) {
     const text = readFileSync(new URL(file, root), 'utf8');
     assert.match(text, /AED 35 in Dubai/, `${file}: English Dubai fee`);
@@ -101,9 +99,7 @@ test('delivery fee wording matches the owner rule everywhere it appears (AED 35 
   assert.deepEqual(other, []);
 });
 
-test('Diwali product pages: toran display name and one shared Dubai delivery fee', async () => {
-  // seasonal.ts imports JSON, which the test loader cannot resolve, so check its source.
-  assert.match(readFileSync(new URL('src/lib/seasonal.ts', root), 'utf8'), /\[TORAN_HANDLE\]: \{ en: 'Fresh marigold door garland \(toran\)', ar: '[^']+' \}/);
+test('one shared Dubai delivery fee', async () => {
   const { DELIVERY_FEES } = await import('../src/lib/site.ts');
   assert.equal(DELIVERY_FEES.dubai, 35);
 });

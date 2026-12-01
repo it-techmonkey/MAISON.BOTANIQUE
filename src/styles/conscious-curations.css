@@ -1,0 +1,26 @@
+/* Conscious Curations page and the co-brand lockup: Maison paper and ink, no green fills. */
+.cc { padding-top: calc(var(--chrome) + clamp(24px, 4vw, 48px)); }
+.cc .page-hero { margin-bottom: clamp(24px, 3vw, 40px); }
+.cc .page-hero h1 { font-size: clamp(36px, 4.6vw, 68px); line-height: .98; }
+.cc .page-hero--image .page-hero__media { height: 340px; aspect-ratio: auto; width: 100%; }
+.cobrand { display: flex; flex-wrap: nowrap; align-items: center; gap: clamp(10px, 3vw, 22px); margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.cobrand .logo strong { font-size: clamp(17px, 5.4vw, 28px); }
+.cobrand .logo span { font-size: clamp(8px, 2.2vw, 10px); }
+.cobrand img { display: block; flex: none; width: clamp(88px, 26vw, 132px); height: auto; }
+.cobrand + p { margin-top: 20px; }
+.cobrand__x { color: var(--muted); font: 300 clamp(20px, 5vw, 30px)/1 var(--font-display); }
+.cc-pillars { margin-bottom: 0; }
+.cc-pillars ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+.cc-pillars li { padding: 22px 22px 0 0; }
+.cc-pillars li + li { padding-inline-start: 22px; border-inline-start: 1px solid var(--line); }
+.cc-pillars h2 { font-size: 28px; }
+.cc-pillars p { margin: 10px 0 0; color: var(--muted); font-size: var(--fs-body); line-height: 1.5; }
+@media (max-width: 900px) {
+  .cc-pillars ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cc-pillars li { padding-bottom: 24px; }
+  .cc-pillars li:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
+}
+@media (max-width: 420px) {
+  .cc-pillars ul { grid-template-columns: minmax(0, 1fr); }
+  .cc-pillars li, .cc-pillars li + li { padding-inline: 0; border-inline-start: 0; border-bottom: 1px solid var(--line); }
+}

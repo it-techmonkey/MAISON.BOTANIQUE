@@ -13,7 +13,7 @@ import {
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
 import { SITE_URL } from '@/lib/site';
-import { deliveryRangeFor, REAL_PUMPKIN_HANDLES, TORAN_HANDLE } from '@/lib/seasonal';
+import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
 import type { Product, ProductSize } from '@/lib/types';
@@ -31,15 +31,13 @@ const copy = {
     close: 'Close', bag: 'Your bag', bagEmpty: 'Your bag is waiting for a little beauty.',
     bagEmptyDetail: 'Explore the collection and add a flower moment.',
     backToShop: 'Explore the collection',
-    length: 'Length', shorter: 'Shorter', longer: 'Longer', aboutCm: (cm: number) => `about ${cm} cm`,
-    lengthCustom: 'Longer than 8 ft, or a special shape?', lengthCta: 'Message us', customSize: 'custom length',
     addNote: 'Add a gift note', quickAdd: 'Add', quickAdded: 'Added',
     presentation: 'Size', giftNote: 'Gift note', notePlaceholder: 'Your message, if you wish…',
     date: 'When should it arrive?',
     dateHint: 'Book today or up to 60 days ahead. One delivery date and time for the whole order.',
     seasonalDateHint: 'Choose one delivery day and time within these dates for the whole order.',
     seasonalWindow: 'Seasonal delivery',
-    range_conflict: 'Halloween and Diwali gifts need separate orders. Remove one to choose a delivery date.',
+    range_conflict: 'Seasonal gifts with different delivery dates need separate orders. Remove one to choose a delivery date.',
     range_closed: 'Ordering for this seasonal delivery window has ended.',
     orderSeparately: 'Place a separate order',
     windowLegend: 'Time', nightNote: 'Need 9pm – 12am? Order on WhatsApp', missing_date: 'Choose a delivery day and time to continue.', missing_slot: 'Choose a delivery time to continue.',
@@ -70,8 +68,6 @@ const copy = {
     close: 'إغلاق', bag: 'حقيبتك', bagEmpty: 'حقيبتك تنتظر لمسة من الجمال.',
     bagEmptyDetail: 'تصفّح المجموعة وأضف لحظة من الزهور.',
     backToShop: 'تصفّح المجموعة',
-    length: 'الطول', shorter: 'أقصر', longer: 'أطول', aboutCm: (cm: number) => `حوالي ${cm} سم`,
-    lengthCustom: 'أطول من 8 أقدام أو شكل خاص؟', lengthCta: 'راسلونا', customSize: 'طول مخصص',
     addNote: 'أضيفوا رسالة إهداء', quickAdd: 'أضف', quickAdded: 'تمت الإضافة',
     presentation: 'الحجم', giftNote: 'رسالة الإهداء', notePlaceholder: 'رسالتك إن رغبت…',
     date: 'متى تريد أن تصل؟',
@@ -177,10 +173,8 @@ function CardPreview({ message, signedAs, anonymous, t }: { message: string; sig
   );
 }
 
-/** Priced by length: every size is named like "4 ft" (the Marigold Toran). */
-const isLadder = (product: Product) => product.sizes.length > 2 && product.sizes.every((size) => /^\d+ ft$/.test(size.name));
-/** The size a one-tap add uses: 4 ft for length products, otherwise the first one in stock. */
-const defaultSize = (product: Product) => (isLadder(product) ? product.sizes.find((size) => size.available && size.name === '4 ft') : undefined) ?? product.sizes.find((size) => size.available);
+/** The size a one-tap add uses: the first one in stock. */
+const defaultSize = (product: Product) => product.sizes.find((size) => size.available);
 
 /** Size, card and personalisation for one product. Used by the quick-add sheet and the product page. */
 export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickAdd, compact = false }: {
@@ -199,8 +193,6 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
   const [delivery, setDelivery] = useState<Partial<DeliverySchedule>>(cart.delivery ?? {});
   useEffect(() => { if (cart.delivery) setDelivery(cart.delivery); }, [cart.delivery]);
   const firstAvailable = product.sizes.find((size) => size.available) ?? product.sizes[0];
-  // A product priced by length ("2 ft", "4 ft"...) gets a stepper; 4 ft is what shoppers buy most.
-  const ladder = isLadder(product);
   const [sizeId, setSizeId] = useState(defaultSize(product)?.id ?? firstAvailable.id);
   const [added, setAdded] = useState<Record<string, boolean>>({});
   const [note, setNote] = useState('');
@@ -214,7 +206,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
   const customMissing = Boolean(field) && !custom.trim();
   const number = product.no ? `N° ${String(product.no).padStart(3, '0')}` : '';
   const name = ar ? product.nameAr : product.name;
-  // A Diwali pre-order in the bag (or this product) limits the whole order to its delivery dates.
+  // A seasonal pre-order in the bag (or this product) limits the whole order to its delivery dates.
   const range = deliveryRangeFor([...cart.lines.map((line) => line.handle), product.id]);
   const seasonalProblem = nowDubai ? rangeProblem(range, nowDubai) : null;
   const unavailableSeasonal = seasonalProblem === 'range_conflict' || seasonalProblem === 'range_closed';
@@ -231,9 +223,6 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     const size = product.sizes.find((item) => item.id === id);
     if (size) trackProductSizeSelected(product, size);
   };
-  const at = product.sizes.findIndex((size) => size.id === chosen.id);
-  const stepTo = (direction: -1 | 1) => { const next = product.sizes[at + direction]; if (next?.available) chooseSize(next.id); };
-  const customLink = ladder ? whatsappLink(whatsappMessage.product(ar, { name, size: t.customSize, url: `${SITE_URL}/shop/${product.id}` })) : null;
   const reportNote = () => {
     if (noteReported.current || !note.trim()) return;
     noteReported.current = true;
@@ -261,22 +250,8 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
         </>}
 
         <fieldset className="qa-section">
-          <legend className="qa-legend"><span>{ladder ? t.length : t.presentation}</span><em>{ladder ? '' : product.sizes.length > 1 ? t.pictured(ar ? product.sizes[0].nameAr : product.sizes[0].name) : t.asPictured}</em></legend>
-          {ladder ? <div className="qa-stepper">
-            <div className="qa-stepper-row" role="group" aria-label={t.length}>
-              <button type="button" onClick={() => stepTo(-1)} disabled={!product.sizes[at - 1]?.available} aria-label={t.shorter}>−</button>
-              <output aria-live="polite"><strong>{ar ? chosen.nameAr : chosen.name}</strong></output>
-              <button type="button" onClick={() => stepTo(1)} disabled={!product.sizes[at + 1]?.available} aria-label={t.longer}>+</button>
-            </div>
-            <div className="qa-stepper-bar" aria-hidden="true"><i style={{ width: `${((at + 1) / product.sizes.length) * 100}%` }} /></div>
-            <p className="qa-stepper-hint">{ar ? chosen.detailAr : chosen.detail} · {t.aboutCm(Math.round(parseInt(chosen.name, 10) * 3.048) * 10)}</p>
-            <p className="qa-stepper-price qa-size-price">
-              <Money amount={chosen.price} ar={ar} whole />
-              {chosen.compareAtPrice && <s aria-label={`${t.was} ${formatAED(chosen.compareAtPrice, ar)}`}><Money amount={chosen.compareAtPrice} ar={ar} whole /></s>}
-              <SaleTag price={chosen.price} compareAtPrice={chosen.compareAtPrice} />
-            </p>
-            {customLink && <p className="qa-length-custom">{t.lengthCustom} <a href={customLink} target="_blank" rel="noopener noreferrer">{t.lengthCta}</a></p>}
-          </div> : <div className="qa-sizes">{product.sizes.map((size, index) => (
+          <legend className="qa-legend"><span>{t.presentation}</span><em>{product.sizes.length > 1 ? t.pictured(ar ? product.sizes[0].nameAr : product.sizes[0].name) : t.asPictured}</em></legend>
+          <div className="qa-sizes">{product.sizes.map((size, index) => (
             <label key={size.id} className={`qa-size${size.id === sizeId ? ' is-selected' : ''}${size.available ? '' : ' is-unavailable'}`}>
               <input type="radio" name={`qa-size-${product.id}`} value={size.id} checked={size.id === sizeId} disabled={!size.available} onChange={() => chooseSize(size.id)} />
               <span className="qa-size-name"><strong>{ar ? size.nameAr : size.name}</strong>{(ar ? size.detailAr : size.detail) && <em>{ar ? size.detailAr : size.detail}</em>}</span>
@@ -287,7 +262,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
                 {size.available && <SaleTag price={size.price} compareAtPrice={size.compareAtPrice} />}
               </span>
             </label>
-          ))}</div>}
+          ))}</div>
           {field && <div className="qa-custom">
             <label htmlFor={`qa-custom-${product.id}`}>{field.kind === 'letter' ? t.letterLabel : field.kind === 'age' ? t.ageLabel : field.label}</label>
             <input id={`qa-custom-${product.id}`} value={custom} maxLength={field.kind === 'letter' ? 1 : field.kind === 'age' ? 3 : 24}
@@ -311,7 +286,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
         </section>
 
         <ul className="qa-promises" aria-label={ar ? 'وعودنا' : 'Our promises'}>
-          {PROMISES.filter((item) => product.id !== TORAN_HANDLE || item.text.en !== 'Same-day delivery in the UAE').map((item) => <li key={item.text.en}>{item.icon}<span>{ar ? item.text.ar : item.text.en}</span></li>)}
+          {PROMISES.map((item) => <li key={item.text.en}>{item.icon}<span>{ar ? item.text.ar : item.text.en}</span></li>)}
         </ul>
         {related.length > 0 && onOpen && <section className="qa-related" aria-labelledby={`qa-related-title-${product.id}`}>
           <h3 id={`qa-related-title-${product.id}`} className="qa-included">{t.alsoLike}</h3>
