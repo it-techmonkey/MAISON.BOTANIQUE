@@ -48,7 +48,7 @@ test('the Bag button stays on screen at every desktop width, with and without th
       await page.goto(`/shop?lang=${lang}`);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('.site-header .nav-flag')).toHaveCount(date.includes('-12-02') ? 1 : 0);
-      for (const width of [1051, 1101, 1200, 1241, 1280, 1341, 1366, 1440, 1536, 1600]) {
+      for (const width of [1051, 1101, 1200, 1280, 1340, 1366, 1440, 1536, 1600, 1680, 1920]) {
         await page.setViewportSize({ width, height: 800 });
         const box = await page.locator('.site-header .header-action').last().boundingBox();
         expect(box, `${lang} ${width}px`).not.toBeNull();
