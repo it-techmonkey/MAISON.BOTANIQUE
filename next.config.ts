@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Same flag boxes; temporary, so /flag-day can return next November.
+      { source: '/flag-day', destination: '/national-day', permanent: false },
       { source: '/diwali', destination: '/shop', permanent: true },
       { source: '/diwali/:path*', destination: '/shop', permanent: true },
       { source: '/diwali-hampers', destination: '/conscious-curations', permanent: true },

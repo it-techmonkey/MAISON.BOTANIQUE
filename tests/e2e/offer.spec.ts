@@ -3,6 +3,8 @@
 import { test, expect } from './fixtures';
 
 test.use({ showOffer: true });
+// National Day replaces this offer until 6 December 2026 (national-day.spec.ts).
+test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-08T10:00:00+04:00')));
 
 test('welcome offer opens on arrival with the approved wording and validates without sending', async ({ page }) => {
   const sent: string[] = [];

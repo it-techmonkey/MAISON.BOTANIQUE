@@ -1,6 +1,8 @@
 'use client';
 
 import { SHOW_COLLECTION_EVENT, occasionHash, type ShowCollectionDetail } from '@/lib/site';
+import Link from 'next/link';
+import { NATIONAL_DAY_FLAG_HANDLES } from '@/lib/national-day';
 import { CollectionLink } from './SiteHeader';
 
 import { useMemo, type MouseEvent } from 'react';
@@ -8,7 +10,8 @@ import { BUDGET_BANDS, budgetOf, liveCatalogGroups } from '@/lib/catalog-groups'
 import { useStore } from './StoreProvider';
 import { HalloweenShelf } from './SeasonalBands';
 import { FlagDaySection } from './FlagDay';
-import { isSeasonal } from '@/lib/seasonal';
+import { NationalDayBand } from './NationalDay';
+import { canBeCategoryPhoto } from '@/lib/seasonal';
 import { useDubaiNow } from '@/lib/use-today';
 
 /**
@@ -31,12 +34,13 @@ function SectionHead({ id, title, label, occasions = false }: { id?: string; tit
 
 /** Shop by occasion: one round photograph per occasion, each a different piece. */
 function OccasionTiles() {
-  const { ar, t, products } = useStore();
+  const { ar, t, products, nationalDay } = useStore();
+  const flagPiece = nationalDay ? products.find((product) => product.id === NATIONAL_DAY_FLAG_HANDLES[0]) : undefined;
   const { occasions } = useMemo(() => liveCatalogGroups(products), [products]);
   const tiles = useMemo(() => {
     const used = new Set<string>();
     return occasions.map((occasion) => {
-      const items = products.filter((product) => product.occasions.includes(occasion.id) && !isSeasonal(product.id));
+      const items = products.filter((product) => product.occasions.includes(occasion.id) && canBeCategoryPhoto(product.id));
       const pick = items.find((product) => !used.has(product.id)) ?? items[0];
       if (pick) used.add(pick.id);
       return { ...occasion, image: pick?.imageSmall };
@@ -47,6 +51,14 @@ function OccasionTiles() {
     <section id="occasions" className="hs" aria-labelledby="hs-occasions" data-track-section="home_occasions" data-track-location="home_occasions">
       <SectionHead id="hs-occasions" title={t('Shop by Occasion', 'تسوّق حسب المناسبة')} occasions label={t('View all', 'عرض الكل')} />
       <ul className="hs-occasions">
+        {nationalDay && (
+          <li>
+            <Link href="/national-day">
+              <span className="hs-occasions__img">{flagPiece && <img src={flagPiece.imageSmall} alt="" loading="lazy" width="120" height="120" />}</span>
+              <span>{t('National Day', 'عيد الاتحاد')}</span>
+            </Link>
+          </li>
+        )}
         {tiles.map((tile) => (
           <li key={tile.id}>
             <CollectionLink hash={occasionHash(tile.id)}>
@@ -65,7 +77,7 @@ function BudgetTiles() {
   const { ar, t, products } = useStore();
   const tiles = useMemo(() => BUDGET_BANDS.map((band) => ({
     ...band,
-    image: products.find((product) => budgetOf(product.price) === band.id && product.available && !isSeasonal(product.id))?.imageSmall,
+    image: products.find((product) => budgetOf(product.price) === band.id && product.available && canBeCategoryPhoto(product.id))?.imageSmall,
   })).filter((tile) => tile.image), [products]);
 
   return (
@@ -87,12 +99,13 @@ function BudgetTiles() {
 
 // Home order (owner, 19 Oct): A gift for every gesture, then Shop by Occasion,
 // then straight into the full collection. Seasonal (owner, 25 Oct 2026): the
-// Halloween shelf comes before A gift for every gesture. Most loved is a tag on products
+// National Day band comes first, and the Halloween shelf before A gift for every gesture. Most loved is a tag on products
 // (src/data/most-loved.json), not a section.
 export default function HomeSections({ initialDubaiDate }: { initialDubaiDate: string }) {
   const today = useDubaiNow()?.date ?? initialDubaiDate;
   return (
     <>
+      <NationalDayBand />
       <FlagDaySection today={today} />
       <HalloweenShelf today={today} />
       <BudgetTiles />

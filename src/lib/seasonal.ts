@@ -29,6 +29,10 @@ export const REAL_PUMPKIN_HANDLES: readonly string[] = ['pumpkin-and-pralines', 
 const SEASONAL = new Set([...HALLOWEEN_HANDLES, ...FLAGDAY_HANDLES]);
 /** Seasonal pieces stay in the collection but never stand in for a category photo (owner, 25 Oct 2026). */
 export const isSeasonal = (id: string) => SEASONAL.has(id);
+/** The marigold pieces kept after Diwali: ordinary products now, but their photos still say Diwali. */
+const MARIGOLD_HANDLES = ['flower-rangoli-tray', 'marigold-petal-rangoli-tray', 'marigold-urli', 'brass-lota-posy', 'marigold-haat-bouquet'];
+/** Pieces whose photo may stand for a category, budget or occasion. */
+export const canBeCategoryPhoto = (id: string) => !isSeasonal(id) && !MARIGOLD_HANDLES.includes(id);
 
 const DELIVERY_RANGES: Record<string, DeliveryRange> = data.deliveryRanges;
 

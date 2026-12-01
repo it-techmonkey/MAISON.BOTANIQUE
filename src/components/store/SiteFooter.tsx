@@ -48,7 +48,7 @@ const BASE = [
 ];
 
 export default function SiteFooter() {
-  const { ar, live, products, setLocale } = useStore();
+  const { ar, live, products, setLocale, nationalDay } = useStore();
   const t = FOOTER[ar ? 'ar' : 'en'];
   const { occasions, findGroup } = useMemo(() => liveCatalogGroups(products), [products]);
   const rooms = TAB_IDS.filter((id) => id !== 'all').map(findGroup).filter((group) => group !== null);
@@ -73,6 +73,7 @@ export default function SiteFooter() {
         </nav>
         <nav aria-label={t.occasions}>
           <h2>{t.occasions}</h2>
+          {nationalDay && <Link href="/national-day">{ar ? 'عيد الاتحاد' : 'National Day'}</Link>}
           {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={occasionHash(occasion.id)}>{label(occasion)}</CollectionLink>)}
         </nav>
         <nav aria-label={t.help}>

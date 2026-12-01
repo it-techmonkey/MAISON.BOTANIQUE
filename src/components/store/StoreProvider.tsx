@@ -7,6 +7,8 @@ import { useShopCart, type AddItemOptions, type ShopCart } from '@/lib/cart/use-
 import { setShopifyLocale } from '@/lib/analytics/shopify';
 import { registerCatalogSource, trackLocale } from '@/lib/analytics/track';
 import { hydrateBrowserCatalog, type BrowserCatalog } from '@/lib/browser-catalog';
+import { isNationalDay } from '@/lib/national-day';
+import { useDubaiNow } from '@/lib/use-today';
 import { isHamperProduct } from '@/lib/hamper-products';
 import type { Collection, Locale, Product } from '@/lib/types';
 
@@ -37,6 +39,8 @@ interface StoreValue {
   /** Increments to open the launch offer (from the offer ribbon). */
   offerSignal: number;
   openOffer: () => void;
+  /** The UAE National Day offer is on (by Dubai date). */
+  nationalDay: boolean;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -55,7 +59,8 @@ export function T({ en, ar }: { en: ReactNode; ar: ReactNode }) {
 // Runs the locale layout effect only in the browser.
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export default function StoreProvider({ catalog: cards, children }: { catalog: BrowserCatalog; children: ReactNode }) {
+export default function StoreProvider({ catalog: cards, initialDubaiDate, children }: { catalog: BrowserCatalog; initialDubaiDate: string; children: ReactNode }) {
+  const nationalDay = isNationalDay(useDubaiNow()?.date ?? initialDubaiDate);
   const catalog = useMemo(() => hydrateBrowserCatalog(cards), [cards]);
   const pathname = usePathname();
   const router = useRouter();
@@ -132,7 +137,8 @@ export default function StoreProvider({ catalog: cards, children }: { catalog: B
     dismissToast,
     offerSignal,
     openOffer,
-  }), [locale, setLocale, catalog, cart, cartOpen, addToBag, selectedProduct, toast, dismissToast, offerSignal, openOffer]);
+    nationalDay,
+  }), [locale, setLocale, catalog, cart, cartOpen, addToBag, selectedProduct, toast, dismissToast, offerSignal, openOffer, nationalDay]);
 
   return <StoreContext.Provider value={value}><div className="store-locale" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>{children}</div></StoreContext.Provider>;
 }

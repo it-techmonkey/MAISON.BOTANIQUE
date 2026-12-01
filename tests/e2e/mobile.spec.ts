@@ -38,3 +38,23 @@ test('Add buttons line up in each row of the shop grid', async ({ page }) => {
   // Two columns: buttons that share a row share a top edge (within 2px).
   for (let i = 0; i + 1 < boxes.length; i += 2) expect(Math.abs(boxes[i].y - boxes[i + 1].y)).toBeLessThanOrEqual(2);
 });
+
+test('the Bag button stays on screen at every desktop width, with and without the event link', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const date of ['2026-12-02T10:00:00+04:00', '2026-12-08T10:00:00+04:00']) {
+    await page.clock.setFixedTime(new Date(date));
+    for (const lang of ['en', 'ar']) {
+      await page.setViewportSize({ width: 1440, height: 800 });
+      await page.goto(`/shop?lang=${lang}`);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('.site-header .nav-flag')).toHaveCount(date.includes('-12-02') ? 1 : 0);
+      for (const width of [1051, 1101, 1200, 1241, 1280, 1341, 1366, 1440, 1536, 1600]) {
+        await page.setViewportSize({ width, height: 800 });
+        const box = await page.locator('.site-header .header-action').last().boundingBox();
+        expect(box, `${lang} ${width}px`).not.toBeNull();
+        expect(box!.x, `${lang} ${width}px ${date}: Bag left edge`).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width, `${lang} ${width}px ${date}: Bag right edge`).toBeLessThanOrEqual(width);
+      }
+    }
+  }
+});

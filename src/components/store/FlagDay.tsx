@@ -6,6 +6,7 @@ import { trackProductClicked, trackProductListViewed } from '@/lib/analytics/tra
 import { FLAGDAY_HANDLES, FLAG_DAY_DATE, pick, seasonalExpired } from '@/lib/seasonal';
 import { useDubaiNow } from '@/lib/use-today';
 import type { Product } from '@/lib/types';
+import FirstOrderPrice from './FirstOrderPrice';
 import Money from './Money';
 import SaleTag from './SaleTag';
 import { useStore } from './StoreProvider';
@@ -15,8 +16,9 @@ import '@/styles/flag-day.css';
 const LIST = { listId: 'flag_day' };
 const fmt = (value: number, ar: boolean) => new Intl.NumberFormat(ar ? 'ar-AE' : 'en-AE', { maximumFractionDigits: 0 }).format(value);
 
-function Piece({ product, index, onOpen }: { product: Product; index: number; onOpen: (product: Product, position: number) => void }) {
-  const { ar, t } = useStore();
+/** Also used by the National Day band and page. */
+export function Piece({ product, index, onOpen }: { product: Product; index: number; onOpen: (product: Product, position: number) => void }) {
+  const { ar, t, nationalDay } = useStore();
   const name = ar ? product.nameAr : product.name;
   const href = `/shop/${product.id}`;
   const open = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -34,9 +36,10 @@ function Piece({ product, index, onOpen }: { product: Product; index: number; on
         <h3><a href={href} onClick={open} aria-label={name}>{name.split(' — ')[0]}</a></h3>
         <span className="mbc-line">{ar ? product.lineAr : product.line}</span>
         <SaleTag className="mbc-sale" price={product.price} compareAtPrice={product.compareAtPrice} />
+        {nationalDay && <FirstOrderPrice id={product.id} price={product.price} compact />}
         <div className="mbc-row">
           <span className="mbc-price">
-            <small>{t('From', 'من')} </small><Money amount={product.price} ar={ar} whole />
+            {product.sizes.length > 1 && <small>{t('From', 'من')} </small>}<Money amount={product.price} ar={ar} whole />
             {product.compareAtPrice && <s aria-label={`${t('was', 'بدلاً من')} AED ${fmt(product.compareAtPrice, ar)}`}>{fmt(product.compareAtPrice, ar)}</s>}
           </span>
           <button type="button" className="mbc-add" onClick={() => onOpen(product, index + 1)} disabled={!product.available}

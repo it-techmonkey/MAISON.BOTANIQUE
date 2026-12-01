@@ -1,3 +1,5 @@
+import { dubaiNow } from '@/lib/delivery';
+import { isNationalDay } from '@/lib/national-day';
 import { checkEnquiryLimit, readEnquiryBody } from '@/lib/enquiry-limit';
 import { parseEnquiry } from '@/lib/enquiry';
 import { isShopifyFormsConfigured } from '@/lib/shopify/admin';
@@ -38,6 +40,18 @@ export async function POST(request: Request) {
   if (!isShopifyFormsConfigured) return Response.json({ error: 'not_configured' }, { status: 503 });
 
   try {
+    // National Day: one shared code for new and returning customers, entered by hand at checkout.
+    // No offer cookie is set, because that cookie is what applies the welcome code to the bag.
+    if (parsed.value.campaign === 'national-day') {
+      if (!isNationalDay(dubaiNow().date)) return Response.json({ error: 'offer_ended' }, { status: 410 });
+      const code = process.env.NATIONAL_DAY_OFFER_CODE?.trim();
+      if (!code) {
+        console.error('[enquiry] NATIONAL_DAY_OFFER_CODE is not set');
+        return Response.json({ error: 'not_configured' }, { status: 503 });
+      }
+      await upsertCustomer(parsed.value);
+      return Response.json({ ok: true, code, saved: true }, { headers: { 'Cache-Control': 'no-store' } });
+    }
     if (parsed.value.kind === 'offer') {
       const customerId = await upsertCustomer(parsed.value);
       const code = await getWelcomeCode(customerId);

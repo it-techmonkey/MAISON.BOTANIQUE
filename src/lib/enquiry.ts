@@ -15,6 +15,8 @@ export interface EnquiryInput {
   /** Newsletter marketing consent. */
   consent: boolean;
   locale: 'en' | 'ar';
+  /** Offer sign-ups: a seasonal offer, or '' for the welcome offer. */
+  campaign: 'national-day' | '';
 }
 
 const LIMITS = { name: 120, email: 200, phone: 40, topic: 80, date: 10, message: 3000 };
@@ -44,6 +46,7 @@ export function parseEnquiry(raw: unknown): { ok: true; value: EnquiryInput } | 
     message: text(body.message, LIMITS.message),
     consent: body.consent === true,
     locale: body.locale === 'ar' ? 'ar' : 'en',
+    campaign: kind === 'offer' && body.campaign === 'national-day' ? 'national-day' : '',
   };
   // A contact is required for the offer; marketing consent is optional.
   if (kind === 'offer') {

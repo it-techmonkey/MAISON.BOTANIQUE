@@ -12,6 +12,7 @@ import {
   type DeliverySchedule, type ScheduleProblem,
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
+import { savedNationalDayCode } from '@/lib/national-day';
 import { SITE_URL } from '@/lib/site';
 import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
@@ -74,7 +75,7 @@ const copy = {
     dateHint: 'احجز لليوم أو حتى ٦٠ يوماً مقدماً. موعد توصيل واحد للطلب كله.',
     seasonalDateHint: 'اختر يوماً ووقتاً للتوصيل ضمن هذه التواريخ للطلب كله.',
     seasonalWindow: 'توصيل المنتجات الموسمية',
-    range_conflict: 'تحتاج هدايا الهالوين وديوالي إلى طلبين منفصلين. أزل أحدهما لاختيار موعد التوصيل.',
+    range_conflict: 'الهدايا الموسمية ذات مواعيد التوصيل المختلفة تحتاج إلى طلبات منفصلة. أزل إحداها لاختيار موعد التوصيل.',
     range_closed: 'انتهت فترة طلب التوصيل لهذا المنتج الموسمي.',
     orderSeparately: 'أنشئ طلباً منفصلاً',
     windowLegend: 'الوقت', nightNote: 'تريد من 9 مساءً حتى 12 منتصف الليل؟ اطلب عبر واتساب', missing_date: 'اختر يوم التوصيل ووقته للمتابعة.', missing_slot: 'اختر وقت التوصيل للمتابعة.',
@@ -495,7 +496,7 @@ function bagSummary(lines: CartLineView[], arabic: boolean) {
 }
 
 function Bag() {
-  const { ar, locale, live, cart, setCartOpen, openOffer } = useStore();
+  const { ar, locale, live, cart, setCartOpen, openOffer, nationalDay } = useStore();
   const t = copy[ar ? 'ar' : 'en'];
   const { lines, subtotal } = cart;
   const now = useDubaiNow();
@@ -503,23 +504,27 @@ function Bag() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [welcomeCode, setWelcomeCode] = useState('');
+  const [nationalCode, setNationalCode] = useState('');
+  const [codeCopied, setCodeCopied] = useState(false);
   const [useWelcome, setUseWelcome] = useState(true);
   const welcomeAttempt = useRef('');
   const [problem, setProblem] = useState<ScheduleProblem | null>(null);
   useEffect(() => {
     const sync = () => {
       try { setWelcomeCode(JSON.parse(localStorage.getItem('mb-launch-offer-v1') || '{}').code || ''); } catch { /* No offer. */ }
+      setNationalCode(nationalDay ? savedNationalDayCode() : '');
     };
     sync();
     window.addEventListener('maison-offer-changed', sync);
     return () => window.removeEventListener('maison-offer-changed', sync);
-  }, []);
+  }, [nationalDay]);
   useEffect(() => {
-    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}`;
+    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}:${nationalCode}`;
     if (!welcomeCode || !cart.shopifyCart || !cart.applyWelcomeOffer || welcomeAttempt.current === key) return;
     welcomeAttempt.current = key;
-    void cart.applyWelcomeOffer().catch(() => setError(ar ? 'تعذّر تطبيق العرض. يمكنك المتابعة بدونه.' : 'The welcome offer could not be applied. You can continue without it.'));
-  }, [welcomeCode, cart.shopifyCart?.id, cart.applyWelcomeOffer, ar]);
+    // With a National Day code this takes the welcome code off again (use-shop-cart.ts); the new code is never applied here.
+    void cart.applyWelcomeOffer().catch(() => !nationalCode && setError(ar ? 'تعذّر تطبيق العرض. يمكنك المتابعة بدونه.' : 'The welcome offer could not be applied. You can continue without it.'));
+  }, [welcomeCode, nationalCode, cart.shopifyCart?.id, cart.applyWelcomeOffer, ar]);
 
   // The bag's own copy of the schedule while it is incomplete; complete
   // choices are saved to the cart straight away.
@@ -591,11 +596,16 @@ function Bag() {
   const discounted = welcomeApplied && afterDiscount.amount < subtotal.amount;
   const welcome = (
     <section className="bag-welcome">
-      {welcomeCode ? <>
+      {nationalCode ? <>
+        <p className="bag-code">{ar ? 'رمز عيد الاتحاد:' : 'Your National Day code:'} <strong dir="ltr">{nationalCode}</strong>
+          <button type="button" onClick={() => { void navigator.clipboard?.writeText(nationalCode).then(() => { setCodeCopied(true); window.setTimeout(() => setCodeCopied(false), 2000); }).catch(() => {}); }}>{codeCopied ? (ar ? 'تم النسخ' : 'Copied') : (ar ? 'انسخ الرمز' : 'Copy code')}</button></p>
+        <p className="bag-welcome-hint">{ar ? 'أدخل الرمز عند الدفع للحصول على خصم ١٥٪.' : 'Enter it at checkout for 15% off.'}</p>
+      </> : nationalDay ? <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'سجّل للحصول على خصم ١٥٪ بمناسبة عيد الاتحاد' : 'Sign up for 15% off this National Day'}</button> : null}
+      {nationalCode ? null : welcomeCode ? <>
         <p>{welcomeApplied ? (ar ? 'تم تطبيق خصم الترحيب' : 'Welcome discount applied') : (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')}</p>
         {/^MB15-/i.test(welcomeCode) && <p className="bag-welcome-hint">{ar ? 'استخدم البريد الإلكتروني نفسه عند الدفع.' : 'Use the same email at checkout.'}</p>}
         <label><input type="checkbox" checked={useWelcome} onChange={(event) => { setUseWelcome(event.target.checked); void cart.applyWelcomeOffer?.(event.target.checked).catch(() => setError(t.error)); }} />{ar ? 'استخدم عرض الترحيب' : 'Use my welcome offer'}</label>
-      </> : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على خصم ١٥٪ على طلبك الأول' : 'Get 15% off your first order'}</button>}
+      </> : nationalDay ? null : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على خصم ١٥٪ على طلبك الأول' : 'Get 15% off your first order'}</button>}
     </section>
   );
 

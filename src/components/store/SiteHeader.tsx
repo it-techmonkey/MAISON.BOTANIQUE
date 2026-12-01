@@ -46,15 +46,22 @@ const OFFER = {
 /** UAE Flag Day (3 Nov 2026 only): the first message in the ribbon, opening the flag boxes instead of the sign-up. */
 const FLAG_ITEM = { en: 'UAE Flag Day · Our flag, in roses · from AED 329', ar: 'يوم العلم · علمنا، بالورد · من ٣٢٩ درهماً' };
 
+/** UAE National Day: replaces the welcome offer in the ribbon. The code is only given after the sign-up. */
+const NATIONAL_DAY_OFFER = {
+  en: ['Eid Al Etihad · 15% off all flowers and gifts · Until 6 December', ...OFFER.en.slice(1)],
+  ar: ['عيد الاتحاد · خصم ١٥٪ على جميع الزهور والهدايا · حتى ٦ ديسمبر', ...OFFER.ar.slice(1)],
+};
+
 function OfferBar({ flagDay }: { flagDay: boolean }) {
-  const { ar, openOffer } = useStore();
+  const { ar, openOffer, nationalDay } = useStore();
   const router = useRouter();
   const lang = ar ? 'ar' : 'en';
-  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...OFFER[lang]];
-  const claim = ar ? 'احصل على خصم ١٥٪ ←' : 'Claim your 15% →';
+  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(nationalDay ? NATIONAL_DAY_OFFER : OFFER)[lang]];
+  const claim = nationalDay ? (ar ? 'سجّل للحصول على الرمز ←' : 'Sign up for your code →') : ar ? 'احصل على خصم ١٥٪ ←' : 'Claim your 15% →';
+  const isNational = (item: string) => nationalDay && item === NATIONAL_DAY_OFFER[lang][0];
   const isFlag = (item: string) => flagDay && item === FLAG_ITEM[lang];
   // Rendered twice so the loop is seamless; screen readers get the copy once from the label.
-  const run = <span className="offer-bar__run" aria-hidden="true">{items.map((item) => <span key={item} className={isFlag(item) ? 'offer-bar__flag' : undefined}>{item}</span>)}<span className="offer-bar__claim">{claim}</span></span>;
+  const run = <span className="offer-bar__run" aria-hidden="true">{items.map((item) => <span key={item} className={isFlag(item) ? 'offer-bar__flag' : isNational(item) ? 'offer-bar__national' : undefined}>{item}</span>)}<span className="offer-bar__claim">{claim}</span></span>;
   const onClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     if ((event.target as Element).closest('.offer-bar__flag')) router.push('/flag-day');
     else openOffer();
@@ -67,7 +74,7 @@ function OfferBar({ flagDay }: { flagDay: boolean }) {
 }
 
 export default function SiteHeader() {
-  const { ar, t, setLocale, cart, setCartOpen, products } = useStore();
+  const { ar, t, setLocale, cart, setCartOpen, products, nationalDay } = useStore();
   const pathname = usePathname();
   const flagDay = useDubaiNow()?.date === FLAG_DAY_DATE;
   const [scrolled, setScrolled] = useState(false);
@@ -125,6 +132,7 @@ export default function SiteHeader() {
   }, [menuOpen, shopOpen, occasionsOpen]);
 
   const label = (item: { en: string; ar: string }) => (ar ? item.ar : item.en);
+  const nationalDayLink = (className?: string) => nationalDay && <Link className={className} href="/national-day" onClick={closeMenus}>{t('National Day', 'عيد الاتحاد')}</Link>;
   const groupLink = (group: { id: string; en: string; ar: string }) => (
     <CollectionLink key={group.id} hash={group.id} onClick={closeMenus}>{label(group)}</CollectionLink>
   );
@@ -132,13 +140,14 @@ export default function SiteHeader() {
   return (
     <>
       <OfferBar flagDay={flagDay} />
-      <header data-track-location="header" className={`site-header${scrolled || menuOpen || pathname !== '/' ? ' site-header--solid' : ''}`}>
+      <header data-track-location="header" className={`site-header${nationalDay ? ' site-header--event' : ''}${scrolled || menuOpen || pathname !== '/' ? ' site-header--solid' : ''}`}>
         <Link href="/" className="site-header__brand" onClick={closeMenus} aria-label={t('Maison Botanique home', 'ميزون بوتانيك، الرئيسية')}>
           <Logo />
         </Link>
         <nav id="site-menu" className={`site-nav primary-nav${menuOpen ? ' site-nav--open' : ''}`} aria-label={t('Main navigation', 'التنقل الرئيسي')}>
           <div className="site-nav__primary">
             {flagDay && <Link className="nav-flag" href="/flag-day" onClick={closeMenus}>{t('Flag Day', 'يوم العلم')}</Link>}
+            {nationalDayLink('nav-flag')}
             <div className="nav-shop">
               <button type="button" aria-expanded={shopOpen} aria-controls="nav-shop-panel" onClick={() => { setShopOpen(!shopOpen); setOccasionsOpen(false); }}>
                 {t('Shop', 'تسوّق')} <span aria-hidden="true">▾</span>
@@ -146,6 +155,7 @@ export default function SiteHeader() {
               <div id="nav-shop-panel" className={`nav-shop__panel${shopOpen ? ' is-open' : ''}`}>
                 <div className="nav-shop__col">
                   <h2>{t('By occasion', 'حسب المناسبة')}</h2>
+                  {nationalDayLink()}
                   {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={`occasion/${occasion.id}`} onClick={closeMenus}>{label(occasion)}</CollectionLink>)}
                 </div>
                 <div className="nav-shop__col">
@@ -167,11 +177,14 @@ export default function SiteHeader() {
                 {t('Occasions', 'المناسبات')} <span aria-hidden="true">▾</span>
               </button>
               <div id="nav-occasions-list" className={`nav-occasions__list${occasionsOpen ? ' is-open' : ''}`}>
+                {nationalDayLink()}
                 {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={`occasion/${occasion.id}`} onClick={closeMenus}>{label(occasion)}</CollectionLink>)}
               </div>
             </div>
-            {direct.filter((group) => group.id !== 'roses').map(groupLink)}
-            <Link href="/conscious-curations" onClick={closeMenus}>{t('Conscious Curations', 'Conscious Curations')}</Link>
+            {direct.filter((group) => group.id !== 'roses').map((group) => (
+              <CollectionLink key={group.id} className={group.id === 'gifts' ? undefined : 'nav-extra'} hash={group.id} onClick={closeMenus}>{label(group)}</CollectionLink>
+            ))}
+            <Link className="nav-extra-last" href="/conscious-curations" onClick={closeMenus}>{t('Conscious Curations', 'Conscious Curations')}</Link>
           </div>
           <div className="site-nav__secondary">
             <Link href="/services">{t('Events & gifting', 'المناسبات والإهداء')}</Link>

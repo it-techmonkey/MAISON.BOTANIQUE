@@ -6,6 +6,7 @@ import SiteHeader from '@/components/store/SiteHeader';
 import StoreProvider, { T } from '@/components/store/StoreProvider';
 import WhatsAppButton from '@/components/store/WhatsAppButton';
 import { browserCatalog } from '@/lib/browser-catalog';
+import { dubaiNow } from '@/lib/delivery';
 import { getCatalog } from '@/lib/shopify/catalog';
 import '@/styles/global.css';
 import '@/styles/chrome.css';
@@ -19,7 +20,7 @@ import '@/styles/whatsapp.css';
 export default async function StoreLayout({ children }: { children: ReactNode }) {
   const catalog = await getCatalog();
   return (
-    <StoreProvider catalog={browserCatalog(catalog)}>
+    <StoreProvider catalog={browserCatalog(catalog)} initialDubaiDate={dubaiNow().date}>
       <a className="skip-link" href="#main"><T en="Skip to content" ar="انتقل إلى المحتوى" /></a>
       <SiteHeader />
       <main id="main">{children}</main>
