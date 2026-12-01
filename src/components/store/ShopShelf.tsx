@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { liveCatalogGroups } from '@/lib/catalog-groups';
-import { isSeasonal } from '@/lib/seasonal';
+import { canBeCategoryPhoto } from '@/lib/seasonal';
 import type { Product } from '@/lib/types';
 import { CollectionLink } from './SiteHeader';
 import { useStore } from './StoreProvider';
@@ -34,7 +34,7 @@ export default function ShopShelf() {
       if (pick) used.add(pick.id);
       return pick;
     };
-    const eligible = products.filter((product) => product.available && product.imageSmall && !isSeasonal(product.id));
+    const eligible = products.filter((product) => product.available && product.imageSmall && canBeCategoryPhoto(product.id));
     const groupChips = SHELF_GROUPS.flatMap((id) => {
       const group = findGroup(id);
       const pick = group && pickFrom(eligible.filter((product) => group.test(product)), prefer[id]);

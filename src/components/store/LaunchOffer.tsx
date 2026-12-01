@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackFormError, trackFormStarted, trackFormSubmitted } from '@/lib/analytics/track';
 import { uaeMobile } from '@/lib/enquiry';
+import { NATIONAL_DAY_CAMPAIGN, NATIONAL_DAY_STORAGE_KEY } from '@/lib/national-day';
 import { OFFER_CODE } from '@/lib/site';
 import { useStore } from './StoreProvider';
 
@@ -11,6 +12,10 @@ import { useStore } from './StoreProvider';
 // marketing consent, src/lib/shopify/forms.ts), and the visitor sees the
 // shared code. Create the code in Shopify (Discounts) with no total-use limit and
 // one use per customer; set NEXT_PUBLIC_LAUNCH_OFFER_CODE if it isn't MAISON15.
+//
+// During UAE National Day (src/lib/national-day.ts) the same form signs people up for that offer
+// instead. The server returns its code only after the sign-up; there is no code in this file to
+// fall back on, and nothing is applied to the bag: the shopper enters it at checkout.
 const STORAGE_KEY = 'mb-launch-offer-v1';
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
 const OPEN_DELAY_MS = 1500;
@@ -38,23 +43,36 @@ const COPY = {
   },
 };
 
+const NATIONAL_DAY_COPY = {
+  en: {
+    ...COPY.en, eyebrow: 'UAE National Day · Eid Al Etihad', title: '15% off this National Day', sub: 'Sign up to get your code for 15% off all flowers and gifts.',
+    doneSub: 'Copy your code and enter it at checkout.', tab: 'National Day · 15% off',
+    terms: 'One use per customer · Until 6 December 2026, 11:59pm Dubai time · Excludes delivery · Cannot be combined with other discount codes.',
+  },
+  ar: {
+    ...COPY.ar, eyebrow: 'اليوم الوطني · عيد الاتحاد', title: 'خصم ١٥٪ بمناسبة عيد الاتحاد', sub: 'سجّل للحصول على رمز خصم ١٥٪ على جميع الزهور والهدايا.',
+    doneSub: 'انسخ الرمز وأدخله عند الدفع.', tab: 'عيد الاتحاد · خصم ١٥٪',
+    terms: 'استخدام واحد لكل عميل · حتى ٦ ديسمبر ٢٠٢٦، ١١:٥٩ مساءً بتوقيت دبي · لا يشمل التوصيل · لا يُجمع مع رموز خصم أخرى.',
+  },
+};
+
 interface Saved { savedDetails?: boolean; code?: string; channel?: 'whatsapp' | 'email'; dismissedAt?: number }
 
-function readState(): Saved {
+function readState(nationalDay: boolean): Saved {
   try {
-    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {};
-    if (state.code && state.code !== OFFER_CODE && !/^MB15-[A-F0-9]{20}$/.test(state.code)) { localStorage.removeItem(STORAGE_KEY); return {}; }
+    const state = JSON.parse(localStorage.getItem(nationalDay ? NATIONAL_DAY_STORAGE_KEY : STORAGE_KEY) || 'null') || {};
+    if (!nationalDay && state.code && state.code !== OFFER_CODE && !/^MB15-[A-F0-9]{20}$/.test(state.code)) { localStorage.removeItem(STORAGE_KEY); return {}; }
     return state;
   } catch { return {}; }
 }
-function writeState(value: Saved) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); } catch { /* storage may be blocked */ }
+function writeState(value: Saved, nationalDay: boolean) {
+  try { localStorage.setItem(nationalDay ? NATIONAL_DAY_STORAGE_KEY : STORAGE_KEY, JSON.stringify(value)); } catch { /* storage may be blocked */ }
 }
 const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 
 export default function LaunchOffer() {
-  const { ar, locale, offerSignal } = useStore();
-  const t = COPY[ar ? 'ar' : 'en'];
+  const { ar, locale, offerSignal, nationalDay } = useStore();
+  const t = (nationalDay ? NATIONAL_DAY_COPY : COPY)[ar ? 'ar' : 'en'];
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState<Saved>({});
   const [channel, setChannel] = useState<'whatsapp' | 'email'>('whatsapp');
@@ -69,7 +87,7 @@ export default function LaunchOffer() {
 
   // Opens on arrival unless the visitor already has a code or dismissed it recently.
   useEffect(() => {
-    const state = readState();
+    const state = readState(nationalDay);
     setSaved(state);
     if (new URLSearchParams(window.location.search).get('offer') === 'open') { setOpen(true); return; }
     if (state.code || (state.dismissedAt && Date.now() - state.dismissedAt < SNOOZE_MS)) return undefined;
@@ -77,13 +95,13 @@ export default function LaunchOffer() {
     if (window.location.pathname.startsWith('/shop/')) return undefined;
     const timer = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [nationalDay]);
 
   useEffect(() => { if (offerSignal) setOpen(true); }, [offerSignal]);
 
   function dismiss() {
     setOpen(false);
-    if (!saved.code) { const next = { ...saved, dismissedAt: Date.now() }; setSaved(next); writeState(next); }
+    if (!saved.code) { const next = { ...saved, dismissedAt: Date.now() }; setSaved(next); writeState(next, nationalDay); }
   }
   const dismissRef = useRef(dismiss);
   dismissRef.current = dismiss;
@@ -125,18 +143,19 @@ export default function LaunchOffer() {
     }
     setError('');
     setSending(true);
-    const body = { kind: 'offer', consent, locale, ...(channel === 'whatsapp' ? { phone: value } : { email: value }) };
-    let issuedCode = OFFER_CODE;
+    const body = { kind: 'offer', consent, locale, ...(nationalDay ? { campaign: NATIONAL_DAY_CAMPAIGN } : {}), ...(channel === 'whatsapp' ? { phone: value } : { email: value }) };
+    let issuedCode = nationalDay ? '' : OFFER_CODE;
     let delivery: 'shopify' | 'email_fallback' = 'shopify';
     try {
       const response = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       // Not connected (503): still give the code; the team receives nothing, so say nothing more.
-      if (response.status === 503) delivery = 'email_fallback';
+      if (response.status === 503 && !nationalDay) delivery = 'email_fallback';
       else if (!response.ok) throw new Error(String(response.status));
-      else { const result = await response.json(); issuedCode = result.code || OFFER_CODE; }
+      else { const result = await response.json(); issuedCode = result.code || issuedCode; }
+      if (!issuedCode) throw new Error('no code');
     } catch (cause) {
       trackFormError('offer', 'failed', null);
-      setError(ar ? 'تعذّر الحصول على العرض. العرض متاح للطلب الأول فقط. يرجى المحاولة لاحقاً.' : 'We could not get your offer. It is available for first orders only. Please try again later.');
+      setError(nationalDay ? t.failed : ar ? 'تعذّر الحصول على العرض. العرض متاح للطلب الأول فقط. يرجى المحاولة لاحقاً.' : 'We could not get your offer. It is available for first orders only. Please try again later.');
       if (cause instanceof Error && cause.message === '429') setError(ar ? 'يرجى الانتظار قليلاً قبل المحاولة مجدداً.' : 'Please wait a few minutes before trying again.');
       setSending(false);
       return;
@@ -144,7 +163,7 @@ export default function LaunchOffer() {
     // Only a flag is kept in the browser: the contact itself is never stored locally.
     const next: Saved = { code: issuedCode, channel, savedDetails: delivery !== 'email_fallback' };
     setSaved(next);
-    writeState(next);
+    writeState(next, nationalDay);
     window.dispatchEvent(new Event('maison-offer-changed'));
     setSending(false);
     trackFormSubmitted('offer', channel, delivery);
@@ -161,7 +180,7 @@ export default function LaunchOffer() {
       <div className="lo-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
         <section className="lo-panel" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="lo-title" dir={ar ? 'rtl' : 'ltr'} data-track-location="launch_offer">
           <button type="button" className="lo-close" aria-label={t.close} onClick={dismiss}>×</button>
-          <div className="lo-photo" aria-hidden="true"><img src="/collection/eloise-pink-and-white-rose-bouquet-960.webp" alt="" /></div>
+          <div className="lo-photo" aria-hidden="true"><img src={nationalDay ? '/seasonal/alam-heart-uae-flag-roses-960.webp' : '/collection/eloise-pink-and-white-rose-bouquet-960.webp'} alt="" /></div>
           <div className="lo-body">
             <span className="lo-eyebrow">{t.eyebrow}</span>
             {saved.code ? <>

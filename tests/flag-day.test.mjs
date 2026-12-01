@@ -10,7 +10,7 @@ test('both Alam flag boxes have records, Small AED 329 and Medium AED 429, deliv
   for (const id of data.flagDay) {
     const sizes = byId.get(id).sizes;
     assert.deepEqual(sizes.map((size) => [size.name, size.price]), [['Small', 329], ['Medium', 429]], id);
-    assert.deepEqual(data.deliveryRanges[id], { from: '2026-11-03', to: '2026-12-02' }, id);
+    assert.deepEqual(data.deliveryRanges[id], { from: '2026-11-03', to: '2026-12-06' }, id);
     for (const size of sizes) assert.equal(size.compareAtPrice, Math.round(size.price / 0.9), `${id} ${size.name}`);
   }
 });

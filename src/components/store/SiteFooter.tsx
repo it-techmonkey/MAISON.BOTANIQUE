@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { TAB_IDS, liveCatalogGroups } from '@/lib/catalog-groups';
-import { OCCASION_PAGE, occasionHash, SITE } from '@/lib/site';
+import { occasionHash, SITE } from '@/lib/site';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
 import { NewsletterForm } from './Forms';
 import { InstagramIcon } from './icons';
@@ -48,7 +48,7 @@ const BASE = [
 ];
 
 export default function SiteFooter() {
-  const { ar, live, products, setLocale } = useStore();
+  const { ar, live, products, setLocale, nationalDay } = useStore();
   const t = FOOTER[ar ? 'ar' : 'en'];
   const { occasions, findGroup } = useMemo(() => liveCatalogGroups(products), [products]);
   const rooms = TAB_IDS.filter((id) => id !== 'all').map(findGroup).filter((group) => group !== null);
@@ -73,9 +73,8 @@ export default function SiteFooter() {
         </nav>
         <nav aria-label={t.occasions}>
           <h2>{t.occasions}</h2>
-          {occasions.map((occasion) => OCCASION_PAGE[occasion.id]
-            ? <Link key={occasion.id} href={OCCASION_PAGE[occasion.id]}>{label(occasion)}</Link>
-            : <CollectionLink key={occasion.id} hash={occasionHash(occasion.id)}>{label(occasion)}</CollectionLink>)}
+          {nationalDay && <Link href="/national-day">{ar ? 'عيد الاتحاد' : 'National Day'}</Link>}
+          {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={occasionHash(occasion.id)}>{label(occasion)}</CollectionLink>)}
         </nav>
         <nav aria-label={t.help}>
           <h2>{t.help}</h2>

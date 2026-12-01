@@ -22,6 +22,11 @@ This cleanup preserves that newer application baseline.
 - Preserve the current three-product scroll hero, arrows, approved headline and four promises.
 - 15% off eligible first orders, MAISON15 fallback; no first-100 or advertised candle claim. Revised 20 October 2026:
   struck prices carry a calculated "NN% off" tag (40-60%, fixed per product) and the desktop side tab reads "15% + up to 60% off".
+- UAE National Day (owner, 1 December 2026): on until 11:59pm on 6 December, Dubai time, then the usual hero and welcome offer return by date
+  (`src/lib/national-day.ts`). 15% off all products, one use per customer, excluding delivery. Shoppers sign up to get the code and enter it
+  at checkout; it is never applied automatically. The code is only in the server setting `NATIONAL_DAY_OFFER_CODE` and the Shopify discount:
+  never commit it, because this repository is public. Alam boxes are delivered until 6 December.
+- Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.
 - Prices show the new UAE Dirham sign instead of the letters AED (PR #6).
 - Product names and URLs changed on 20 October 2026: every product has a brand-style name ("Eloise — Pink & White Rose Bouquet"), an
   Arabic name and a matching handle (`catalog/shopify-export/product-renames.json`). Old `/shop/<handle>` URLs redirect (next.config.ts).

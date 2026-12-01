@@ -28,6 +28,12 @@ export async function POST(request: Request) {
       cart = await updateCartDiscountCodes(body.cartId, cart.discountCodes.filter((item) => item.code.toUpperCase() !== code.toUpperCase()).map((item) => item.code), locale);
       return Response.json({ applied: false, cart }, { headers: { 'Cache-Control': 'no-store' } });
     }
+    // A National Day code the shopper entered at checkout wins: the two offers do not combine, and adding
+    // the welcome code too would make Shopify refuse one of them and stop checkout here.
+    const nationalDay = process.env.NATIONAL_DAY_OFFER_CODE?.trim().toUpperCase();
+    if (nationalDay && cart.discountCodes.some((item) => item.applicable && item.code.toUpperCase() === nationalDay)) {
+      return Response.json({ applied: false, cart }, { headers: { 'Cache-Control': 'no-store' } });
+    }
     if (session?.customerId) await assertWelcomeEligible(session.customerId);
     if (session) cart = await updateCartBuyerIdentity(body.cartId, {
       ...(session.email ? { email: session.email } : {}), ...(session.phone ? { phone: session.phone } : {}),

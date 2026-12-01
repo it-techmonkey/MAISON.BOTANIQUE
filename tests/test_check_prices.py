@@ -63,17 +63,17 @@ class SeasonalLivePrices(unittest.TestCase):
         }), patch.object(checker, 'urlopen', side_effect=fake_urlopen(products)):
             checker.check_prices()
 
-    def test_live_ledger_plus_eleven_seasonal_variants_passes(self):
+    def test_live_ledger_plus_seasonal_variants_passes(self):
         products = storefront_rows()
         self.assertEqual(sum(len(product['variants']['nodes']) for product in products if product['handle'] in {
-            'pumpkin-and-pralines', 'the-pumpkin-basket', 'jack-o-bloom', 'the-midnight-pumpkin', 'marigold-toran',
-        }), 11)  # 4 Halloween + the Toran in 7 lengths
+            'pumpkin-and-pralines', 'the-pumpkin-basket', 'jack-o-bloom', 'the-midnight-pumpkin', 'marigold-haat-bouquet',
+        }), 7)  # 4 Halloween + the Marigold Haat Bouquet in 3 sizes
         self.run_checker(products)
 
     def test_changed_seasonal_price_and_unknown_sku_fail(self):
         products = storefront_rows()
-        toran = next(product for product in products if product['handle'] == 'marigold-toran')
-        toran['variants']['nodes'][0]['price']['amount'] = '98'
+        bouquet = next(product for product in products if product['handle'] == 'marigold-haat-bouquet')
+        bouquet['variants']['nodes'][0]['price']['amount'] = '98'
         with self.assertRaisesRegex(AssertionError, 'Live seasonal price'):
             self.run_checker(products)
 

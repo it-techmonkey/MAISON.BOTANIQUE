@@ -1,11 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { trackProductClicked } from '@/lib/analytics/track';
-import { DIWALI_HANDLES, HALLOWEEN_HANDLES, REAL_PUMPKIN_HANDLES, TORAN_HANDLE, pick, seasonalExpired } from '@/lib/seasonal';
+import { HALLOWEEN_HANDLES, REAL_PUMPKIN_HANDLES, pick, seasonalExpired } from '@/lib/seasonal';
 import type { Product } from '@/lib/types';
-import { DiwaliSymbolRow } from './DiwaliSymbols';
 import Money from './Money';
 import PumpkinMark from './PumpkinMark';
 import SaleTag from './SaleTag';
@@ -26,92 +24,6 @@ function usePauseOffscreen<T extends HTMLElement>() {
     return () => io.disconnect();
   }, []);
   return ref;
-}
-
-// ---------------------------------------------------------------------------
-// Diwali: the approved round 5 band (owner, 24 Oct 2026), a little shorter.
-// Night sky with fireworks, the real toran hanging top right, diyas at the foot.
-// ---------------------------------------------------------------------------
-
-const BURSTS: Array<[number, number, number, string, number]> = [
-  [800, 320, 34, '#F6C35B', 0], [620, 70, 38, '#F07A8C', 1.1], [690, 260, 44, '#FFE9C2', 2.3], [930, 270, 50, '#F59A14', .6],
-  [1260, 300, 40, '#E6B2FF', 1.8], [1150, 250, 30, '#F6C35B', 3.2], [560, 300, 28, '#E6B2FF', 2.9], [1290, 40, 26, '#F07A8C', .2],
-];
-const svgPoint = (value: number) => Math.round(value * 1000) / 1000;
-
-function Burst({ x, y, r, color, delay }: { x: number; y: number; r: number; color: string; delay: number }) {
-  const rays = Array.from({ length: 18 }, (_, i) => {
-    const a = (i / 18) * Math.PI * 2;
-    return { x1: svgPoint(Math.cos(a) * r * .28), y1: svgPoint(Math.sin(a) * r * .28), x2: svgPoint(Math.cos(a) * r), y2: svgPoint(Math.sin(a) * r) };
-  });
-  return (
-    <g transform={`translate(${x} ${y})`} style={{ ['--d' as string]: `${-delay}s` }}>
-      <line className="sea-trail" x1="0" y1={r * 3} x2="0" y2="0" stroke={color} strokeWidth="1.4" strokeLinecap="round" pathLength={1} />
-      <g className="sea-burst">
-        {rays.map((ray, i) => <line key={i} {...ray} stroke={color} strokeWidth="1.6" strokeLinecap="round" opacity=".85" />)}
-        {rays.map((ray, i) => <circle key={`d${i}`} cx={svgPoint(ray.x2 * 1.08)} cy={svgPoint(ray.y2 * 1.08)} r="2.2" fill={color} />)}
-        <circle r={r * .12} fill={color} opacity=".5" />
-      </g>
-    </g>
-  );
-}
-
-function Diya({ x, i }: { x: number; i: number }) {
-  return (
-    <g transform={`translate(${x} ${78 + (i % 2) * 4}) scale(${i % 2 ? 1 : .9})`} style={{ ['--d' as string]: `${-((i * .37) % 1.6)}s`, ['--t' as string]: `${1.3 + (i % 4) * .17}s` }}>
-      <circle className="sea-halo" r="46" cy="-18" fill="url(#sea-halo)" />
-      <path d="M-19 -2 Q0 17 19 -2 Q17 -6 0 -6 Q-17 -6 -19 -2Z" fill="#A9492A" />
-      <path d="M-19 -2 Q0 4 19 -2 Q17 -6 0 -6 Q-17 -6 -19 -2Z" fill="#D88049" />
-      <path d="M13 -5 Q20 -9 24 -6 Q20 -3 15 -3Z" fill="#A9492A" />
-      <path className="sea-flame" d="M0 -30 C7 -18 6 -9 0 -6 C-6 -9 -7 -18 0 -30Z" fill="url(#sea-flame)" />
-    </g>
-  );
-}
-
-const PETALS = ['#F59A14', '#FAB82B', '#C2405A', '#FFF1DA'];
-
-export function DiwaliBar({ today }: { today: string }) {
-  const { ar, t, products } = useStore();
-  const ref = usePauseOffscreen<HTMLElement>();
-  const toran = pick(products, DIWALI_HANDLES).find((product) => product.id === TORAN_HANDLE);
-  if (!toran || seasonalExpired(TORAN_HANDLE, today)) return null;
-  return (
-    <>
-      <section ref={ref} className="sea sea-dw" aria-labelledby="sea-dw-title" data-track-section="home_diwali" data-track-location="home_diwali">
-        <svg className="sea-sky" viewBox="0 0 1320 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-          {Array.from({ length: 60 }, (_, i) => (
-            <circle key={i} className="sea-twinkle" cx={(i * 97) % 1320} cy={(i * 53) % 260} r={i % 5 ? 1 : 1.6} fill="#FFE9C2" style={{ animationDelay: `${(i % 7) * .4}s` }} />
-          ))}
-          {BURSTS.map(([x, y, r, color, delay]) => <Burst key={`${x}-${y}`} x={x} y={y} r={r} color={color} delay={delay} />)}
-        </svg>
-        <img className="sea-toran" src="/seasonal/toran-cut-1200.webp" srcSet="/seasonal/toran-cut-600.webp 600w, /seasonal/toran-cut-1200.webp 1200w"
-          sizes="(max-width: 860px) 100vw, 42vw" alt={t('Fresh orange and yellow marigold toran', 'إكليل قطيفة برتقالي وأصفر طازج')} width="1200" height="418" loading="lazy" decoding="async" />
-        <div className="sea-dw-copy">
-          <p className="sea-kicker">{t('Diwali · ', 'ديوالي · ')}<span className="sea-wide">{t('Sunday ', 'الأحد ')}</span>{t('8 November · Pre-orders open', '8 نوفمبر · الطلب المسبق مفتوح')}</p>
-          <h2 id="sea-dw-title">{t('Ghar wali Diwali, here in Dubai.', 'ديوالي بدفء البيت، هنا في دبي.')}</h2>
-          <p className="sea-dw-line">{t('Fresh marigold torans for your door. Pre-order now, delivered from 5 to 15 November.', 'أكاليل قطيفة طازجة لباب بيتكم. اطلبوا مسبقاً، التوصيل من 5 إلى 15 نوفمبر.')}</p>
-          <div className="sea-dw-act">
-            <Link className="sea-cta" href="/diwali">
-              <span>{t('Shop the Diwali Edition', 'تسوقوا إصدار ديوالي')}</span><span className="flip-rtl" aria-hidden="true">→</span>
-            </Link>
-            <span className="sea-from">{t('From', 'من')} <Money amount={toran.price} ar={ar} whole /></span>
-          </div>
-        </div>
-        <svg className="sea-lamps" viewBox="0 0 1320 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="sea-halo"><stop offset="0" stopColor="#FFC861" stopOpacity=".7" /><stop offset=".45" stopColor="#F59A14" stopOpacity=".2" /><stop offset="1" stopColor="#F59A14" stopOpacity="0" /></radialGradient>
-            <linearGradient id="sea-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#F0761A" /><stop offset=".55" stopColor="#FFC33D" /><stop offset="1" stopColor="#FFF4C9" /></linearGradient>
-          </defs>
-          {Array.from({ length: 26 }, (_, i) => {
-            const x = 20 + i * 51 + (i % 3) * 7, y = 84 + (i % 4) * 4;
-            return <ellipse key={`p${i}`} cx={x} cy={y} rx="5" ry="3" fill={PETALS[i % 4]} opacity=".7" transform={`rotate(${i * 37} ${x} ${y})`} />;
-          })}
-          {Array.from({ length: 11 }, (_, i) => <Diya key={i} x={60 + i * 120} i={i} />)}
-        </svg>
-      </section>
-      <DiwaliSymbolRow ar={ar} />
-    </>
-  );
 }
 
 // ---------------------------------------------------------------------------

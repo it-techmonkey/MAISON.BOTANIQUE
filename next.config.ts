@@ -14,6 +14,8 @@ const retiredProducts = new Set(['penelope-peony-birthday-bouquet']);
 const RETIRED_DESTINATION = '/shop#occasion/birthday';
 const productDestination = (handle: string) => (retiredProducts.has(handle) ? RETIRED_DESTINATION : `/shop/${handle}`);
 const allRenames = [...renamedProducts, ...interimRenames];
+// Diwali 2026 was taken down on 1 Dec 2026: its pages and the toran pieces now go to the shop.
+const takenDownDiwali = ['marigold-toran', 'the-doorstep-set', 'the-marigold-welcome', 'the-marigold-and-mithai-trunk', 'the-hosts-trunk', 'thoranam-door-arch', 'entrance-pair'];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -44,8 +46,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/diwali-hampers', destination: '/conscious-curations#diwali', permanent: true },
-      { source: '/conscious-curations/diwali', destination: '/conscious-curations#diwali', permanent: true },
+      // Same flag boxes; temporary, so /flag-day can return next November.
+      { source: '/flag-day', destination: '/national-day', permanent: false },
+      { source: '/diwali', destination: '/shop', permanent: true },
+      { source: '/diwali/:path*', destination: '/shop', permanent: true },
+      { source: '/diwali-hampers', destination: '/conscious-curations', permanent: true },
+      { source: '/conscious-curations/diwali', destination: '/conscious-curations', permanent: true },
+      ...takenDownDiwali.map((handle) => ({ source: `/shop/${handle}`, destination: '/shop', permanent: true })),
+      ...takenDownDiwali.map((handle) => ({ source: `/products/${handle}`, destination: '/shop', permanent: true })),
       { source: '/jvc', destination: '/?offer=open', permanent: true },
       ...allRenames.map(({ oldHandle, handle }) => ({ source: `/products/${oldHandle}`, destination: productDestination(handle), permanent: true })),
       ...[...retiredProducts].map((handle) => ({ source: `/products/${handle}`, destination: RETIRED_DESTINATION, permanent: true })),

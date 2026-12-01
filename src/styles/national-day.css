@@ -1,0 +1,46 @@
+/* UAE National Day 2026: the Flag Day band (flag-day.css) with three pieces, the offer button, and the /national-day grid. */
+.nd .fd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nd-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 22px 0 14px; }
+.nd .nd-cta { min-height: 50px; padding: 0 24px; border: 0; background: #F5F2EB; color: #151513; font: 600 12px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+.nd .nd-cta:hover { background: #fff; }
+.nd-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #F5F2EB; font: 500 14px/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 4px; }
+.nd.nd--page { display: block; margin-top: 0; }
+.nd.nd--page .fd-copy { max-width: 720px; }
+.nd.nd--page h1 { max-width: none; }
+.nd.nd--page .fd-tagline { max-width: none; }
+.nd-all { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: clamp(28px, 3.6vw, 48px) auto clamp(48px, 6vw, 88px); }
+.nd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(12px, 1.8vw, 24px); }
+.nd-grid .mbc-piece { display: flex; flex-direction: column; }
+.nd-grid .mbc-cap { display: flex; flex: 1; flex-direction: column; }
+.nd-grid .mbc-row { margin-top: auto; }
+.nd-shop { margin: 36px 0 0; text-align: center; font: 500 14px/1.4 var(--font-body); }
+.nd-shop a { display: inline-block; padding: 12px; color: var(--ink); }
+
+/* Home hero: Watan's dark box reaches the photo's edge and leaves a thin line there, so the fade ends early and the edge is trimmed. */
+.tt-section--national .tt-artwork__photo {
+  clip-path: inset(0 2%);
+  -webkit-mask-image: linear-gradient(to right, transparent 2%, #000 24%, #000 72%, transparent 97%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 2%, #000 24%, #000 72%, transparent 97%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+/* The offer button and collection link under the event line. */
+.tt-intro__offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0 0; }
+.tt-intro__offer :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink);
+  font: 600 14px/1.3 var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+[dir='rtl'] :is(.nd-cta, .nd-link, .tt-intro__offer button, .tt-intro__offer a) { font-family: var(--font-arabic); letter-spacing: 0; text-transform: none; }
+[dir='rtl'] :is(.nd-cta, .nd-link) { font-size: 15px; }
+
+@media (max-width: 1100px) {
+  .nd:not(.nd--page) { grid-template-columns: minmax(0, 1fr); }
+  .nd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .nd .fd-grid { display: flex; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; }
+  .nd .fd-grid::-webkit-scrollbar { display: none; }
+  .nd .fd-grid .mbc-piece { flex: 0 0 62%; scroll-snap-align: start; }
+  .nd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nd-grid .mbc-row { flex-wrap: wrap; gap: 8px; }
+  .nd-grid .mbc-add { width: 100%; justify-content: center; }
+  .nd-cta { width: 100%; }
+  .tt-intro__offer { margin-top: 4px; }
+}

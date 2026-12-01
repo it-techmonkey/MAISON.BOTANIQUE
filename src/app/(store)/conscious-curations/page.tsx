@@ -1,22 +1,17 @@
 import type { Metadata } from 'next';
-import HamperBuilder from '@/components/store/HamperBuilder';
+import Link from 'next/link';
 import CoBrand from '@/components/store/CoBrand';
-import HamperFromPrice from '@/components/store/HamperFromPrice';
-import HostGiftsLink from '@/components/store/HostGiftsLink';
 import { PageHero } from '@/components/store/blocks';
 import { T } from '@/components/store/StoreProvider';
-import { CURATED_COLLECTIONS } from '@/lib/hamper';
 import '@/styles/pages.css';
-import '@/styles/hamper.css';
+import '@/styles/conscious-curations.css';
 
 export const metadata: Metadata = {
   title: 'Conscious Curations',
   description: 'Handwoven by women artisans, made from upcycled and locally sourced materials. Curated gifts by Conscious Curations, with Maison Botanique.',
   alternates: { canonical: '/conscious-curations' },
-  openGraph: { title: 'Conscious Curations · Maison Botanique', description: 'Handwoven by women artisans, upcycled and locally sourced gifts, with homemade treats. Build your own hamper.', url: '/conscious-curations', images: [{ url: '/hamper/presets/festive.webp', width: 1024, height: 1024 }] },
+  openGraph: { title: 'Conscious Curations · Maison Botanique', description: 'Handwoven by women artisans, upcycled and locally sourced gifts, with homemade treats.', url: '/conscious-curations', images: [{ url: '/hamper/presets/festive.webp', width: 1024, height: 1024 }] },
 };
-
-const diwali = CURATED_COLLECTIONS.find((collection) => collection.slug === 'diwali')!;
 
 const PILLARS = [
   { en: 'Handwoven', ar: 'منسوج يدوياً', textEn: 'Baskets and trays woven by women artisan groups across India.', textAr: 'سلال وصواني تنسجها مجموعات حرفيات في أنحاء الهند.' },
@@ -26,7 +21,7 @@ const PILLARS = [
 
 export default function ConsciousCurationsPage() {
   return (
-    <div className="hamper cc section section--top">
+    <div className="cc section section--top">
       <PageHero
         eyebrow={{ en: 'Curated gifts · a Maison Botanique collaboration', ar: 'هدايا منسّقة · بالتعاون مع ميزون بوتانيك' }}
         title={{ en: 'Consciously chosen by you. Curated by us.', ar: 'تختارها أنت بوعي، وننسّقها نحن.' }}
@@ -36,9 +31,7 @@ export default function ConsciousCurationsPage() {
         }}
         image="/hamper/artisan.jpg">
         <CoBrand />
-        <p><a className="button" href="#diwali"><T en="Build a hamper" ar="صمّم سلتك" /></a></p>
-        <HamperFromPrice />
-        <HostGiftsLink />
+        <p><Link className="button" href="/shop"><T en="Shop gifts" ar="تسوّق الهدايا" /></Link></p>
       </PageHero>
 
       <section className="cc-pillars" aria-label="Conscious Curations">
@@ -50,15 +43,6 @@ export default function ConsciousCurationsPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="hamper-builder" id="diwali" aria-labelledby="diwali-title">
-        <div className="hamper-builder__head">
-          <p className="eyebrow"><T en={diwali.en} ar={diwali.ar} /></p>
-          <h2 id="diwali-title"><T en={diwali.titleEn} ar={diwali.titleAr} /></h2>
-          <p><T en="Pick a basket, fill it with handcrafted pieces and add a festive treat. Hand-packed by Conscious Curations with dried flowers and their brand ribbon." ar="اختر سلة، واملأها بقطع مصنوعة يدوياً، وأضف حلوى احتفالية. تُغلَّف يدوياً من Conscious Curations بالزهور المجففة وشريط العلامة." /></p>
-        </div>
-        <HamperBuilder />
       </section>
     </div>
   );

@@ -103,7 +103,7 @@ interface CatalogSelection {
   collection?: string;
   /** Leave this product out, e.g. the one on the current page. */
   exclude?: string;
-  /** Only these products, in this order (e.g. the other Diwali pieces). */
+  /** Only these products, in this order (e.g. the other pieces of a seasonal edit). */
   handles?: readonly string[];
   limit?: number;
 }

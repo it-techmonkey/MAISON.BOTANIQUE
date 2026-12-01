@@ -6,7 +6,8 @@ const piecePrice = (piece: import('@playwright/test').Locator) =>
 
 test('home page shows the approved hero headline and the collection @live', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\./ }).first()).toBeVisible();
+  // The National Day headline replaces the brand line from 1 to 6 December 2026.
+  await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\.|One nation,\s*in bloom\./ }).first()).toBeVisible();
   await expect(page.locator('#shop .mbc-piece').first()).toBeVisible();
 });
 

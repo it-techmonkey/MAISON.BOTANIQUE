@@ -1,5 +1,4 @@
-// Halloween, Diwali and Flag Day 2026: which products belong to each home-page band,
-// and the Diwali pre-order delivery window.
+// Halloween and Flag Day 2026: which products belong to each home-page band, and their delivery windows.
 //
 // Shopify holds the live products. Until the owner publishes them, a preview
 // build fills in the records from src/data/seasonal-products.json so the
@@ -12,15 +11,9 @@ import type { DeliveryRange } from '@/lib/delivery';
 import type { Product, ProductFormat } from '@/lib/types';
 
 export const HALLOWEEN_HANDLES: readonly string[] = data.halloween;
-export const DIWALI_HANDLES: readonly string[] = data.diwali;
 export const FLAGDAY_HANDLES: readonly string[] = data.flagDay;
 /** UAE Flag Day 2026: the home shelf shows on this Dubai date only; the /flag-day page and the products stay until National Day. */
 export const FLAG_DAY_DATE = '2026-11-03';
-export const TORAN_HANDLE = 'marigold-toran';
-/** Product-page name shown instead of the Shopify title (live title untouched, owner 3 Nov 2026). */
-export const DISPLAY_NAMES: Record<string, { en: string; ar: string }> = {
-  [TORAN_HANDLE]: { en: 'Fresh marigold door garland (toran)', ar: 'إكليل قطيفة طازج للباب (تورَن)' },
-};
 /** Flag Day: the round box leads the home hero on FLAG_DAY_DATE, with the Flag Day headline in place of the brand line (owner, 3 Nov 2026). */
 export const FLAG_HERO_HANDLE = 'alam-round-uae-flag-roses';
 const FLAG_HERO_COPY = {
@@ -30,30 +23,16 @@ const FLAG_HERO_COPY = {
 /** Every Flag Day box replaces the home headline with this copy whenever it is a hero slide (owner, 3 Nov 2026). Arabic is a proposal, not yet confirmed. */
 export const HERO_COPY: Record<string, typeof FLAG_HERO_COPY> = Object.fromEntries(FLAGDAY_HANDLES.map((handle) => [handle, FLAG_HERO_COPY]));
 
-/** The Diwali Edition page: where each piece goes in the home. A group with nothing in the catalogue simply does not show. */
-export const DIWALI_GROUPS = [
-  { id: 'door', en: 'For the door', ar: 'للباب', lineEn: 'Hang it over the doorway.', lineAr: 'علّقوه فوق مدخل البيت.',
-    handles: ['marigold-toran', 'thoranam-door-arch', 'entrance-pair', 'the-marigold-welcome'] },
-  { id: 'doorstep', en: 'For the doorstep', ar: 'للعتبة', lineEn: 'Light up the threshold.', lineAr: 'أضيئوا العتبة.',
-    handles: ['the-doorstep-set', 'flower-rangoli-tray', 'marigold-petal-rangoli-tray', 'marigold-urli'] },
-  { id: 'host', en: 'For the host', ar: 'للمضيف', lineEn: 'Arrive with something warm.', lineAr: 'احملوا معكم لمسة دافئة.',
-    handles: ['marigold-haat-bouquet', 'brass-lota-posy', 'the-marigold-and-mithai-trunk', 'the-hosts-trunk'] },
-] as const;
-
-/** One plain line on each card saying where it goes. */
-const USE = { door: ['Hangs on the door', 'يُعلَّق على الباب'], display: ['Hang and display', 'يُعلَّق ويُعرَض'], step: ['Place on the step', 'يوضع على العتبة'],
-  arrive: ['Arrive with it', 'تصلون به'], gift: ['Gift to the host', 'هدية للمضيف'] } as const;
-export const DIWALI_USE: Record<string, readonly [string, string]> = {
-  'marigold-toran': USE.door, 'thoranam-door-arch': USE.door, 'entrance-pair': USE.door, 'the-marigold-welcome': USE.display,
-  'the-doorstep-set': USE.step, 'flower-rangoli-tray': USE.step, 'marigold-petal-rangoli-tray': USE.step, 'marigold-urli': USE.step,
-  'marigold-haat-bouquet': USE.arrive, 'brass-lota-posy': USE.arrive, 'the-marigold-and-mithai-trunk': USE.gift, 'the-hosts-trunk': USE.gift,
-};
 /** Halloween pieces built in real pumpkins (owner confirmed 29 Oct 2026). The other two are ceramic, so they get no compostable note. */
 export const REAL_PUMPKIN_HANDLES: readonly string[] = ['pumpkin-and-pralines', 'the-pumpkin-basket'];
 
-const SEASONAL = new Set([...HALLOWEEN_HANDLES, ...DIWALI_HANDLES, ...FLAGDAY_HANDLES]);
+const SEASONAL = new Set([...HALLOWEEN_HANDLES, ...FLAGDAY_HANDLES]);
 /** Seasonal pieces stay in the collection but never stand in for a category photo (owner, 25 Oct 2026). */
 export const isSeasonal = (id: string) => SEASONAL.has(id);
+/** The marigold pieces kept after Diwali: ordinary products now, but their photos still say Diwali. */
+const MARIGOLD_HANDLES = ['flower-rangoli-tray', 'marigold-petal-rangoli-tray', 'marigold-urli', 'brass-lota-posy', 'marigold-haat-bouquet'];
+/** Pieces whose photo may stand for a category, budget or occasion. */
+export const canBeCategoryPhoto = (id: string) => !isSeasonal(id) && !MARIGOLD_HANDLES.includes(id);
 
 const DELIVERY_RANGES: Record<string, DeliveryRange> = data.deliveryRanges;
 
@@ -82,7 +61,7 @@ function previewProduct(item: typeof data.products[number], index: number): Prod
     room: room.id, category: room.en, categoryAr: room.ar,
     line: item.line, lineAr: item.lineAr, composition: item.composition, compositionAr: item.compositionAr,
     feature: '', stems: item.stems, flowers: item.flowers, format: item.format as ProductFormat,
-    order: index + 1, custom: null, productType: DIWALI_HANDLES.includes(item.id) ? 'Diwali' : room.en, vendor: 'Maison Botanique', occasions: item.occasions,
+    order: index + 1, custom: null, productType: room.en, vendor: 'Maison Botanique', occasions: item.occasions,
     image: `/seasonal/${item.id}-960.webp`, imageSmall: `/seasonal/${item.id}-480.webp`, imageAlt: item.imageAlt,
     price: lowest.price, compareAtPrice: lowest.compareAtPrice, currencyCode: 'AED', bg: '#E9E1D5', accent: '#673C43',
     description: item.composition.join(', '), descriptionAr: item.compositionAr.join('، '),
