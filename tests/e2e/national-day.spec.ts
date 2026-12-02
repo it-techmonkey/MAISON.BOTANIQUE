@@ -28,6 +28,10 @@ test('the National Day page shows every type of piece in one grid', async ({ pag
   await page.goto('/flag-day');
   await expect(page).toHaveURL(/\/national-day$/);
   await expect(page.locator('.nd-grid')).toHaveCount(1);
+  // The owner's cover photo sits above the event band and loads.
+  const cover = page.locator('.nd-cover img');
+  await expect(cover).toBeVisible();
+  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.nd-grid .mbc-piece')).toHaveCount(12);
   await expect(page.locator('main h2')).toHaveCount(0);
   await expect(page.locator('.nd-grid .first-order')).toHaveCount(12);
