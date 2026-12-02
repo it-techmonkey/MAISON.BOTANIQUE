@@ -8,10 +8,26 @@
 .nd.nd--page .fd-copy { max-width: 720px; }
 .nd.nd--page h1 { max-width: none; }
 .nd.nd--page .fd-tagline { max-width: none; }
-/* /national-day: the owner's cover photo above the event band. */
-.nd-cover { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: 0 auto; }
-.nd-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 620px; object-fit: cover; object-position: 50% 30%; }
-.nd-cover + .nd.nd--page { margin-top: 0; }
+.nd.nd-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  min-height: clamp(510px, 44vw, 620px);
+  border-top: 0;
+}
+.nd-hero::before { top: auto; bottom: 0; height: 4px; z-index: 1; }
+.nd-hero-media, .nd-hero-media::after { position: absolute; inset: 0; }
+.nd-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.nd-hero-media::after {
+  content: '';
+  background:
+    linear-gradient(var(--nd-hero-fade, to right), rgb(21 21 19 / 94%), rgb(21 21 19 / 81%) 36%, rgb(21 21 19 / 58%) 51%, transparent 82%),
+    linear-gradient(to top, rgb(21 21 19 / 46%), transparent 65%);
+}
+[dir='rtl'] .nd-hero { --nd-hero-fade: to left; }
+.nd-hero .fd-copy { position: relative; width: min(31rem, 58%); }
+.nd-hero h1 { text-wrap: balance; }
+.nd-hero .fd-note { color: #E3DCD0; }
 .nd-all { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: clamp(28px, 3.6vw, 48px) auto clamp(48px, 6vw, 88px); }
 .nd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(12px, 1.8vw, 24px); }
 .nd-grid .mbc-piece { display: flex; flex-direction: column; }
@@ -39,6 +55,10 @@
   .nd-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .nd.nd-hero { --nd-photo-space: clamp(148px, 49vw, 300px); min-height: 0; padding-block-start: var(--nd-photo-space); }
+  .nd-hero-media { bottom: auto; height: calc(var(--nd-photo-space) + 80px); }
+  .nd-hero-media::after { background: linear-gradient(to bottom, transparent 22%, rgb(21 21 19 / 25%) 44%, rgb(21 21 19 / 88%) 72%, #151513 98%); }
+  .nd-hero .fd-copy { width: 100%; }
   .nd .fd-grid { display: flex; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; }
   .nd .fd-grid::-webkit-scrollbar { display: none; }
   .nd .fd-grid .mbc-piece { flex: 0 0 62%; scroll-snap-align: start; }

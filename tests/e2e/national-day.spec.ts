@@ -23,18 +23,24 @@ test('home: three flag pieces in the hero, then the band, ribbon and links', asy
   await expect(page.locator('#shop .first-order').first()).toContainText('with code');
 });
 
-test('the National Day page shows every type of piece in one grid', async ({ page }) => {
+test('the National Day page overlays the offer on the cover photo and shows every piece in one grid', async ({ page }) => {
   await page.clock.setFixedTime(during);
   await page.goto('/flag-day');
   await expect(page).toHaveURL(/\/national-day$/);
   await expect(page.locator('.nd-grid')).toHaveCount(1);
-  // The owner's cover photo sits above the event band and loads.
-  const cover = page.locator('.nd-cover img');
+  const hero = page.getByRole('region', { name: 'One nation, in bloom.' });
+  const cover = hero.getByRole('img', { name: /UAE flag rose boxes/ });
   await expect(cover).toBeVisible();
   await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const heading = await hero.getByRole('heading', { level: 1 }).boundingBox();
+  const photo = await cover.boundingBox();
+  expect(heading!.y).toBeGreaterThan(photo!.y);
+  expect(heading!.y + heading!.height).toBeLessThan(photo!.y + photo!.height);
   await expect(page.locator('.nd-grid .mbc-piece')).toHaveCount(12);
   await expect(page.locator('main h2')).toHaveCount(0);
   await expect(page.locator('.nd-grid .first-order')).toHaveCount(12);
+  await hero.getByRole('button', { name: 'Get my 15% code' }).click();
+  await expect(page.getByRole('dialog', { name: '15% off this National Day' })).toBeVisible();
 });
 
 test.describe('sign-up', () => {
