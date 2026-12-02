@@ -15,12 +15,14 @@ test('both Alam flag boxes have records, Small AED 329 and Medium AED 429, deliv
   }
 });
 
-test('English and Arabic lines match, SKUs are unique, and the colour-spraying is disclosed', () => {
+test('English and Arabic lines match, SKUs are unique, and each box lists what it includes', () => {
   const skus = new Set();
   for (const id of data.flagDay) {
     const product = byId.get(id);
     assert.equal(product.composition.length, product.compositionAr.length, id);
-    assert.match(product.composition.join(' '), /colour-sprayed/, id);
+    // Alam Round leaves out the colour-spraying note and includes 50 chocolates (owner, 2 December 2026).
+    if (id === 'alam-round-uae-flag-roses') assert.match(product.composition.join(' '), /50 chocolates/, id);
+    else assert.match(product.composition.join(' '), /colour-sprayed/, id);
     for (const size of product.sizes) { assert.ok(!skus.has(size.sku), size.sku); skus.add(size.sku); }
   }
 });

@@ -214,22 +214,22 @@
       "id": "alam-round-uae-flag-roses",
       "no": 349,
       "sku": "MB-SE-017",
-      "name": "Alam Round — UAE Flag Roses in a Round Box",
-      "nameAr": "علم الدائري — ورود بألوان العلم في صندوق مستدير",
+      "name": "Alam Round — UAE Flag Roses and 50 Chocolates",
+      "nameAr": "علم الدائري — ورود بألوان العلم و50 قطعة شوكولاتة",
       "room": "vases",
       "format": "box",
       "flowers": ["rose"],
       "occasions": ["just-because"],
-      "line": "The UAE flag in roses, in a round box",
-      "lineAr": "علم الإمارات بالورد في صندوق مستدير",
-      "composition": ["Roses in the UAE flag layout: red, white, green and black (the green and black are colour-sprayed roses)", "Small 28 roses (10 red, 6 white, 6 green, 6 black). Medium 36 roses (12 red, 8 white, 8 green, 8 black)", "Ivory round box", "Handwritten card", "Made to order, delivered on the day you choose"],
-      "compositionAr": ["ورود بتنسيق علم الإمارات: أحمر وأبيض وأخضر وأسود (الأخضر والأسود ورود ملوّنة بالرش)", "صغير 28 وردة (10 حمراء و6 بيضاء و6 خضراء و6 سوداء). متوسط 36 وردة (12 حمراء و8 بيضاء و8 خضراء و8 سوداء)", "صندوق عاجي مستدير", "بطاقة بخط اليد", "صُنع حسب الطلب، التوصيل في اليوم الذي تختارونه"],
+      "line": "The UAE flag in roses, with 50 chocolates",
+      "lineAr": "علم الإمارات بالورد، مع 50 قطعة شوكولاتة",
+      "composition": ["Roses in the UAE flag layout: red, white, green and black", "Small 28 roses (10 red, 6 white, 6 green, 6 black). Medium 36 roses (12 red, 8 white, 8 green, 8 black)", "Ivory round box", "50 chocolates in red, green, white and black, in an ivory gift box", "Handwritten card", "Made to order, delivered on the day you choose"],
+      "compositionAr": ["ورود بتنسيق علم الإمارات: أحمر وأبيض وأخضر وأسود", "صغير 28 وردة (10 حمراء و6 بيضاء و6 خضراء و6 سوداء). متوسط 36 وردة (12 حمراء و8 بيضاء و8 خضراء و8 سوداء)", "صندوق عاجي مستدير", "50 قطعة شوكولاتة بالأحمر والأخضر والأبيض والأسود في علبة هدايا عاجية", "بطاقة بخط اليد", "صُنع حسب الطلب، التوصيل في اليوم الذي تختارونه"],
       "stems": 36,
-      "imageAlt": "Ivory round hat box of red, white, green and black roses laid out as the UAE flag",
+      "imageAlt": "Alam Round rose box in the UAE flag colours with an ivory box of 50 chocolates in red, green, white and black",
       "option": "Size",
       "sizes": [
-        { "id": "small", "sku": "MB-SE-017-SML", "name": "Small", "nameAr": "صغير", "detail": "28 roses", "detailAr": "28 وردة", "price": 329, "compareAtPrice": 366 },
-        { "id": "medium", "sku": "MB-SE-017-MED", "name": "Medium", "nameAr": "متوسط", "detail": "36 roses", "detailAr": "36 وردة", "price": 429, "compareAtPrice": 477 }
+        { "id": "small", "sku": "MB-SE-017-SML", "name": "Small", "nameAr": "صغير", "detail": "28 roses + 50 chocolates", "detailAr": "28 وردة + 50 قطعة شوكولاتة", "price": 329, "compareAtPrice": 366 },
+        { "id": "medium", "sku": "MB-SE-017-MED", "name": "Medium", "nameAr": "متوسط", "detail": "36 roses + 50 chocolates", "detailAr": "36 وردة + 50 قطعة شوكولاتة", "price": 429, "compareAtPrice": 477 }
       ]
     }
   ]
