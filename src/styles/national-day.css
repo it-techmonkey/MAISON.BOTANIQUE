@@ -8,6 +8,10 @@
 .nd.nd--page .fd-copy { max-width: 720px; }
 .nd.nd--page h1 { max-width: none; }
 .nd.nd--page .fd-tagline { max-width: none; }
+/* /national-day: the owner's cover photo above the event band. */
+.nd-cover { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: 0 auto; }
+.nd-cover img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 620px; object-fit: cover; object-position: 50% 30%; }
+.nd-cover + .nd.nd--page { margin-top: 0; }
 .nd-all { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: clamp(28px, 3.6vw, 48px) auto clamp(48px, 6vw, 88px); }
 .nd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(12px, 1.8vw, 24px); }
 .nd-grid .mbc-piece { display: flex; flex-direction: column; }

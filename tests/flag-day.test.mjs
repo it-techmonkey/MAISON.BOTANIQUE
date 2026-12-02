@@ -5,11 +5,14 @@ import test from 'node:test';
 const data = JSON.parse(readFileSync(new URL('../src/data/seasonal-products.json', import.meta.url), 'utf8'));
 const byId = new Map(data.products.map((product) => [product.id, product]));
 
-test('both Alam flag boxes have records, Small AED 329 and Medium AED 429, delivered from 3 November (Flag Day)', () => {
+// Alam Round became 30 and 40 roses with 50 chocolates, at AED 389 and 489 (owner, 2 December 2026).
+const PRICES = { 'alam-heart-uae-flag-roses': [['Small', 329], ['Medium', 429]], 'alam-round-uae-flag-roses': [['Small', 389], ['Medium', 489]] };
+
+test('both Alam flag boxes have records at their own prices, delivered from 3 November (Flag Day)', () => {
   assert.equal(data.flagDay.length, 2);
   for (const id of data.flagDay) {
     const sizes = byId.get(id).sizes;
-    assert.deepEqual(sizes.map((size) => [size.name, size.price]), [['Small', 329], ['Medium', 429]], id);
+    assert.deepEqual(sizes.map((size) => [size.name, size.price]), PRICES[id], id);
     assert.deepEqual(data.deliveryRanges[id], { from: '2026-11-03', to: '2026-12-06' }, id);
     for (const size of sizes) assert.equal(size.compareAtPrice, Math.round(size.price / 0.9), `${id} ${size.name}`);
   }

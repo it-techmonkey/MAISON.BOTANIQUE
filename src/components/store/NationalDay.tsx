@@ -71,6 +71,11 @@ export default function NationalDayPage() {
   );
   return (
     <>
+      <figure className="nd-cover">
+        <img src="/national-day/cover-1536.webp" srcSet="/national-day/cover-768.webp 768w, /national-day/cover-1536.webp 1536w" sizes="(max-width: 1360px) 100vw, 1320px"
+          alt={t('UAE flag rose boxes and boxes of chocolates in red, green, white and black on a marble table', 'صناديق ورود بألوان علم الإمارات وعلب شوكولاتة بالأحمر والأخضر والأبيض والأسود على طاولة رخامية')}
+          width="1536" height="1024" fetchPriority="high" decoding="async" />
+      </figure>
       <section className="fd nd nd--page" aria-labelledby="nd-title" data-track-section="national_day_page" data-track-location="national_day_page"><EventCopy page /></section>
       <section className="nd-all mbc" aria-label={t('National Day flowers and gifts', 'زهور وهدايا عيد الاتحاد')} data-track-section="national_day_grid" data-track-location="national_day_page">
         <div className="nd-grid">{items.map((product, index) => <Piece key={product.id} product={product} index={index} onOpen={onOpen} />)}</div>
