@@ -12,8 +12,7 @@ import {
   type DeliverySchedule, type ScheduleProblem,
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
-import { savedNationalDayCode } from '@/lib/national-day';
-import { SITE_URL } from '@/lib/site';
+import { DELIVERY_FEES, OFFER_CODE, SITE_URL } from '@/lib/site';
 import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
@@ -23,7 +22,6 @@ import SaleTag from './SaleTag';
 import { useStore } from './StoreProvider';
 import { WhatsAppIcon } from './WhatsAppButton';
 import Money from './Money';
-import { DELIVERY_FEES } from '@/lib/site';
 
 const NOTE_LIMIT = 280;
 
@@ -47,7 +45,7 @@ const copy = {
     deliveryLine: 'Arrives', askAbout: 'Ask about this gift on WhatsApp', askUs: 'Ask us',
     helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead',
     addBag: 'Add to bag', subtotal: 'Subtotal',
-    offerLine: 'Welcome offer: 15% off your first order with your code at checkout.',
+    offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
     included: "What's included", alsoLike: 'You may also like',
     previewCheckout: 'Preview checkout', secureCheckout: 'Continue to secure checkout',
     reviewTitle: 'Checkout preview', reviewIntro: 'Your selections are saved in this browser for up to 30 days. Checkout is not connected yet; no order or payment will be taken.',
@@ -84,7 +82,7 @@ const copy = {
     deliveryLine: 'موعد الوصول', askAbout: 'استفسر عن هذه الهدية عبر واتساب', askUs: 'اسألنا',
     helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك',
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
-    offerLine: 'عرض الترحيب: خصم ١٥٪ على طلبك الأول برمزك عند الدفع.',
+    offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
     previewCheckout: 'معاينة الدفع', secureCheckout: 'متابعة الدفع الآمن',
     reviewTitle: 'معاينة الدفع', reviewIntro: 'اختياراتك محفوظة في هذا المتصفح لمدة تصل إلى ٣٠ يومًا. الدفع غير متصل بعد؛ لن يُنشأ طلب أو تُحصّل دفعة.',
@@ -496,7 +494,7 @@ function bagSummary(lines: CartLineView[], arabic: boolean) {
 }
 
 function Bag() {
-  const { ar, locale, live, cart, setCartOpen, openOffer, nationalDay } = useStore();
+  const { ar, locale, live, cart, setCartOpen, openOffer } = useStore();
   const t = copy[ar ? 'ar' : 'en'];
   const { lines, subtotal } = cart;
   const now = useDubaiNow();
@@ -504,27 +502,23 @@ function Bag() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [welcomeCode, setWelcomeCode] = useState('');
-  const [nationalCode, setNationalCode] = useState('');
-  const [codeCopied, setCodeCopied] = useState(false);
   const [useWelcome, setUseWelcome] = useState(true);
   const welcomeAttempt = useRef('');
   const [problem, setProblem] = useState<ScheduleProblem | null>(null);
   useEffect(() => {
     const sync = () => {
-      try { setWelcomeCode(JSON.parse(localStorage.getItem('mb-launch-offer-v1') || '{}').code || ''); } catch { /* No offer. */ }
-      setNationalCode(nationalDay ? savedNationalDayCode() : '');
+      try { const { code } = JSON.parse(localStorage.getItem('mb-launch-offer-v1') || '{}'); setWelcomeCode(code === OFFER_CODE ? code : ''); } catch { /* No offer. */ }
     };
     sync();
     window.addEventListener('maison-offer-changed', sync);
     return () => window.removeEventListener('maison-offer-changed', sync);
-  }, [nationalDay]);
+  }, []);
   useEffect(() => {
-    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}:${nationalCode}`;
+    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}`;
     if (!welcomeCode || !cart.shopifyCart || !cart.applyWelcomeOffer || welcomeAttempt.current === key) return;
     welcomeAttempt.current = key;
-    // With a National Day code this takes the welcome code off again (use-shop-cart.ts); the new code is never applied here.
-    void cart.applyWelcomeOffer().catch(() => !nationalCode && setError(ar ? 'تعذّر تطبيق العرض. يمكنك المتابعة بدونه.' : 'The welcome offer could not be applied. You can continue without it.'));
-  }, [welcomeCode, nationalCode, cart.shopifyCart?.id, cart.applyWelcomeOffer, ar]);
+    void cart.applyWelcomeOffer().catch(() => setError(ar ? 'تعذّر تطبيق العرض. يمكنك المتابعة بدونه.' : 'The welcome offer could not be applied. You can continue without it.'));
+  }, [welcomeCode, cart.shopifyCart?.id, cart.applyWelcomeOffer, ar]);
 
   // The bag's own copy of the schedule while it is incomplete; complete
   // choices are saved to the cart straight away.
@@ -596,16 +590,10 @@ function Bag() {
   const discounted = welcomeApplied && afterDiscount.amount < subtotal.amount;
   const welcome = (
     <section className="bag-welcome">
-      {nationalCode ? <>
-        <p className="bag-code">{ar ? 'رمز عيد الاتحاد:' : 'Your National Day code:'} <strong dir="ltr">{nationalCode}</strong>
-          <button type="button" onClick={() => { void navigator.clipboard?.writeText(nationalCode).then(() => { setCodeCopied(true); window.setTimeout(() => setCodeCopied(false), 2000); }).catch(() => {}); }}>{codeCopied ? (ar ? 'تم النسخ' : 'Copied') : (ar ? 'انسخ الرمز' : 'Copy code')}</button></p>
-        <p className="bag-welcome-hint">{ar ? 'أدخل الرمز عند الدفع للحصول على خصم ١٥٪.' : 'Enter it at checkout for 15% off.'}</p>
-      </> : nationalDay ? <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'سجّل للحصول على خصم ١٥٪ بمناسبة عيد الاتحاد' : 'Sign up for 15% off this National Day'}</button> : null}
-      {nationalCode ? null : welcomeCode ? <>
+      {welcomeCode ? <>
         <p>{welcomeApplied ? (ar ? 'تم تطبيق خصم الترحيب' : 'Welcome discount applied') : (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')}</p>
-        {/^MB15-/i.test(welcomeCode) && <p className="bag-welcome-hint">{ar ? 'استخدم البريد الإلكتروني نفسه عند الدفع.' : 'Use the same email at checkout.'}</p>}
         <label><input type="checkbox" checked={useWelcome} onChange={(event) => { setUseWelcome(event.target.checked); void cart.applyWelcomeOffer?.(event.target.checked).catch(() => setError(t.error)); }} />{ar ? 'استخدم عرض الترحيب' : 'Use my welcome offer'}</label>
-      </> : nationalDay ? null : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على خصم ١٥٪ على طلبك الأول' : 'Get 15% off your first order'}</button>}
+      </> : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على خصم ١٠ دراهم على طلبك الأول' : 'Get AED 10 off your first order'}</button>}
     </section>
   );
 

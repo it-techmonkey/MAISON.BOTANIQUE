@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { '/shop/*/opengraph-image*': ['./public/collection/**'] },
   async headers() {
     return [{
+      // Font files never change under the same name.
+      source: '/assets/fonts/:file*',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    }, {
       source: '/:path*',
       headers: [
         { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },

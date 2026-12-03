@@ -1,0 +1,5 @@
+Fonts in this folder are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+Cormorant Garamond: Copyright the Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)
+DM Sans: Copyright the DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+Noto Naskh Arabic: Copyright the Noto Project Authors (https://github.com/notofonts/arabic)
