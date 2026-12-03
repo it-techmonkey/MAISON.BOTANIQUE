@@ -2,7 +2,7 @@
 
 Reads catalog/shopify-export/variant-prices.csv, keeps every selling price as it
 is, and rewrites compare_at_price with the rule in strikethrough_rule.py
-(40-60% off, fixed per product). Run scripts/sync_preview_prices.py afterwards
+(40-60% off, fixed per product). Rows with source 'owner' are left as set. Run scripts/sync_preview_prices.py afterwards
 to apply the ledger to the bundled preview catalogue. Shopify is not touched:
 the live catalogue only changes when scripts/shopify-catalog-sync.mjs is run.
 
@@ -23,6 +23,8 @@ def main():
         fields = reader.fieldnames
         rows = list(reader)
     for row in rows:
+        if row["source"] == "owner":
+            continue
         row["compare_at_price"] = f"{strikethrough(row['price'], row['handle']):.2f}"
     with open(LEDGER, "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)

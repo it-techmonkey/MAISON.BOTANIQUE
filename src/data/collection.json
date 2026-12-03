@@ -11,7 +11,7 @@
       "name": "Aimée — Red Rose Bouquet",
       "nameAr": "إيميه — باقة ورد أحمر",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -21,8 +21,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-065-SIG",
-          "price": 289.0,
-          "compareAtPrice": 420.0
+          "price": 259.0,
+          "compareAtPrice": 599.0
         },
         {
           "id": "grand",
@@ -30,10 +30,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 181.0,
+          "add": 211.0,
           "sku": "MB-RB-065-GRD",
           "price": 470.0,
-          "compareAtPrice": 839.0
+          "compareAtPrice": 1099.0
         },
         {
           "id": "luxe",
@@ -41,10 +41,10 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 651.0,
+          "add": 681.0,
           "sku": "MB-RB-065-LUX",
           "price": 940.0,
-          "compareAtPrice": 1679.0
+          "compareAtPrice": 2199.0
         }
       ],
       "line": "51 red roses, white wrap, red ribbon",
@@ -75,7 +75,7 @@
       "image": "/collection/aimee-red-rose-bouquet-960.webp",
       "imageSmall": "/collection/aimee-red-rose-bouquet-480.webp",
       "alt": "Aimée — Red Rose Bouquet - Hand-selected red roses in white wrap, by Maison Botanique",
-      "compareAtPrice": 420.0
+      "compareAtPrice": 599.0
     },
     {
       "id": "eloise-pink-and-white-rose-bouquet",
@@ -83,7 +83,7 @@
       "name": "Eloise — Pink & White Rose Bouquet",
       "nameAr": "إيلويز — باقة ورد وردي وأبيض",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -93,8 +93,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-049-SIG",
-          "price": 289.0,
-          "compareAtPrice": 560.0
+          "price": 259.0,
+          "compareAtPrice": 699.0
         },
         {
           "id": "grand",
@@ -102,10 +102,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 181.0,
+          "add": 211.0,
           "sku": "MB-RB-049-GRD",
           "price": 470.0,
-          "compareAtPrice": 1119.0
+          "compareAtPrice": 1269.0
         },
         {
           "id": "luxe",
@@ -113,10 +113,10 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 651.0,
+          "add": 681.0,
           "sku": "MB-RB-049-LUX",
           "price": 940.0,
-          "compareAtPrice": 2238.0
+          "compareAtPrice": 2549.0
         }
       ],
       "line": "51 pink and white roses, ivory wrap",
@@ -144,7 +144,7 @@
       "image": "/collection/eloise-pink-and-white-rose-bouquet-960.webp",
       "imageSmall": "/collection/eloise-pink-and-white-rose-bouquet-480.webp",
       "alt": "Eloise — Pink & White Rose Bouquet - Hand-selected pink and white roses, by Maison Botanique",
-      "compareAtPrice": 560.0
+      "compareAtPrice": 699.0
     },
     {
       "id": "beau-red-roses-in-glass-with-plush-bear",
@@ -152,7 +152,7 @@
       "name": "Beau — Red Roses in Glass with Plush Bear",
       "nameAr": "بو — ورد أحمر في زجاج مع دبدوب",
       "room": "gifts",
-      "price": 469.0,
+      "price": 410.0,
       "sizes": [
         {
           "id": "signature",
@@ -162,8 +162,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-TC-001-SIG",
-          "price": 469.0,
-          "compareAtPrice": 853.0
+          "price": 410.0,
+          "compareAtPrice": 999.0
         },
         {
           "id": "grand",
@@ -171,10 +171,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 446.0,
+          "add": 389.0,
           "sku": "MB-TC-001-GRD",
-          "price": 915.0,
-          "compareAtPrice": 1664.0
+          "price": 799.0,
+          "compareAtPrice": 1949.0
         },
         {
           "id": "luxe",
@@ -182,10 +182,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 915.0,
+          "add": 789.0,
           "sku": "MB-TC-001-LUX",
-          "price": 1384.0,
-          "compareAtPrice": 2516.0
+          "price": 1199.0,
+          "compareAtPrice": 2929.0
         }
       ],
       "line": "30 red roses in glass, plush bear",
@@ -218,7 +218,7 @@
       "image": "/collection/beau-red-roses-in-glass-with-plush-bear-960.webp",
       "imageSmall": "/collection/beau-red-roses-in-glass-with-plush-bear-480.webp",
       "alt": "Beau — Red Roses in Glass with Plush Bear - 30 Red Roses, by Maison Botanique",
-      "compareAtPrice": 853.0
+      "compareAtPrice": 999.0
     },
     {
       "id": "rosamund-blush-pink-rose-bouquet",
@@ -226,7 +226,7 @@
       "name": "Rosamund — Blush Pink Rose Bouquet",
       "nameAr": "روزاموند — باقة ورد وردي فاتح",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "mb-rb-047-51",
@@ -235,8 +235,8 @@
           "nameAr": "51 roses",
           "detail": "51 roses",
           "detailAr": "51 roses",
-          "price": 289.0,
-          "compareAtPrice": 522.0,
+          "price": 259.0,
+          "compareAtPrice": 649.0,
           "add": 0.0
         },
         {
@@ -247,8 +247,8 @@
           "detail": "101 roses",
           "detailAr": "101 roses",
           "price": 470.0,
-          "compareAtPrice": 1044.0,
-          "add": 181.0
+          "compareAtPrice": 1179.0,
+          "add": 211.0
         },
         {
           "id": "mb-rb-047-201",
@@ -258,8 +258,8 @@
           "detail": "201 roses",
           "detailAr": "201 roses",
           "price": 940.0,
-          "compareAtPrice": 2089.0,
-          "add": 651.0
+          "compareAtPrice": 2349.0,
+          "add": 681.0
         },
         {
           "id": "mb-rb-047-301",
@@ -269,8 +269,8 @@
           "detail": "301 roses",
           "detailAr": "301 roses",
           "price": 1410.0,
-          "compareAtPrice": 3133.0,
-          "add": 1121.0
+          "compareAtPrice": 3529.0,
+          "add": 1151.0
         },
         {
           "id": "mb-rb-047-401",
@@ -280,8 +280,8 @@
           "detail": "401 roses",
           "detailAr": "401 roses",
           "price": 1880.0,
-          "compareAtPrice": 4178.0,
-          "add": 1591.0
+          "compareAtPrice": 4699.0,
+          "add": 1621.0
         },
         {
           "id": "mb-rb-047-501",
@@ -291,8 +291,8 @@
           "detail": "501 roses",
           "detailAr": "501 roses",
           "price": 2350.0,
-          "compareAtPrice": 5222.0,
-          "add": 2061.0
+          "compareAtPrice": 5879.0,
+          "add": 2091.0
         }
       ],
       "line": "51 blush roses, soft pink wrap",
@@ -318,7 +318,7 @@
       "image": "/collection/rosamund-blush-pink-rose-bouquet-960.webp",
       "imageSmall": "/collection/rosamund-blush-pink-rose-bouquet-480.webp",
       "alt": "Rosamund — Blush Pink Rose Bouquet - Hand-selected blush pink roses, by Maison Botanique",
-      "compareAtPrice": 522.0
+      "compareAtPrice": 649.0
     },
     {
       "id": "perle-100-white-rose-bouquet",
@@ -468,7 +468,7 @@
       "name": "Aveline — Red, Pink & White Rose Bouquet",
       "nameAr": "أفلين — باقة ورد أحمر ووردي وأبيض",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -478,8 +478,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-051-SIG",
-          "price": 289.0,
-          "compareAtPrice": 420.0
+          "price": 259.0,
+          "compareAtPrice": 679.0
         },
         {
           "id": "grand",
@@ -487,10 +487,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 181.0,
+          "add": 211.0,
           "sku": "MB-RB-051-GRD",
           "price": 470.0,
-          "compareAtPrice": 839.0
+          "compareAtPrice": 1239.0
         },
         {
           "id": "luxe",
@@ -498,10 +498,10 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 651.0,
+          "add": 681.0,
           "sku": "MB-RB-051-LUX",
           "price": 940.0,
-          "compareAtPrice": 1679.0
+          "compareAtPrice": 2479.0
         }
       ],
       "line": "51 roses",
@@ -530,7 +530,7 @@
       "image": "/collection/aveline-red-pink-and-white-rose-bouquet-960.webp",
       "imageSmall": "/collection/aveline-red-pink-and-white-rose-bouquet-480.webp",
       "alt": "Aveline — Red, Pink & White Rose Bouquet - Hand-selected red, pink and white roses, by Maison Botanique",
-      "compareAtPrice": 420.0
+      "compareAtPrice": 679.0
     },
     {
       "id": "nacre-pearl-white-rose-bouquet",
@@ -538,7 +538,7 @@
       "name": "Nacre — Pearl White Rose Bouquet",
       "nameAr": "ناكر — باقة ورد أبيض لؤلؤي",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -548,8 +548,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-052-SIG",
-          "price": 289.0,
-          "compareAtPrice": 405.0
+          "price": 259.0,
+          "compareAtPrice": 579.0
         },
         {
           "id": "grand",
@@ -557,10 +557,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 181.0,
+          "add": 211.0,
           "sku": "MB-RB-052-GRD",
           "price": 470.0,
-          "compareAtPrice": 810.0
+          "compareAtPrice": 1049.0
         },
         {
           "id": "luxe",
@@ -568,10 +568,10 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 651.0,
+          "add": 681.0,
           "sku": "MB-RB-052-LUX",
           "price": 940.0,
-          "compareAtPrice": 1621.0
+          "compareAtPrice": 2099.0
         }
       ],
       "line": "51 roses",
@@ -598,7 +598,7 @@
       "image": "/collection/nacre-pearl-white-rose-bouquet-960.webp",
       "imageSmall": "/collection/nacre-pearl-white-rose-bouquet-480.webp",
       "alt": "Nacre — Pearl White Rose Bouquet - Hand-selected pearly white roses, by Maison Botanique",
-      "compareAtPrice": 405.0
+      "compareAtPrice": 579.0
     },
     {
       "id": "cadeau-flowers-and-chocolate-box",
@@ -3927,7 +3927,7 @@
       "name": "Ines — Red & White Rose Bouquet",
       "nameAr": "إينيس — باقة ورد أحمر وأبيض",
       "room": "roses",
-      "price": 289.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -3937,8 +3937,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-054-SIG",
-          "price": 289.0,
-          "compareAtPrice": 522.0
+          "price": 259.0,
+          "compareAtPrice": 629.0
         },
         {
           "id": "grand",
@@ -3946,10 +3946,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 181.0,
+          "add": 211.0,
           "sku": "MB-RB-054-GRD",
           "price": 470.0,
-          "compareAtPrice": 1044.0
+          "compareAtPrice": 1149.0
         },
         {
           "id": "luxe",
@@ -3957,10 +3957,10 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 651.0,
+          "add": 681.0,
           "sku": "MB-RB-054-LUX",
           "price": 940.0,
-          "compareAtPrice": 2089.0
+          "compareAtPrice": 2299.0
         }
       ],
       "line": "51 roses",
@@ -3987,7 +3987,7 @@
       "image": "/collection/ines-red-and-white-rose-bouquet-960.webp",
       "imageSmall": "/collection/ines-red-and-white-rose-bouquet-480.webp",
       "alt": "White & Red Roses bouquet - Hand-selected white roses and red roses, by Maison Botanique",
-      "compareAtPrice": 522.0
+      "compareAtPrice": 629.0
     },
     {
       "id": "bonbon-birthday-baby-rose-bouquet-with-balloons",
@@ -12781,7 +12781,7 @@
       "name": "Garance — Red Rose & Orchid Box",
       "nameAr": "غارانس — صندوق ورد أحمر وأوركيد",
       "room": "vases",
-      "price": 1075.0,
+      "price": 325.0,
       "sizes": [
         {
           "id": "signature",
@@ -12791,8 +12791,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-BX-029-SIG",
-          "price": 1075.0,
-          "compareAtPrice": 2500.0
+          "price": 325.0,
+          "compareAtPrice": 899.0
         },
         {
           "id": "grand",
@@ -12800,10 +12800,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1021.0,
+          "add": 574.0,
           "sku": "MB-BX-029-GRD",
-          "price": 2096.0,
-          "compareAtPrice": 4874.0
+          "price": 899.0,
+          "compareAtPrice": 2499.0
         },
         {
           "id": "luxe",
@@ -12811,10 +12811,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 2096.0,
+          "add": 974.0,
           "sku": "MB-BX-029-LUX",
-          "price": 3171.0,
-          "compareAtPrice": 7374.0
+          "price": 1299.0,
+          "compareAtPrice": 3599.0
         }
       ],
       "line": "50 stems of red roses and 2 stems of Phalaenopsis orchid on top beauti",
@@ -12844,7 +12844,7 @@
       "image": "/collection/garance-red-rose-and-orchid-box-960.webp",
       "imageSmall": "/collection/garance-red-rose-and-orchid-box-480.webp",
       "alt": "Garance — Red Rose & Orchid Box - 50 stems of red roses and 2 stems of Phalaenopsis orchid on top beautifully arranged in white round box, by Maison Botanique",
-      "compareAtPrice": 2500.0
+      "compareAtPrice": 899.0
     },
     {
       "id": "gaia-gerbera-and-rose-box",
