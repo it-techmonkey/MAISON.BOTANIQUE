@@ -12,7 +12,7 @@ import '@/styles/collection.css';
 import '@/styles/flag-day.css';
 import '@/styles/national-day.css';
 
-/** The event, the offer and its terms. The code itself is only given after the sign-up. */
+/** The event and the welcome offer. */
 function EventCopy({ page = false }: { page?: boolean }) {
   const { t, openOffer } = useStore();
   const Title = page ? 'h1' : 'h2';
@@ -20,14 +20,13 @@ function EventCopy({ page = false }: { page?: boolean }) {
     <div className="fd-copy">
       <p className="fd-pill"><i aria-hidden="true" />{t('UAE National Day · Eid Al Etihad', 'اليوم الوطني · عيد الاتحاد')}</p>
       <Title id="nd-title">{t('One nation, in bloom.', 'وطن واحد يزهر.')}</Title>
-      <p className="fd-tagline">{t('15% off all flowers and gifts', 'خصم ١٥٪ على جميع الزهور والهدايا')}</p>
-      <p className="fd-line">{t('Sign up for your National Day code, then enter it at checkout.', 'سجّلوا للحصول على رمز عيد الاتحاد، ثم أدخلوه عند الدفع.')}</p>
-      <p className="fd-deliver">{t('Until 6 December', 'حتى ٦ ديسمبر')}</p>
+      <p className="fd-tagline">{t('AED 10 off your first order', 'خصم ١٠ دراهم على طلبك الأول')}</p>
+      <p className="fd-line">{t('Sign up for your code, then use it at checkout.', 'سجّلوا للحصول على الرمز، ثم استخدموه عند الدفع.')}</p>
       <div className="nd-act">
-        <button type="button" className="nd-cta" onClick={openOffer}>{t('Get my 15% code', 'احصلوا على رمز الخصم')}</button>
+        <button type="button" className="nd-cta" onClick={openOffer}>{t('Get AED 10 off', 'احصلوا على خصم ١٠ دراهم')}</button>
         {!page && <Link className="nd-link" href="/national-day">{t('See the National Day collection', 'تصفّحوا مجموعة عيد الاتحاد')} <span className="flip-rtl" aria-hidden="true">→</span></Link>}
       </div>
-      <p className="fd-note">{t('One use per customer. Excludes delivery. Cannot be combined with other discount codes.', 'استخدام واحد لكل عميل. لا يشمل التوصيل، ولا يُجمع مع رموز خصم أخرى.')}</p>
+      <p className="fd-note">{t('One use per customer. First order only.', 'استخدام واحد لكل عميل. للطلب الأول فقط.')}</p>
       <p className="fd-note">{t('The black roses, and the green roses in the Alam boxes, are colour-sprayed.', 'الورود السوداء، والورود الخضراء في صندوقي علم، ملوّنة بالرش.')}</p>
     </div>
   );
@@ -64,7 +63,7 @@ export default function NationalDayPage() {
       <div className="fd-copy">
         <p className="fd-pill"><i aria-hidden="true" />{t('UAE National Day · Eid Al Etihad', 'اليوم الوطني · عيد الاتحاد')}</p>
         <h1 id="nd-title">{t('Thank you for celebrating with us.', 'شكراً لاحتفالكم معنا.')}</h1>
-        <p className="fd-line">{t('Our National Day offer has ended.', 'انتهى عرض عيد الاتحاد.')}</p>
+        <p className="fd-line">{t('Our National Day collection has closed.', 'انتهت مجموعة عيد الاتحاد.')}</p>
         <p className="fd-more">{shop}</p>
       </div>
     </section>

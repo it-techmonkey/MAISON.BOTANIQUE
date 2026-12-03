@@ -9,7 +9,6 @@ import {
   type DeliverySchedule, type ScheduleProblem,
 } from '@/lib/delivery';
 import { isValidDate } from '@/lib/format';
-import { savedNationalDayCode } from '@/lib/national-day';
 import { isShopifyConfigured } from '@/lib/shopify/config';
 import { useDubaiNow } from '@/lib/use-today';
 import {
@@ -412,8 +411,7 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
       if (!code) return false;
       const response = await fetch('/api/offer-cart', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        // A National Day sign-up takes the welcome code off the bag, so the shopper can enter theirs at checkout.
-        body: JSON.stringify({ cartId: current.id, code, enabled: enabled && !savedNationalDayCode(), locale: localeRef.current }),
+        body: JSON.stringify({ cartId: current.id, code, enabled, locale: localeRef.current }),
       });
       if (!response.ok) throw new Error('Welcome offer could not be applied');
       const result = await response.json();
@@ -426,8 +424,7 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
 
   const checkoutUrl = useCallback(async (checkoutLocale: Locale, withOffer = true) => {
     await queue.current; // a gift note saved a moment ago must reach the cart first
-    if (savedNationalDayCode()) await applyWelcomeOffer(false).catch(() => false); // never blocks checkout
-    else await applyWelcomeOffer(withOffer);
+    await applyWelcomeOffer(withOffer);
     const current = cartRef.current;
     if (!current) return null;
     // No checkout URL is handed out without a delivery date and time that can

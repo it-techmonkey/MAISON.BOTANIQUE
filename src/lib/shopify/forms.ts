@@ -21,9 +21,6 @@ const TAGS: Record<EnquiryInput['kind'], string[]> = {
   offer: ['welcome-offer', 'website'],
 };
 
-/** National Day sign-ups get their own tag, so they are not counted as welcome-offer sign-ups. */
-const tagsFor = (input: EnquiryInput) => (input.campaign === 'national-day' ? ['national-day-offer', 'website'] : TAGS[input.kind]);
-
 interface UserError { field?: string[] | null; message: string }
 
 // No consentUpdatedAt: Shopify stamps its own time. Sending ours fails whenever
@@ -40,7 +37,7 @@ function splitName(name: string) {
 
 /** Launch offer by WhatsApp: finds or creates the customer by phone, subscribed to SMS marketing. */
 async function upsertPhoneCustomer(input: EnquiryInput) {
-  const tags = tagsFor(input);
+  const tags = TAGS[input.kind];
   const smsConsent = input.consent ? subscribedConsent() : undefined;
   const found = await adminFetch<{ customer: { id: string; smsMarketingConsent: { marketingState: string } | null } | null }>(`#graphql
     query OfferCustomer($phone: String!) {
@@ -71,7 +68,7 @@ async function upsertPhoneCustomer(input: EnquiryInput) {
 /** Finds the customer for this email, or creates one. Returns the customer ID. */
 export async function upsertCustomer(input: EnquiryInput) {
   if (input.kind === 'offer' && input.phone) return upsertPhoneCustomer(input);
-  const tags = tagsFor(input);
+  const tags = TAGS[input.kind];
   const subscribe = (input.kind === 'newsletter' || input.kind === 'offer') && input.consent;
 
   const found = await adminFetch<{ customer: { id: string; emailMarketingConsent: { marketingState: string } | null } | null }>(`#graphql

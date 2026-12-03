@@ -4,8 +4,6 @@ import assert from 'node:assert/strict';
 process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN = 'test-maison.myshopify.com';
 process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN = 'test-public';
 process.env.SHOPIFY_FORMS_ADMIN_TOKEN = 'test-forms';
-process.env.SHOPIFY_DISCOUNTS_ADMIN_TOKEN = 'test-discounts';
-process.env.OFFER_CODE_SECRET = 'test-code-secret-with-at-least-32-characters';
 process.env.OFFER_SESSION_SECRET = 'test-cookie-secret-with-at-least-32-characters';
 delete process.env.VERCEL;
 const { parseEnquiry } = await import('../src/lib/enquiry.ts');
@@ -53,37 +51,19 @@ test('budget boundaries have no gaps or overlap; one Money product is sufficient
   assert.equal(liveCatalogGroups([product]).findGroup('money').count, 1);
 });
 
-test('personal codes are customer-bound, single-use, idempotent and first-order only', async () => {
+test('the shared welcome code is given for a first order only', async () => {
   const originalFetch = global.fetch;
-  const codes = new Set();
-  let orders = '0', creates = 0;
+  let orders = '0';
   global.fetch = async (_url, options) => {
-    const { query, variables } = JSON.parse(options.body);
-    if (query.includes('WelcomeEligibility')) return Response.json({ data: { customer: { numberOfOrders: orders } } });
-    if (query.includes('query WelcomeCode')) return Response.json({ data: { codeDiscountNodeByCode: codes.has(variables.code) ? { id: 'discount-1' } : null } });
-    if (query.includes('mutation WelcomeDiscount')) {
-      creates++;
-      assert.deepEqual(variables.input.context.customers.add, ['gid://shopify/Customer/1']);
-      assert.equal(variables.input.usageLimit, 1);
-      assert.equal(variables.input.customerGets.value.percentage, .15);
-      assert.equal(variables.input.endsAt, null);
-      assert.equal('minimumRequirement' in variables.input, false);
-      codes.add(variables.input.code);
-      return Response.json({ data: { discountCodeBasicCreate: { userErrors: [] } } });
-    }
-    throw new Error('Unexpected network request');
+    const { query } = JSON.parse(options.body);
+    assert.equal(query.includes('WelcomeEligibility'), true, 'no discount is created');
+    return Response.json({ data: { customer: { numberOfOrders: orders } } });
   };
   try {
-    const first = await getWelcomeCode('gid://shopify/Customer/1');
-    assert.match(first, /^MB15-[A-F0-9]{20}$/);
-    assert.equal(await getWelcomeCode('gid://shopify/Customer/1'), first);
-    assert.equal(creates, 1);
+    assert.equal(await getWelcomeCode('gid://shopify/Customer/1'), 'MAISON10');
     orders = '1';
     await assert.rejects(getWelcomeCode('gid://shopify/Customer/1'), WelcomeNotEligible);
-    orders = '0';
-    delete process.env.SHOPIFY_DISCOUNTS_ADMIN_TOKEN;
-    assert.equal(await getWelcomeCode('gid://shopify/Customer/1'), 'MAISON15');
-  } finally { global.fetch = originalFetch; process.env.SHOPIFY_DISCOUNTS_ADMIN_TOKEN = 'test-discounts'; }
+  } finally { global.fetch = originalFetch; }
 });
 
 test('phone offer without marketing consent never subscribes to SMS', async () => {
@@ -99,23 +79,6 @@ test('phone offer without marketing consent never subscribes to SMS', async () =
   try {
     const input = parseEnquiry({ kind: 'offer', phone: '0501234567', consent: false }).value;
     assert.equal(await upsertCustomer(input), 'new-customer');
-  } finally { global.fetch = originalFetch; }
-});
-
-test('discount creation timeout reuses an already-created code', async () => {
-  const originalFetch = global.fetch;
-  let created = false, creates = 0;
-  global.fetch = async (_url, options) => {
-    const { query } = JSON.parse(options.body);
-    if (query.includes('WelcomeEligibility')) return Response.json({ data: { customer: { numberOfOrders: '0' } } });
-    if (query.includes('query WelcomeCode')) return Response.json({ data: { codeDiscountNodeByCode: created ? { id: 'discount' } : null } });
-    creates++;
-    created = true;
-    throw new Error('Timeout after Shopify committed the discount');
-  };
-  try {
-    assert.match(await getWelcomeCode('gid://shopify/Customer/2'), /^MB15-/);
-    assert.equal(creates, 1);
   } finally { global.fetch = originalFetch; }
 });
 

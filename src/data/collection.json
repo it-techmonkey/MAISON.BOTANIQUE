@@ -11,7 +11,7 @@
       "name": "Aimée — Red Rose Bouquet",
       "nameAr": "إيميه — باقة ورد أحمر",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "signature",
@@ -21,7 +21,7 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-065-SIG",
-          "price": 259.0,
+          "price": 239.0,
           "compareAtPrice": 599.0
         },
         {
@@ -30,7 +30,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 211.0,
+          "add": 231.0,
           "sku": "MB-RB-065-GRD",
           "price": 470.0,
           "compareAtPrice": 1099.0
@@ -41,7 +41,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 681.0,
+          "add": 701.0,
           "sku": "MB-RB-065-LUX",
           "price": 940.0,
           "compareAtPrice": 2199.0
@@ -83,7 +83,7 @@
       "name": "Eloise — Pink & White Rose Bouquet",
       "nameAr": "إيلويز — باقة ورد وردي وأبيض",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "signature",
@@ -93,8 +93,8 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-049-SIG",
-          "price": 259.0,
-          "compareAtPrice": 699.0
+          "price": 239.0,
+          "compareAtPrice": 649.0
         },
         {
           "id": "grand",
@@ -102,7 +102,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 211.0,
+          "add": 231.0,
           "sku": "MB-RB-049-GRD",
           "price": 470.0,
           "compareAtPrice": 1269.0
@@ -113,7 +113,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 681.0,
+          "add": 701.0,
           "sku": "MB-RB-049-LUX",
           "price": 940.0,
           "compareAtPrice": 2549.0
@@ -144,7 +144,7 @@
       "image": "/collection/eloise-pink-and-white-rose-bouquet-960.webp",
       "imageSmall": "/collection/eloise-pink-and-white-rose-bouquet-480.webp",
       "alt": "Eloise — Pink & White Rose Bouquet - Hand-selected pink and white roses, by Maison Botanique",
-      "compareAtPrice": 699.0
+      "compareAtPrice": 649.0
     },
     {
       "id": "beau-red-roses-in-glass-with-plush-bear",
@@ -226,7 +226,7 @@
       "name": "Rosamund — Blush Pink Rose Bouquet",
       "nameAr": "روزاموند — باقة ورد وردي فاتح",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "mb-rb-047-51",
@@ -235,7 +235,7 @@
           "nameAr": "51 roses",
           "detail": "51 roses",
           "detailAr": "51 roses",
-          "price": 259.0,
+          "price": 239.0,
           "compareAtPrice": 649.0,
           "add": 0.0
         },
@@ -248,7 +248,7 @@
           "detailAr": "101 roses",
           "price": 470.0,
           "compareAtPrice": 1179.0,
-          "add": 211.0
+          "add": 231.0
         },
         {
           "id": "mb-rb-047-201",
@@ -259,7 +259,7 @@
           "detailAr": "201 roses",
           "price": 940.0,
           "compareAtPrice": 2349.0,
-          "add": 681.0
+          "add": 701.0
         },
         {
           "id": "mb-rb-047-301",
@@ -270,7 +270,7 @@
           "detailAr": "301 roses",
           "price": 1410.0,
           "compareAtPrice": 3529.0,
-          "add": 1151.0
+          "add": 1171.0
         },
         {
           "id": "mb-rb-047-401",
@@ -281,7 +281,7 @@
           "detailAr": "401 roses",
           "price": 1880.0,
           "compareAtPrice": 4699.0,
-          "add": 1621.0
+          "add": 1641.0
         },
         {
           "id": "mb-rb-047-501",
@@ -292,7 +292,7 @@
           "detailAr": "501 roses",
           "price": 2350.0,
           "compareAtPrice": 5879.0,
-          "add": 2091.0
+          "add": 2111.0
         }
       ],
       "line": "51 blush roses, soft pink wrap",
@@ -468,7 +468,7 @@
       "name": "Aveline — Red, Pink & White Rose Bouquet",
       "nameAr": "أفلين — باقة ورد أحمر ووردي وأبيض",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "signature",
@@ -478,7 +478,7 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-051-SIG",
-          "price": 259.0,
+          "price": 239.0,
           "compareAtPrice": 679.0
         },
         {
@@ -487,7 +487,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 211.0,
+          "add": 231.0,
           "sku": "MB-RB-051-GRD",
           "price": 470.0,
           "compareAtPrice": 1239.0
@@ -498,7 +498,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 681.0,
+          "add": 701.0,
           "sku": "MB-RB-051-LUX",
           "price": 940.0,
           "compareAtPrice": 2479.0
@@ -538,7 +538,7 @@
       "name": "Nacre — Pearl White Rose Bouquet",
       "nameAr": "ناكر — باقة ورد أبيض لؤلؤي",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "signature",
@@ -548,7 +548,7 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-052-SIG",
-          "price": 259.0,
+          "price": 239.0,
           "compareAtPrice": 579.0
         },
         {
@@ -557,7 +557,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 211.0,
+          "add": 231.0,
           "sku": "MB-RB-052-GRD",
           "price": 470.0,
           "compareAtPrice": 1049.0
@@ -568,7 +568,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 681.0,
+          "add": 701.0,
           "sku": "MB-RB-052-LUX",
           "price": 940.0,
           "compareAtPrice": 2099.0
@@ -3927,7 +3927,7 @@
       "name": "Ines — Red & White Rose Bouquet",
       "nameAr": "إينيس — باقة ورد أحمر وأبيض",
       "room": "roses",
-      "price": 259.0,
+      "price": 239.0,
       "sizes": [
         {
           "id": "signature",
@@ -3937,7 +3937,7 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-RB-054-SIG",
-          "price": 259.0,
+          "price": 239.0,
           "compareAtPrice": 629.0
         },
         {
@@ -3946,7 +3946,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 211.0,
+          "add": 231.0,
           "sku": "MB-RB-054-GRD",
           "price": 470.0,
           "compareAtPrice": 1149.0
@@ -3957,7 +3957,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 681.0,
+          "add": 701.0,
           "sku": "MB-RB-054-LUX",
           "price": 940.0,
           "compareAtPrice": 2299.0

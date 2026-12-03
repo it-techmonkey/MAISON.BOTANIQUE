@@ -1,17 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, DM_Sans, Noto_Naskh_Arabic } from 'next/font/google';
 import type { ReactNode } from 'react';
 import AnalyticsListeners from '@/components/analytics/AnalyticsListeners';
 import ShopifyAnalytics from '@/components/analytics/ShopifyAnalytics';
 import ShopifyScriptTags from '@/components/analytics/ShopifyScriptTags';
 import { SITE_URL } from '@/lib/site';
 import { siteSchema } from '@/lib/site-schema';
+import '@/styles/fonts.css';
 
-// Storefront typography: Cormorant Garamond for headlines, DM Sans for body
-// and UI, Noto Naskh Arabic for the Arabic storefront.
-const display = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500', '600'], style: ['normal', 'italic'], variable: '--font-cormorant', display: 'swap' });
-const body = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' });
-const arabic = Noto_Naskh_Arabic({ subsets: ['arabic'], variable: '--font-naskh', display: 'swap' });
+// The faces needed on first paint; every font and its rules are in src/styles/fonts.css.
+const PRELOAD_FONTS = ['cormorant-garamond-latin', 'cormorant-garamond-italic-latin', 'dm-sans-latin', 'noto-naskh-arabic-arabic'];
 
 // The review site stays out of search results until SITE_INDEXABLE=true.
 const indexable = process.env.SITE_INDEXABLE === 'true';
@@ -44,8 +41,9 @@ const localeScript = `try{var k='maison-botanique-locale',q=new URLSearchParams(
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${display.variable} ${body.variable} ${arabic.variable}`} suppressHydrationWarning>
+    <html lang="en" dir="ltr" suppressHydrationWarning>
       <head>
+        {PRELOAD_FONTS.map((name) => <link key={name} rel="preload" href={`/assets/fonts/${name}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema()).replace(/</g, '\\u003c') }} />
         <script dangerouslySetInnerHTML={{ __html: localeScript }} />
         <ShopifyScriptTags />

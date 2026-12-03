@@ -39,31 +39,29 @@ export function CollectionLink({ hash, onClick, children, className, 'aria-label
 
 // The opening offer runs above the header; the whole ribbon opens the sign-up.
 const OFFER = {
-  en: ['Welcome offer · 15% off your first order', 'Same-day delivery in the UAE', 'Pre-book up to 60 days ahead'],
-  ar: ['عرض الترحيب · خصم ١٥٪ على طلبك الأول', 'توصيل في اليوم نفسه داخل الإمارات', 'احجز مسبقاً حتى ٦٠ يوماً'],
+  en: ['Welcome offer · AED 10 off your first order', 'Same-day delivery in the UAE', 'Pre-book up to 60 days ahead'],
+  ar: ['عرض الترحيب · خصم ١٠ دراهم على طلبك الأول', 'توصيل في اليوم نفسه داخل الإمارات', 'احجز مسبقاً حتى ٦٠ يوماً'],
 };
 
 /** UAE Flag Day (3 Nov 2026 only): the first message in the ribbon, opening the flag boxes instead of the sign-up. */
 const FLAG_ITEM = { en: 'UAE Flag Day · Our flag, in roses · from AED 329', ar: 'يوم العلم · علمنا، بالورد · من ٣٢٩ درهماً' };
 
-/** UAE National Day: replaces the welcome offer in the ribbon. The code is only given after the sign-up. */
-const NATIONAL_DAY_OFFER = {
-  en: ['Eid Al Etihad · 15% off all flowers and gifts · Until 6 December', ...OFFER.en.slice(1)],
-  ar: ['عيد الاتحاد · خصم ١٥٪ على جميع الزهور والهدايا · حتى ٦ ديسمبر', ...OFFER.ar.slice(1)],
-};
+/** UAE National Day: the first message in the ribbon, opening the National Day collection. */
+const NATIONAL_ITEM = { en: 'Eid Al Etihad · The National Day collection', ar: 'عيد الاتحاد · مجموعة اليوم الوطني' };
 
 function OfferBar({ flagDay }: { flagDay: boolean }) {
   const { ar, openOffer, nationalDay } = useStore();
   const router = useRouter();
   const lang = ar ? 'ar' : 'en';
-  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(nationalDay ? NATIONAL_DAY_OFFER : OFFER)[lang]];
-  const claim = nationalDay ? (ar ? 'سجّل للحصول على الرمز ←' : 'Sign up for your code →') : ar ? 'احصل على خصم ١٥٪ ←' : 'Claim your 15% →';
-  const isNational = (item: string) => nationalDay && item === NATIONAL_DAY_OFFER[lang][0];
+  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(nationalDay ? [NATIONAL_ITEM[lang]] : []), ...OFFER[lang]];
+  const claim = ar ? 'احصل على خصم ١٠ دراهم ←' : 'Claim your AED 10 →';
+  const isNational = (item: string) => nationalDay && item === NATIONAL_ITEM[lang];
   const isFlag = (item: string) => flagDay && item === FLAG_ITEM[lang];
   // Rendered twice so the loop is seamless; screen readers get the copy once from the label.
   const run = <span className="offer-bar__run" aria-hidden="true">{items.map((item) => <span key={item} className={isFlag(item) ? 'offer-bar__flag' : isNational(item) ? 'offer-bar__national' : undefined}>{item}</span>)}<span className="offer-bar__claim">{claim}</span></span>;
   const onClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     if ((event.target as Element).closest('.offer-bar__flag')) router.push('/flag-day');
+    else if ((event.target as Element).closest('.offer-bar__national')) router.push('/national-day');
     else openOffer();
   };
   return (

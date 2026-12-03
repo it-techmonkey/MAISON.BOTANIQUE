@@ -1,10 +1,9 @@
-// Area: UAE National Day 2026 (hero, band, page, links and sign-up offer). The date is fixed in each test, so
-// these also pass after the event. Nothing is submitted, and the saved code is a placeholder, never the real one.
+// Area: UAE National Day 2026 (hero, band, page, links and the welcome offer during the event). The date is fixed
+// in each test, so these also pass after the event. Nothing is submitted.
 import { test, expect, openProduct, addToBag, openBag, useEarliestDelivery, expectNoHorizontalScroll } from './fixtures';
 
 const during = new Date('2026-12-02T10:00:00+04:00');
 const after = new Date('2026-12-07T10:00:00+04:00');
-const CODE = 'PLACEHOLDER';
 
 test('home: three flag pieces in the hero, then the band, ribbon and links', async ({ page }) => {
   await page.clock.setFixedTime(during);
@@ -16,11 +15,10 @@ test('home: three flag pieces in the hero, then the band, ribbon and links', asy
   }
   await expect(page.locator('.nd .mbc-piece')).toHaveCount(3);
   await expect(page.locator('.nd .nd-cta')).toHaveCSS('background-color', 'rgb(245, 242, 235)');
-  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Eid Al Etihad · 15% off.*Sign up for your code/);
-  await expect(page.locator('.offer-bar')).not.toHaveAttribute('aria-label', /first order/i);
+  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Eid Al Etihad.*AED 10 off your first order/);
   await expect(page.locator('#occasions .hs-occasions a').first()).toHaveAttribute('href', '/national-day');
   await expect(page.locator('#site-footer a[href="/national-day"]')).toHaveCount(1);
-  await expect(page.locator('#shop .first-order').first()).toContainText('with code');
+  await expect(page.locator('.mbc-piece .first-order, #shop .first-order')).toHaveCount(0);
 });
 
 test('the National Day page overlays the offer on the cover photo and shows every piece in one grid', async ({ page }) => {
@@ -38,70 +36,28 @@ test('the National Day page overlays the offer on the cover photo and shows ever
   expect(heading!.y + heading!.height).toBeLessThan(photo!.y + photo!.height);
   await expect(page.locator('.nd-grid .mbc-piece')).toHaveCount(12);
   await expect(page.locator('main h2')).toHaveCount(0);
-  await expect(page.locator('.nd-grid .first-order')).toHaveCount(12);
-  await hero.getByRole('button', { name: 'Get my 15% code' }).click();
-  await expect(page.getByRole('dialog', { name: '15% off this National Day' })).toBeVisible();
+  await expect(page.locator('.nd-grid .first-order')).toHaveCount(0);
+  await hero.getByRole('button', { name: 'Get AED 10 off' }).click();
+  await expect(page.getByRole('dialog', { name: 'AED 10 off your first order' })).toBeVisible();
 });
 
-test.describe('sign-up', () => {
-  test.use({ showOffer: true });
-
-  test('the pop-up asks for a sign-up and does not show a code', async ({ page }) => {
-    const sent: string[] = [];
-    await page.route('**/api/enquiry', (route) => { sent.push(route.request().method()); return route.abort(); });
-    await page.clock.setFixedTime(during);
-    // Someone who closed the welcome offer still sees this one.
-    await page.addInitScript((now) => localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ dismissedAt: now })), during.getTime());
-    await page.goto('/');
-    const offer = page.getByRole('dialog', { name: '15% off this National Day' });
-    await expect(offer).toBeVisible({ timeout: 10_000 });
-    await expect(offer.locator('#lo-input')).toBeVisible();
-    await expect(offer.locator('#lo-consent')).not.toBeChecked();
-    await expect(offer.locator('.lo-code')).toHaveCount(0);
-    await expect(offer).toContainText('One use per customer');
-    await offer.locator('.lo-no').click();
-    await page.reload();
-    await page.waitForTimeout(2500);
-    await expect(offer).toBeHidden();
-    expect(sent, 'the offer form must not be submitted by tests').toEqual([]);
-  });
-});
-
-test('the bag shows the saved code to copy, and never applies it', async ({ page }) => {
-  const offerCalls: Array<{ code?: string; enabled?: boolean }> = [];
+test('during National Day the bag offers the welcome sign-up, and an old code is ignored', async ({ page }) => {
+  const offerCalls: unknown[] = [];
   await page.route('**/api/offer-cart', (route) => { offerCalls.push(route.request().postDataJSON()); return route.fulfill({ json: { applied: false } }); });
   await page.clock.setFixedTime(during);
-  await page.addInitScript((code) => {
-    localStorage.setItem('mb-national-day-2026', JSON.stringify({ code }));
-    localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ code: 'MAISON15' })); // a welcome code saved earlier
-  }, CODE);
-  await openProduct(page);
-  await useEarliestDelivery(page);
-  await addToBag(page);
-  const bag = await openBag(page);
-  await expect(bag.locator('.bag-code')).toContainText(CODE);
-  await expect(bag.locator('.bag-code button')).toHaveCSS('border-top-width', '0px');
-  await expect(bag.locator('.bag-welcome')).toContainText('Enter it at checkout');
-  await expect(bag.locator('.bag-welcome')).not.toContainText(/welcome/i);
-  await page.waitForTimeout(1500);
-  // The only discount request allowed is the one taking the welcome code off.
-  for (const call of offerCalls) expect(call).toMatchObject({ code: 'MAISON15', enabled: false });
-});
-
-test('without a code the bag offers the sign-up', async ({ page }) => {
-  await page.clock.setFixedTime(during);
+  await page.addInitScript(() => localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ code: 'OLD-CODE' })));
   await openProduct(page);
   await addToBag(page);
   const bag = await openBag(page);
-  await expect(bag.getByRole('button', { name: 'Sign up for 15% off this National Day' })).toBeVisible();
-  await expect(bag.locator('.bag-code')).toHaveCount(0);
+  await expect(bag.getByRole('button', { name: 'Get AED 10 off your first order' })).toBeVisible();
+  expect(offerCalls).toEqual([]);
 });
 
 test('Alam boxes can be delivered until Sunday 6 December', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-05T10:00:00+04:00'));
   await openProduct(page, 'alam-heart-uae-flag-roses');
   await expect(page.locator('.dl-picker-product')).toContainText('Sun 6 Dec');
-  await expect(page.locator('.first-order')).toContainText('with your National Day code');
+  await expect(page.locator('.first-order')).toHaveCount(0); // seasonal pieces carry no welcome price
 });
 
 test('after 6 December the usual hero and welcome offer return', async ({ page }) => {
@@ -110,9 +66,9 @@ test('after 6 December the usual hero and welcome offer return', async ({ page }
   await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\./ }).first()).toBeVisible();
   await expect(page.locator('.nd')).toHaveCount(0);
   await expect(page.locator('a[href="/national-day"]')).toHaveCount(0);
-  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /15% off your first order/);
+  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /AED 10 off your first order/);
   await page.goto('/national-day');
-  await expect(page.locator('main')).toContainText('Our National Day offer has ended.');
+  await expect(page.locator('main')).toContainText('Our National Day collection has closed.');
 });
 
 for (const locale of ['en', 'ar']) {

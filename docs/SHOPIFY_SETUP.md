@@ -416,16 +416,16 @@ How it works: `src/proxy.ts` runs Hydrogen's `/account/login`, `/account/authori
 
 Set **`NEXT_PUBLIC_WHATSAPP_NUMBER`** (digits, international format, e.g. `9715XXXXXXXX`) and redeploy. A floating *Need help?* button appears on every page (on product pages the message includes the product link), and the footer and contact page show WhatsApp links. Clicks are tracked as `Contact Clicked` with channel `whatsapp`.
 
-## 17. Welcome offer (15% off the first order, on top of up to 60% off)
+## 17. Welcome offer (AED 10 off the first order)
 
-Every price already shows a strikethrough price 40-60% above it (`scripts/strikethrough_rule.py`); the code takes a further 15% off the selling price. The site says "15% + up to 60% off" and does not add them up.
+Struck prices carry their own "NN% off" tag; the code takes a further AED 10 off the order. The side tab says "AED 10 + up to 65% off" and does not add them up.
 
 The offer ribbon above the header and the pop-up on arrival ask for a WhatsApp number or an email. The sign-up is saved in Shopify as a newsletter customer: an email is subscribed to email marketing, a WhatsApp number to SMS marketing, and both are tagged `newsletter`. The visitor then sees the code. The code itself must exist in Shopify:
 
-1. **Discounts → Create discount → Amount off products**: code **`BLOOM15`**, **15%**, all products.
-2. **Usage limits:** **one use per customer**. There is no limit on the total number of uses, and no free gift: the site no longer mentions a first-100 limit or a candle.
-3. Set the start date (and an end date if the offer has one), then **Save**.
-4. If you choose a different code, set **`NEXT_PUBLIC_LAUNCH_OFFER_CODE`** on the host and redeploy.
+1. **Discounts → Create discount → Amount off order**: code **`MAISON10`**, fixed amount **AED 10**.
+2. **Usage limits:** **one use per customer**, no limit on the total number of uses.
+3. **Eligibility:** first orders only (a once-per-customer limit alone does not ensure this).
+4. Set the start date, then **Save**. The code and amount are in `src/lib/site.ts`; change both places together.
 
 Sign-ups need `SHOPIFY_FORMS_ADMIN_TOKEN` (step 13); without it the visitor still sees the code, but nothing is saved.
 

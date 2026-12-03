@@ -261,10 +261,10 @@ export default function Turntable({ onActiveChange, initialDubaiDate }: Turntabl
           {nationalDay ? (
             <div className="tt-intro tt-intro--flag tt-intro--national">
               <h1>{arabic ? <>وطن واحد<br />يزهر.</> : <>One nation,<br />in bloom.</>}</h1>
-              <p className="tt-intro__sub">{arabic ? 'عيد الاتحاد · خصم ١٥٪ على كل شيء' : 'Eid Al Etihad · 15% off everything'}</p>
-              <p className="tt-intro__body">{arabic ? 'سجّل للحصول على الرمز. حتى ٦ ديسمبر.' : 'Sign up for your code. Until 6 December.'}</p>
+              <p className="tt-intro__sub">{arabic ? 'اليوم الوطني · عيد الاتحاد' : 'Eid Al Etihad'}</p>
+              <p className="tt-intro__body">{arabic ? 'خصم ١٠ دراهم على طلبك الأول.' : 'AED 10 off your first order.'}</p>
               <p className="tt-intro__offer">
-                <button type="button" onClick={openOffer}>{arabic ? 'احصل على رمز الخصم' : 'Get my 15% code'}</button>
+                <button type="button" onClick={openOffer}>{arabic ? 'احصل على خصم ١٠ دراهم' : 'Get AED 10 off'}</button>
                 <Link href="/national-day">{arabic ? 'مجموعة عيد الاتحاد' : 'National Day collection'}</Link>
               </p>
             </div>

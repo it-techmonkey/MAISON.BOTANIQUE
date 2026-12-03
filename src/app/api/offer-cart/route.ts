@@ -18,7 +18,8 @@ export async function POST(request: Request) {
   }
   const cookie = (await cookies()).get(OFFER_COOKIE)?.value;
   const session = cookie ? openOfferSession(cookie) : null;
-  const code = session?.code || (body.code === OFFER_CODE ? OFFER_CODE : '');
+  // Only the current code is applied: a session or browser still holding an older one gets nothing.
+  const code = session?.code === OFFER_CODE || body.code === OFFER_CODE ? OFFER_CODE : '';
   if (!code) return Response.json({ applied: false });
   const locale = body.locale === 'ar' ? 'ar' : 'en';
   try {
@@ -26,12 +27,6 @@ export async function POST(request: Request) {
     if (!cart) return Response.json({ error: 'expired' }, { status: 422 });
     if (body.enabled === false) {
       cart = await updateCartDiscountCodes(body.cartId, cart.discountCodes.filter((item) => item.code.toUpperCase() !== code.toUpperCase()).map((item) => item.code), locale);
-      return Response.json({ applied: false, cart }, { headers: { 'Cache-Control': 'no-store' } });
-    }
-    // A National Day code the shopper entered at checkout wins: the two offers do not combine, and adding
-    // the welcome code too would make Shopify refuse one of them and stop checkout here.
-    const nationalDay = process.env.NATIONAL_DAY_OFFER_CODE?.trim().toUpperCase();
-    if (nationalDay && cart.discountCodes.some((item) => item.applicable && item.code.toUpperCase() === nationalDay)) {
       return Response.json({ applied: false, cart }, { headers: { 'Cache-Control': 'no-store' } });
     }
     if (session?.customerId) await assertWelcomeEligible(session.customerId);
