@@ -24,8 +24,8 @@ export default function FaqPage() {
           ...ORDER_QUESTIONS.filter(({ question }) => question.en === 'Which size is in the photograph?')
             .map(({ question, answer }) => ({ title: question, paragraphs: [answer] })),
           {
-            title: { en: 'Can I send flowers to Dubai from another country?', ar: 'هل يمكنني إرسال الزهور إلى دبي من بلد آخر؟' },
-            paragraphs: [{ en: 'You can browse and order online from abroad. Use the recipient’s full Dubai delivery address and a reachable phone number, and check the date in Dubai time. Available payment methods appear at checkout; overseas card acceptance depends on your bank and the payment provider. Our Notes on giving guides explain the steps.', ar: 'يمكنك التصفح والطلب عبر الإنترنت من الخارج. استخدم عنوان المستلم كاملاً في دبي ورقم هاتف يمكن التواصل معه، وتحقق من التاريخ بتوقيت دبي. تظهر طرق الدفع عند إتمام الطلب، ويعتمد قبول البطاقة الأجنبية على مصرفك ومزود الدفع. توضح أدلة «عن الإهداء» الخطوات.' }],
+            title: { en: 'Can I send flowers to the UAE from another country?', ar: 'هل يمكنني إرسال الزهور إلى الإمارات من بلد آخر؟' },
+            paragraphs: [{ en: 'You can browse and order online from abroad. Use the recipient’s full UAE delivery address and a reachable phone number, and check the date in UAE time. Available payment methods appear at checkout; overseas card acceptance depends on your bank and the payment provider. Our Notes on giving guides explain the steps.', ar: 'يمكنك التصفح والطلب عبر الإنترنت من الخارج. استخدم عنوان المستلم كاملاً في الإمارات ورقم هاتف يمكن التواصل معه، وتحقق من التاريخ بتوقيت الإمارات. تظهر طرق الدفع عند إتمام الطلب، ويعتمد قبول البطاقة الأجنبية على مصرفك ومزود الدفع. توضح أدلة «عن الإهداء» الخطوات.' }],
           },
           {
             title: { en: 'How do I add a gift note?', ar: 'كيف أضيف رسالة إهداء؟' },
