@@ -15,7 +15,7 @@ import '@/styles/flag-day.css';
 const LIST = { listId: 'flag_day' };
 const fmt = (value: number, ar: boolean) => new Intl.NumberFormat(ar ? 'ar-AE' : 'en-AE', { maximumFractionDigits: 0 }).format(value);
 
-/** Also used by the National Day band and page. */
+/** Also used by the Year End Sale band and page. */
 export function Piece({ product, index, onOpen }: { product: Product; index: number; onOpen: (product: Product, position: number) => void }) {
   const { ar, t } = useStore();
   const name = ar ? product.nameAr : product.name;

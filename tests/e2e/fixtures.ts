@@ -18,7 +18,6 @@ export const test = base.extend<{ showOffer: boolean }>({
       await page.addInitScript(() => {
         try {
           localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ dismissedAt: Date.now() }));
-          localStorage.setItem('mb-national-day-2026', JSON.stringify({ dismissedAt: Date.now() }));
         } catch { /* storage blocked */ }
       });
     }

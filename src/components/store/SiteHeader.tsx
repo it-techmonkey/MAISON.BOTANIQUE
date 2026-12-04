@@ -9,6 +9,7 @@ import { useStore } from './StoreProvider';
 import { contentHref } from '@/lib/content-locale';
 import { FLAG_DAY_DATE } from '@/lib/seasonal';
 import { useDubaiNow } from '@/lib/use-today';
+import { YEAR_END_SALE_LABEL, YEAR_END_SALE_OFFER, YEAR_END_SALE_PATH } from '@/lib/year-end-sale';
 
 /** The storefront wordmark: small MAISON over a large BOTANIQUE. */
 export function Logo() {
@@ -46,22 +47,20 @@ const OFFER = {
 /** UAE Flag Day (3 Nov 2026 only): the first message in the ribbon, opening the flag boxes instead of the sign-up. */
 const FLAG_ITEM = { en: 'UAE Flag Day · Our flag, in roses · from AED 329', ar: 'يوم العلم · علمنا، بالورد · من ٣٢٩ درهماً' };
 
-/** UAE National Day: the first message in the ribbon, opening the National Day collection. */
-const NATIONAL_ITEM = { en: 'Eid Al Etihad · The National Day collection', ar: 'عيد الاتحاد · مجموعة اليوم الوطني' };
-
 function OfferBar({ flagDay }: { flagDay: boolean }) {
-  const { ar, openOffer, nationalDay } = useStore();
+  const { ar, openOffer, yearEndSale } = useStore();
   const router = useRouter();
   const lang = ar ? 'ar' : 'en';
-  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(nationalDay ? [NATIONAL_ITEM[lang]] : []), ...OFFER[lang]];
+  const saleItem = `${YEAR_END_SALE_LABEL[lang]} · ${YEAR_END_SALE_OFFER[lang]}`;
+  const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(yearEndSale ? [saleItem] : []), ...OFFER[lang]];
   const claim = ar ? 'احصل على خصم ١٠ دراهم ←' : 'Claim your AED 10 →';
-  const isNational = (item: string) => nationalDay && item === NATIONAL_ITEM[lang];
+  const isSale = (item: string) => yearEndSale && item === saleItem;
   const isFlag = (item: string) => flagDay && item === FLAG_ITEM[lang];
   // Rendered twice so the loop is seamless; screen readers get the copy once from the label.
-  const run = <span className="offer-bar__run" aria-hidden="true">{items.map((item) => <span key={item} className={isFlag(item) ? 'offer-bar__flag' : isNational(item) ? 'offer-bar__national' : undefined}>{item}</span>)}<span className="offer-bar__claim">{claim}</span></span>;
+  const run = <span className="offer-bar__run" aria-hidden="true">{items.map((item) => <span key={item} className={isFlag(item) ? 'offer-bar__flag' : isSale(item) ? 'offer-bar__sale' : undefined}>{item}</span>)}<span className="offer-bar__claim">{claim}</span></span>;
   const onClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
     if ((event.target as Element).closest('.offer-bar__flag')) router.push('/flag-day');
-    else if ((event.target as Element).closest('.offer-bar__national')) router.push('/national-day');
+    else if ((event.target as Element).closest('.offer-bar__sale')) router.push(YEAR_END_SALE_PATH);
     else openOffer();
   };
   return (
@@ -72,7 +71,7 @@ function OfferBar({ flagDay }: { flagDay: boolean }) {
 }
 
 export default function SiteHeader() {
-  const { ar, t, setLocale, cart, setCartOpen, products, nationalDay } = useStore();
+  const { ar, t, setLocale, cart, setCartOpen, products, yearEndSale } = useStore();
   const pathname = usePathname();
   const flagDay = useDubaiNow()?.date === FLAG_DAY_DATE;
   const [scrolled, setScrolled] = useState(false);
@@ -130,7 +129,7 @@ export default function SiteHeader() {
   }, [menuOpen, shopOpen, occasionsOpen]);
 
   const label = (item: { en: string; ar: string }) => (ar ? item.ar : item.en);
-  const nationalDayLink = (className?: string) => nationalDay && <Link className={className} href="/national-day" onClick={closeMenus}>{t('National Day', 'عيد الاتحاد')}</Link>;
+  const saleLink = (className?: string) => yearEndSale && <Link className={className} href={YEAR_END_SALE_PATH} onClick={closeMenus}>{label(YEAR_END_SALE_LABEL)}</Link>;
   const groupLink = (group: { id: string; en: string; ar: string }) => (
     <CollectionLink key={group.id} hash={group.id} onClick={closeMenus}>{label(group)}</CollectionLink>
   );
@@ -138,14 +137,14 @@ export default function SiteHeader() {
   return (
     <>
       <OfferBar flagDay={flagDay} />
-      <header data-track-location="header" className={`site-header${nationalDay ? ' site-header--event' : ''}${scrolled || menuOpen || pathname !== '/' ? ' site-header--solid' : ''}`}>
+      <header data-track-location="header" className={`site-header${yearEndSale ? ' site-header--event' : ''}${scrolled || menuOpen || pathname !== '/' ? ' site-header--solid' : ''}`}>
         <Link href="/" className="site-header__brand" onClick={closeMenus} aria-label={t('Maison Botanique home', 'ميزون بوتانيك، الرئيسية')}>
           <Logo />
         </Link>
         <nav id="site-menu" className={`site-nav primary-nav${menuOpen ? ' site-nav--open' : ''}`} aria-label={t('Main navigation', 'التنقل الرئيسي')}>
           <div className="site-nav__primary">
             {flagDay && <Link className="nav-flag" href="/flag-day" onClick={closeMenus}>{t('Flag Day', 'يوم العلم')}</Link>}
-            {nationalDayLink('nav-flag')}
+            {saleLink('nav-sale')}
             <div className="nav-shop">
               <button type="button" aria-expanded={shopOpen} aria-controls="nav-shop-panel" onClick={() => { setShopOpen(!shopOpen); setOccasionsOpen(false); }}>
                 {t('Shop', 'تسوّق')} <span aria-hidden="true">▾</span>
@@ -153,7 +152,7 @@ export default function SiteHeader() {
               <div id="nav-shop-panel" className={`nav-shop__panel${shopOpen ? ' is-open' : ''}`}>
                 <div className="nav-shop__col">
                   <h2>{t('By occasion', 'حسب المناسبة')}</h2>
-                  {nationalDayLink()}
+                  {saleLink()}
                   {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={`occasion/${occasion.id}`} onClick={closeMenus}>{label(occasion)}</CollectionLink>)}
                 </div>
                 <div className="nav-shop__col">
@@ -175,7 +174,7 @@ export default function SiteHeader() {
                 {t('Occasions', 'المناسبات')} <span aria-hidden="true">▾</span>
               </button>
               <div id="nav-occasions-list" className={`nav-occasions__list${occasionsOpen ? ' is-open' : ''}`}>
-                {nationalDayLink()}
+                {saleLink()}
                 {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={`occasion/${occasion.id}`} onClick={closeMenus}>{label(occasion)}</CollectionLink>)}
               </div>
             </div>

@@ -7,7 +7,7 @@ test('switching to Arabic turns the page right-to-left and translates the shop',
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('.site-header').getByRole('button', { name: 'Switch to English' })).toHaveText('EN');
-  await expect(page.getByRole('heading', { name: /زهور جميلة|وطن واحد/ }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: /زهور جميلة|تخفيضات نهاية العام/ }).first()).toBeVisible();
   await expectNoHorizontalScroll(page, 'Arabic home');
 });
 

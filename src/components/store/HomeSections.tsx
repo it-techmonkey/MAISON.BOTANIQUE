@@ -1,8 +1,9 @@
 'use client';
 
 import { SHOW_COLLECTION_EVENT, occasionHash, type ShowCollectionDetail } from '@/lib/site';
+import Image from 'next/image';
 import Link from 'next/link';
-import { NATIONAL_DAY_FLAG_HANDLES } from '@/lib/national-day';
+import { YEAR_END_SALE_LABEL, YEAR_END_SALE_PATH } from '@/lib/year-end-sale';
 import { CollectionLink } from './SiteHeader';
 
 import { useMemo, type MouseEvent } from 'react';
@@ -10,7 +11,7 @@ import { BUDGET_BANDS, budgetOf, liveCatalogGroups } from '@/lib/catalog-groups'
 import { useStore } from './StoreProvider';
 import { HalloweenShelf } from './SeasonalBands';
 import { FlagDaySection } from './FlagDay';
-import { NationalDayBand } from './NationalDay';
+import { YearEndSaleBand } from './YearEndSale';
 import { canBeCategoryPhoto } from '@/lib/seasonal';
 import { useDubaiNow } from '@/lib/use-today';
 
@@ -34,8 +35,7 @@ function SectionHead({ id, title, label, occasions = false }: { id?: string; tit
 
 /** Shop by occasion: one round photograph per occasion, each a different piece. */
 function OccasionTiles() {
-  const { ar, t, products, nationalDay } = useStore();
-  const flagPiece = nationalDay ? products.find((product) => product.id === NATIONAL_DAY_FLAG_HANDLES[0]) : undefined;
+  const { ar, t, products, yearEndSale } = useStore();
   const { occasions } = useMemo(() => liveCatalogGroups(products), [products]);
   const tiles = useMemo(() => {
     const used = new Set<string>();
@@ -51,11 +51,13 @@ function OccasionTiles() {
     <section id="occasions" className="hs" aria-labelledby="hs-occasions" data-track-section="home_occasions" data-track-location="home_occasions">
       <SectionHead id="hs-occasions" title={t('Shop by Occasion', 'تسوّق حسب المناسبة')} occasions label={t('View all', 'عرض الكل')} />
       <ul className="hs-occasions">
-        {nationalDay && (
+        {yearEndSale && (
           <li>
-            <Link href="/national-day">
-              <span className="hs-occasions__img">{flagPiece && <img src={flagPiece.imageSmall} alt="" loading="lazy" width="120" height="120" />}</span>
-              <span>{t('National Day', 'عيد الاتحاد')}</span>
+            <Link href={YEAR_END_SALE_PATH}>
+              <span className="hs-occasions__img">
+                <Image className="sale-occasion-photo" src="/collection/aveline-red-pink-and-white-rose-bouquet-480.webp" alt="" width={132} height={132} />
+              </span>
+              <span>{t(YEAR_END_SALE_LABEL.en, YEAR_END_SALE_LABEL.ar)}</span>
             </Link>
           </li>
         )}
@@ -99,13 +101,13 @@ function BudgetTiles() {
 
 // Home order (owner, 19 Oct): A gift for every gesture, then Shop by Occasion,
 // then straight into the full collection. Seasonal (owner, 25 Oct 2026): the
-// National Day band comes first, and the Halloween shelf before A gift for every gesture. Most loved is a tag on products
+// Year End Sale band comes first, and the Halloween shelf before A gift for every gesture. Most loved is a tag on products
 // (src/data/most-loved.json), not a section.
 export default function HomeSections({ initialDubaiDate }: { initialDubaiDate: string }) {
   const today = useDubaiNow()?.date ?? initialDubaiDate;
   return (
     <>
-      <NationalDayBand />
+      <YearEndSaleBand />
       <FlagDaySection today={today} />
       <HalloweenShelf today={today} />
       <BudgetTiles />

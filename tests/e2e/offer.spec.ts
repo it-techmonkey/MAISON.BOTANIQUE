@@ -3,7 +3,7 @@
 import { test, expect } from './fixtures';
 
 test.use({ showOffer: true });
-// A date outside National Day, which changes the ribbon and hero around this offer (national-day.spec.ts).
+// A date outside the Year End Sale, which changes the ribbon and hero around this offer (year-end-sale.spec.ts).
 test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-08T10:00:00+04:00')));
 
 test('welcome offer opens on arrival with the approved wording and validates without sending', async ({ page }) => {

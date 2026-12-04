@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { TAB_IDS, liveCatalogGroups } from '@/lib/catalog-groups';
 import { occasionHash, SITE } from '@/lib/site';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
+import { YEAR_END_SALE_LABEL, YEAR_END_SALE_PATH } from '@/lib/year-end-sale';
 import { NewsletterForm } from './Forms';
 import { InstagramIcon } from './icons';
 import { CollectionLink } from './SiteHeader';
@@ -48,7 +49,7 @@ const BASE = [
 ];
 
 export default function SiteFooter() {
-  const { ar, live, products, setLocale, nationalDay } = useStore();
+  const { ar, live, products, setLocale, yearEndSale } = useStore();
   const t = FOOTER[ar ? 'ar' : 'en'];
   const { occasions, findGroup } = useMemo(() => liveCatalogGroups(products), [products]);
   const rooms = TAB_IDS.filter((id) => id !== 'all').map(findGroup).filter((group) => group !== null);
@@ -73,7 +74,7 @@ export default function SiteFooter() {
         </nav>
         <nav aria-label={t.occasions}>
           <h2>{t.occasions}</h2>
-          {nationalDay && <Link href="/national-day">{ar ? 'عيد الاتحاد' : 'National Day'}</Link>}
+          {yearEndSale && <Link href={YEAR_END_SALE_PATH}>{ar ? YEAR_END_SALE_LABEL.ar : YEAR_END_SALE_LABEL.en}</Link>}
           {occasions.map((occasion) => <CollectionLink key={occasion.id} hash={occasionHash(occasion.id)}>{label(occasion)}</CollectionLink>)}
         </nav>
         <nav aria-label={t.help}>
