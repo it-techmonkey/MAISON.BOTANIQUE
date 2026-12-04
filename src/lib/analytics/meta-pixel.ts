@@ -1,10 +1,19 @@
 // Meta Pixel for the storefront. Purchase is not sent from here: Shopify's
 // Facebook & Instagram channel reports it from checkout, and sending both
 // would count every order twice.
+//
+// Every event is sent twice with one event ID: by the browser pixel, and to
+// /api/meta-events, which forwards it through the Conversions API. Meta keeps
+// one of the two.
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '';
 const FBCLID_KEY = 'mb_fbclid';
+const FBCLID_AT_KEY = 'mb_fbclid_at';
 const MAX_PENDING = 20;
+const SERVER_PATH = '/api/meta-events';
+/** On a first visit the pixel needs a moment to set its `_fbp` browser ID cookie. */
+const FBP_RETRY_MS = 250;
+const FBP_RETRIES = 8;
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
@@ -12,16 +21,52 @@ type Fbq = ((...args: unknown[]) => void) & {
   loaded: boolean;
   version: string;
   push: (...args: unknown[]) => void;
+  disablePushState?: boolean;
+  allowDuplicatePageViews?: boolean;
 };
 type MetaWindow = Window & { fbq?: Fbq; _fbq?: Fbq };
 type Params = Record<string, unknown>;
+/** The page and time are taken when the event happens, which may be before consent. */
+type MetaEvent = { event: string; params?: Params; id: string; url: string; time: number };
 
 /** null until Shopify's Customer Privacy API has answered for this visitor. */
 let allowed: boolean | null = null;
 let initialized = false;
-let pending: Array<[string, Params | undefined]> = [];
+let pending: MetaEvent[] = [];
 
-function send(event: string, params?: Params) {
+function cookie(name: string) {
+  return document.cookie?.split('; ').find((part) => part.startsWith(`${name}=`))?.slice(name.length + 1) || null;
+}
+
+/** The `_fbc` cookie, or the same value built from the ad click ID kept for this visit. */
+function clickCookie() {
+  const saved = cookie('_fbc');
+  if (saved) return saved;
+  try {
+    const fbclid = sessionStorage.getItem(FBCLID_KEY);
+    return fbclid ? `fb.1.${sessionStorage.getItem(FBCLID_AT_KEY) || Date.now()}.${fbclid}` : null;
+  } catch { return null; }
+}
+
+/** The server copy of a pixel event. */
+function sendToServer(item: MetaEvent, retries: number) {
+  if (!allowed) return;
+  const fbp = cookie('_fbp');
+  if (!fbp && retries > 0) {
+    setTimeout(() => sendToServer(item, retries - 1), FBP_RETRY_MS);
+    return;
+  }
+  // keepalive: checkout leaves the page right after InitiateCheckout.
+  void fetch(SERVER_PATH, {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...item, fbp, fbc: clickCookie() }),
+  }).catch(() => {});
+}
+
+function send(item: MetaEvent) {
+  const { event, params, id } = item;
   const browser = window as MetaWindow;
   if (!initialized) {
     if (!browser.fbq) {
@@ -36,24 +81,38 @@ function send(event: string, params?: Params) {
       script.src = 'https://connect.facebook.net/en_US/fbevents.js';
       document.head.appendChild(script);
     }
+    // Otherwise the pixel adds its own PageView on every URL change, with no
+    // event ID, on top of the one sent from <ShopifyAnalytics>.
+    browser.fbq!.disablePushState = true;
+    browser.fbq!.allowDuplicatePageViews = true;
     browser.fbq!('init', PIXEL_ID);
     initialized = true;
   }
-  if (params) browser.fbq!('track', event, params);
-  else browser.fbq!('track', event);
+  browser.fbq!('track', event, params ?? {}, { eventID: id });
+  // The two load-time events can wait for the cookie; the others follow a tap
+  // and may be followed by leaving the page.
+  sendToServer(item, event === 'PageView' || event === 'ViewContent' ? FBP_RETRIES : 0);
 }
 
 /** Events wait for consent; they are sent if marketing is allowed and dropped if not. */
 export function metaTrack(event: string, params?: Params) {
   if (!PIXEL_ID || typeof window === 'undefined') return;
-  if (allowed) send(event, params);
-  else if (allowed === null && pending.length < MAX_PENDING) pending.push([event, params]);
+  if (allowed === false) return;
+  const item: MetaEvent = {
+    event,
+    params,
+    id: globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    url: window.location.href,
+    time: Math.floor(Date.now() / 1000),
+  };
+  if (allowed) send(item);
+  else if (pending.length < MAX_PENDING) pending.push(item);
 }
 
 /** Called whenever Shopify's consent state changes. */
 export function setMetaConsent(next: boolean | null) {
   allowed = next;
-  if (next) pending.forEach(([event, params]) => send(event, params));
+  if (next) pending.forEach(send);
   if (next !== null) pending = [];
 }
 
@@ -65,7 +124,10 @@ export function setMetaConsent(next: boolean | null) {
 export function rememberMetaClickId() {
   try {
     const fbclid = new URLSearchParams(window.location.search).get('fbclid');
-    if (fbclid) sessionStorage.setItem(FBCLID_KEY, fbclid);
+    if (fbclid && fbclid !== sessionStorage.getItem(FBCLID_KEY)) {
+      sessionStorage.setItem(FBCLID_KEY, fbclid);
+      sessionStorage.setItem(FBCLID_AT_KEY, String(Date.now()));
+    }
   } catch { /* storage blocked */ }
 }
 
