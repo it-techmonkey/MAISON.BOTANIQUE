@@ -8,12 +8,12 @@ import { trackHeroClicked, trackHeroNavigated } from '@/lib/analytics/track';
 import { formatMoney } from '@/lib/format';
 import { SHOW_COLLECTION_EVENT, type ShowCollectionDetail } from '@/lib/site';
 import { FLAG_DAY_DATE, FLAG_HERO_HANDLE, HERO_COPY, pick } from '@/lib/seasonal';
-import { NATIONAL_DAY_FLAG_HANDLES } from '@/lib/national-day';
+import { SALE_ROSE_BOUQUET_HANDLES, YEAR_END_SALE_LABEL, YEAR_END_SALE_OFFER, YEAR_END_SALE_PATH } from '@/lib/year-end-sale';
 import { useDubaiNow } from '@/lib/use-today';
 import SaleTag from './store/SaleTag';
 import { useStore } from './store/StoreProvider';
 import '../styles/turntable.css';
-import '../styles/national-day.css';
+import '../styles/year-end-sale.css';
 import Money from './store/Money';
 
 gsap.registerPlugin(useGSAP);
@@ -49,22 +49,20 @@ interface TurntableProps {
  * outgoing piece drifts up and away, the next arrives and settles).
  */
 export default function Turntable({ onActiveChange, initialDubaiDate }: TurntableProps) {
-  const { products, locale, live, openProduct, openOffer, nationalDay } = useStore();
+  const { products, locale, live, openProduct, yearEndSale } = useStore();
   const today = useDubaiNow()?.date ?? initialDubaiDate;
   const looks = useMemo(() => {
+    if (yearEndSale) {
+      return pick(products, SALE_ROSE_BOUQUET_HANDLES).filter((product) => product.available).slice(0, 3);
+    }
     const featured = products
       .filter((product) => product.featured)
       .sort((a, b) => (a.heroOrder ?? 99) - (b.heroOrder ?? 99))
       .slice(0, 3);
-    // National Day: the three flag pieces. A regular hero piece steps in for one that is sold out.
-    if (nationalDay) {
-      const flags = pick(products, NATIONAL_DAY_FLAG_HANDLES).filter((product) => product.available);
-      return [...flags, ...featured.filter((product) => !flags.includes(product))].slice(0, 3);
-    }
     // Flag Day only: the round box is one more slide, first, so it is what visitors see on arrival.
     const flag = today === FLAG_DAY_DATE ? products.find((product) => product.id === FLAG_HERO_HANDLE && product.available) : undefined;
     return flag ? [flag, ...featured.filter((product) => product.id !== flag.id)] : featured;
-  }, [products, today, nationalDay]);
+  }, [products, today, yearEndSale]);
   const count = looks.length;
   const sectionRef = useRef<HTMLElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -251,21 +249,19 @@ export default function Turntable({ onActiveChange, initialDubaiDate }: Turntabl
   const price = <Money amount={current.price} currency={current.currencyCode} ar={arabic} />;
 
   return (
-    <section id="turntable" data-track-section="home_hero" ref={sectionRef} className={`tt-section${nationalDay ? ' tt-section--national' : ''}${reducedMotion ? ' tt-section--reduced' : ''}`}
+    <section id="turntable" data-track-section="home_hero" ref={sectionRef} className={`tt-section${reducedMotion ? ' tt-section--reduced' : ''}`}
       aria-label={arabic ? 'المجموعة المميزة' : 'The featured collection'} dir={arabic ? 'rtl' : 'ltr'}
       onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)} onBlurCapture={() => setHovered(false)}>
       <div className="tt-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <div className="tt-stage__inner">
           <div className="tt-copy" ref={copyRef} data-fit="0">
-          {nationalDay ? (
-            <div className="tt-intro tt-intro--flag tt-intro--national">
-              <h1>{arabic ? <>وطن واحد<br />يزهر.</> : <>One nation,<br />in bloom.</>}</h1>
-              <p className="tt-intro__sub">{arabic ? 'اليوم الوطني · عيد الاتحاد' : 'Eid Al Etihad'}</p>
-              <p className="tt-intro__body">{arabic ? 'خصم ١٠ دراهم على طلبك الأول.' : 'AED 10 off your first order.'}</p>
+          {yearEndSale ? (
+            <div className="tt-intro tt-intro--flag">
+              <h1>{YEAR_END_SALE_LABEL[locale]}</h1>
+              <p className="tt-intro__sub">{YEAR_END_SALE_OFFER[locale]}</p>
               <p className="tt-intro__offer">
-                <button type="button" onClick={openOffer}>{arabic ? 'احصل على خصم ١٠ دراهم' : 'Get AED 10 off'}</button>
-                <Link href="/national-day">{arabic ? 'مجموعة عيد الاتحاد' : 'National Day collection'}</Link>
+                <Link href={YEAR_END_SALE_PATH}>{arabic ? 'تسوّق التخفيضات' : 'Shop the sale'}</Link>
               </p>
             </div>
           ) : flagCopy ? (

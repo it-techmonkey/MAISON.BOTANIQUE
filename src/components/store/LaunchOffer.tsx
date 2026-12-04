@@ -6,7 +6,7 @@ import { uaeMobile } from '@/lib/enquiry';
 import { OFFER_CODE } from '@/lib/site';
 import { useStore } from './StoreProvider';
 
-// Welcome offer: AED 10 off a first order (also during UAE National Day).
+// Welcome offer: AED 10 off a first order.
 // The sign-up is saved in Shopify as a newsletter customer (email or SMS
 // marketing consent, src/lib/shopify/forms.ts), and the visitor sees the
 // shared code. Create the code in Shopify (Discounts) with no total-use limit and

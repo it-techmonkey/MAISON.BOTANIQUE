@@ -50,8 +50,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Same flag boxes; temporary, so /flag-day can return next November.
-      { source: '/flag-day', destination: '/national-day', permanent: false },
+      // Keep older campaign links working and leave the paths available for future events.
+      { source: '/flag-day', destination: '/year-end-sale', permanent: false },
+      { source: '/national-day', destination: '/year-end-sale', permanent: false },
       { source: '/diwali', destination: '/shop', permanent: true },
       { source: '/diwali/:path*', destination: '/shop', permanent: true },
       { source: '/diwali-hampers', destination: '/conscious-curations', permanent: true },

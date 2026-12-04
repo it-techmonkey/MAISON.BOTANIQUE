@@ -7,7 +7,7 @@ import { useShopCart, type AddItemOptions, type ShopCart } from '@/lib/cart/use-
 import { setShopifyLocale } from '@/lib/analytics/shopify';
 import { registerCatalogSource, trackLocale } from '@/lib/analytics/track';
 import { hydrateBrowserCatalog, type BrowserCatalog } from '@/lib/browser-catalog';
-import { isNationalDay } from '@/lib/national-day';
+import { isYearEndSale } from '@/lib/year-end-sale';
 import { useDubaiNow } from '@/lib/use-today';
 import { isHamperProduct } from '@/lib/hamper-products';
 import type { Collection, Locale, Product } from '@/lib/types';
@@ -39,8 +39,8 @@ interface StoreValue {
   /** Increments to open the launch offer (from the offer ribbon). */
   offerSignal: number;
   openOffer: () => void;
-  /** The UAE National Day offer is on (by Dubai date). */
-  nationalDay: boolean;
+  /** The Year End Sale is on (by Dubai date). */
+  yearEndSale: boolean;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -60,7 +60,7 @@ export function T({ en, ar }: { en: ReactNode; ar: ReactNode }) {
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export default function StoreProvider({ catalog: cards, initialDubaiDate, children }: { catalog: BrowserCatalog; initialDubaiDate: string; children: ReactNode }) {
-  const nationalDay = isNationalDay(useDubaiNow()?.date ?? initialDubaiDate);
+  const yearEndSale = isYearEndSale(useDubaiNow()?.date ?? initialDubaiDate);
   const catalog = useMemo(() => hydrateBrowserCatalog(cards), [cards]);
   const pathname = usePathname();
   const router = useRouter();
@@ -137,8 +137,8 @@ export default function StoreProvider({ catalog: cards, initialDubaiDate, childr
     dismissToast,
     offerSignal,
     openOffer,
-    nationalDay,
-  }), [locale, setLocale, catalog, cart, cartOpen, addToBag, selectedProduct, toast, dismissToast, offerSignal, openOffer, nationalDay]);
+    yearEndSale,
+  }), [locale, setLocale, catalog, cart, cartOpen, addToBag, selectedProduct, toast, dismissToast, offerSignal, openOffer, yearEndSale]);
 
   return <StoreContext.Provider value={value}><div className="store-locale" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>{children}</div></StoreContext.Provider>;
 }

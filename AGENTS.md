@@ -24,7 +24,7 @@ If you change an area, run its tests and update them in the same branch. Unit an
 | Bag → Shopify checkout (`ShopSheets.tsx` `Bag`, `shopify/cart.ts`) | — | `checkout.spec.ts` |
 | Prices, struck prices, % off tag (`discount.ts`, `SaleTag.tsx`, `Money.tsx`) | `pricing-whatsapp.test.mjs`, `catalogue.test.mjs` | `product.spec.ts` |
 | Welcome offer (`LaunchOffer.tsx`, `enquiry.ts`, `shopify/welcome-offer.ts`) | `design-merge.test.mjs` | `offer.spec.ts` (never submits) |
-| UAE National Day 2026 (`national-day.ts`, `NationalDay.tsx`, its parts of the hero, pop-up, ribbon and bag) | `national-day.test.mjs`, `flag-day.test.mjs` | `national-day.spec.ts` (never submits; placeholder code only) |
+| Year End Sale (`year-end-sale.ts`, `YearEndSale.tsx`, its parts of the hero, pop-up, ribbon and bag) | `year-end-sale.test.mjs`, `flag-day.test.mjs` | `year-end-sale.spec.ts` (never submits; placeholder code only) |
 | Arabic / RTL (`StoreProvider.tsx`, all `ar` copy) | — | `arabic.spec.ts` |
 | WhatsApp links (`whatsapp.ts`, `WhatsAppButton.tsx`) | `pricing-whatsapp.test.mjs` | `whatsapp.spec.ts` |
 | Phone layout, any CSS (`src/styles/`) | — | `mobile.spec.ts` |
