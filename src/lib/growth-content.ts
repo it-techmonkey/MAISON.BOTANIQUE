@@ -7,15 +7,15 @@ export const ORDER_QUESTIONS: Question[] = [
   {
     question: { en: 'Can I choose a delivery time?', ar: 'هل يمكنني اختيار وقت التوصيل؟' },
     answer: {
-      en: 'Choose an available date and one of four delivery windows: 9am–noon, noon–3pm, 3–6pm or 6–9pm. Dubai same-day windows close one hour before they start. You can book up to 60 days ahead; seasonal pre-orders have their own delivery dates.',
-      ar: 'اختر تاريخاً متاحاً وإحدى فترات التوصيل الأربع: 9 صباحاً–12 ظهراً، أو 12–3 عصراً، أو 3–6 مساءً، أو 6–9 مساءً. تُغلق فترات اليوم نفسه في دبي قبل بدايتها بساعة. يمكنك الحجز حتى 60 يوماً مقدماً، وللطلبات الموسمية المسبقة تواريخ خاصة.',
+      en: 'Choose an available date and one of four delivery windows: 9am–noon, noon–3pm, 3–6pm or 6–9pm. Same-day windows close one hour before they end. You can book up to 60 days ahead; seasonal pre-orders have their own delivery dates.',
+      ar: 'اختر تاريخاً متاحاً وإحدى فترات التوصيل الأربع: 9 صباحاً–12 ظهراً، أو 12–3 عصراً، أو 3–6 مساءً، أو 6–9 مساءً. تُغلق فترات اليوم نفسه قبل نهايتها بساعة. يمكنك الحجز حتى 60 يوماً مقدماً، وللطلبات الموسمية المسبقة تواريخ خاصة.',
     },
   },
   {
     question: { en: 'How much is delivery?', ar: 'ما رسوم التوصيل؟' },
     answer: {
-      en: `Delivery is AED 35 in Dubai and AED 65 elsewhere in the UAE. Enter the full recipient address at checkout, including the building, apartment and area. Same-day delivery is a Dubai service; check the available date for other emirates before ordering.`,
-      ar: `رسوم التوصيل 35 درهماً في دبي و65 درهماً في بقية الإمارات. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى والشقة والمنطقة. خدمة التوصيل في اليوم نفسه خاصة بدبي؛ تحقق من الموعد المتاح للإمارات الأخرى قبل الطلب.`,
+      en: `Delivery is AED 35 in Dubai and AED 65 elsewhere in the UAE. Enter the full recipient address at checkout, including the building, apartment and area. We offer same-day delivery across the UAE.`,
+      ar: `رسوم التوصيل 35 درهماً في دبي و65 درهماً في بقية الإمارات. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى والشقة والمنطقة. نوفر التوصيل في اليوم نفسه إلى جميع أنحاء الإمارات.`,
     },
   },
   {
@@ -50,8 +50,8 @@ export const OCCASION_CONTENT: OccasionContent[] = [
     slug: 'birthday', occasion: 'birthday',
     title: { en: 'Birthday Flowers & Gifts in Dubai', ar: 'ورود وهدايا عيد الميلاد في دبي' },
     heading: { en: 'Birthday flowers in Dubai', ar: 'ورود عيد الميلاد في دبي' },
-    description: { en: 'Choose birthday flowers and gifts in Dubai, with a handwritten card and an available delivery window. Explore bouquets, rose boxes and flower gifts.', ar: 'اختر ورود وهدايا عيد الميلاد في دبي مع بطاقة بخط اليد وموعد توصيل متاح. اكتشف الباقات وصناديق الورد وهدايا الزهور.' },
-    intro: { en: 'Their birthday. Your words, written by hand. Choose an arrangement and an available Dubai delivery window.', ar: 'عيد ميلادهم وكلماتك بخط اليد. اختر تنسيقاً وحدد فترة توصيل متاحة في دبي.' },
+    description: { en: 'Choose birthday flowers and gifts, with a handwritten card and same-day delivery across the UAE. Explore bouquets, rose boxes and flower gifts.', ar: 'اختر ورود وهدايا عيد الميلاد مع بطاقة بخط اليد وتوصيل في اليوم نفسه داخل الإمارات. اكتشف الباقات وصناديق الورد وهدايا الزهور.' },
+    intro: { en: 'Their birthday. Your words, written by hand. Choose an arrangement and a delivery window, with same-day delivery across the UAE.', ar: 'عيد ميلادهم وكلماتك بخط اليد. اختر تنسيقاً وحدد فترة التوصيل، مع التوصيل في اليوم نفسه داخل الإمارات.' },
     advice: {
       heading: { en: 'Choose for their day', ar: 'اختر ما يناسب يومهم' },
       paragraphs: [
@@ -71,7 +71,7 @@ export const OCCASION_CONTENT: OccasionContent[] = [
       heading: { en: 'Make it personal', ar: 'أضف لمستك الخاصة' },
       paragraphs: [
         { en: 'Start with a colour or flower they already love. Compare the listed contents and pictured size rather than guessing from the photograph. Check whether the presentation includes a vase or box, especially when sending to a workplace.', ar: 'ابدأ بلون أو زهرة يحبونها. قارن المحتويات المكتوبة والحجم الظاهر بدلاً من التخمين من الصورة. تحقق مما إذا كانت مزهرية أو علبة مشمولة، خصوصاً عند الإرسال إلى مكان العمل.' },
-        { en: 'Write about something only the two of you would recognise: a place, a small habit or a moment from the past year. If you are sending from abroad, confirm the recipient address and Dubai delivery date before paying.', ar: 'اكتب عن شيء يخصكما وحدكما: مكان أو عادة صغيرة أو لحظة من العام الماضي. وإذا كنت ترسل من الخارج، تأكد من عنوان المستلم وموعد التوصيل بتوقيت دبي قبل الدفع.' },
+        { en: 'Write about something only the two of you would recognise: a place, a small habit or a moment from the past year. If you are sending from abroad, confirm the recipient address and delivery date before paying.', ar: 'اكتب عن شيء يخصكما وحدكما: مكان أو عادة صغيرة أو لحظة من العام الماضي. وإذا كنت ترسل من الخارج، تأكد من عنوان المستلم وموعد التوصيل بتوقيت الإمارات قبل الدفع.' },
       ],
     },
     journalSlug: 'send-flowers-to-dubai-from-abroad',

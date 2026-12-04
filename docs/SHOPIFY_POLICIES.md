@@ -28,7 +28,7 @@ To change or cancel an order, write to hello@maisonbotaniqueflowers.com as early
 
 We deliver same day across the UAE. Delivery is AED 35 in Dubai and AED 65 elsewhere in the UAE. Enter the full recipient address at checkout, including building or villa, apartment number and area.
 
-Choose the delivery day and a three-hour window (9am to 9pm) in your bag, today or up to 60 days ahead. Same-day windows stay open until one hour before they start. One delivery per order.
+Choose the delivery day and a three-hour window (9am to 9pm) in your bag, today or up to 60 days ahead. Same-day windows stay open until one hour before they end, so the last online order is 8pm. For 9pm to 12am delivery, order on WhatsApp. One delivery per order.
 
 If no one is available to receive the flowers, we will contact you to arrange the next step.
 
