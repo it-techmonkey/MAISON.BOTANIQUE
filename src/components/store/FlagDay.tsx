@@ -65,7 +65,7 @@ export function FlagDaySection({ today, page = false }: { today: string; page?: 
         <Title id="fd-title">{isToday ? t('Happy Flag Day', 'يوم العلم مبارك') : t('Our flag, in roses.', 'علمنا، بالورد.')}</Title>
         <p className="fd-tagline">{t('One Flag, One Nation, Endless Pride.', 'علم واحد، وطن واحد، فخر بلا حدود.')}</p>
         <p className="fd-line">{t('The UAE flag in roses, in a heart box or a round box, with a handwritten card.', 'علم الإمارات بالورد، في صندوق قلب أو صندوق مستدير، مع بطاقة بخط اليد.')}</p>
-        <p className="fd-deliver">{isToday ? t('Made to order. Delivered today in Dubai.', 'صُنع حسب الطلب. التوصيل اليوم في دبي.') : t('Made to order. Delivered on the day you choose.', 'صُنع حسب الطلب. التوصيل في اليوم الذي تختارونه.')}</p>
+        <p className="fd-deliver">{isToday ? t('Made to order. Delivered today in the UAE.', 'صُنع حسب الطلب. التوصيل اليوم في الإمارات.') : t('Made to order. Delivered on the day you choose.', 'صُنع حسب الطلب. التوصيل في اليوم الذي تختارونه.')}</p>
         <p className="fd-note">{t('The green and black roses are colour-sprayed.', 'الورود الخضراء والسوداء ملوّنة بالرش.')}</p>
       </div>
       <div className="fd-grid">{items.map((product, index) => <Piece key={product.id} product={product} index={index} onOpen={onOpen} />)}</div>

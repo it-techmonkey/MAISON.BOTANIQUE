@@ -15,7 +15,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: { absolute: 'Flower Delivery in Dubai | Maison Botanique' },
-  description: 'Explore bouquets and thoughtful gifts from Maison Botanique, with a handwritten card and delivery across the UAE.',
+  description: 'Explore bouquets and thoughtful gifts from Maison Botanique, with a handwritten card and same-day delivery across the UAE.',
   alternates: { canonical: '/' },
   // Replaces the layout's openGraph (and its file-based photo), so the shared fields and the photo are repeated.
   openGraph: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: 'en_AE',
     alternateLocale: ['ar_AE'],
     title: 'Flower Delivery in Dubai | Maison Botanique',
-    description: 'Explore bouquets and thoughtful gifts from Maison Botanique, with a handwritten card and delivery across the UAE.',
+    description: 'Explore bouquets and thoughtful gifts from Maison Botanique, with a handwritten card and same-day delivery across the UAE.',
   },
 };
 
