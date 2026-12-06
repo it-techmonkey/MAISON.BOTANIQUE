@@ -1,5 +1,5 @@
 // Area: phone layout at 390px. No sideways scrolling on the main shopping pages and sheets.
-import { test, expect, openProduct, addToBag, openBag, expectNoHorizontalScroll } from './fixtures';
+import { test, expect, openProduct, useEarliestDelivery, addToBag, openBag, expectNoHorizontalScroll } from './fixtures';
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -50,7 +50,30 @@ test('the bag keeps its footer short, leaving room for the pieces and delivery p
   const bag = await openBag(page);
   await expect(bag.locator('.ll-shop-primary')).toContainText('Choose delivery time');
   const footer = (await bag.locator('.ll-cart-footer').boundingBox())!;
-  expect(footer.height, 'bag footer height at 390 × 664').toBeLessThanOrEqual(240);
+  expect(footer.height, 'bag footer height at 390 × 664').toBeLessThanOrEqual(200);
+});
+
+test('with a delivery time chosen the bag footer stays compact and the checkout button is one line', async ({ page }) => {
+  for (const [width, height] of [[360, 740], [390, 664]]) {
+    await page.setViewportSize({ width, height });
+    await openProduct(page);
+    if (width === 360) { // the bag and its delivery time are remembered for the second size
+      await useEarliestDelivery(page);
+      await addToBag(page);
+    }
+    const bag = await openBag(page);
+    await expect(bag.locator('.ll-shop-primary')).toContainText(/Continue to secure checkout|Preview checkout/); // a preview without Shopify says Preview checkout
+    const footer = (await bag.locator('.ll-cart-footer').boundingBox())!;
+    expect(footer.height, `${width}px: footer height`).toBeLessThanOrEqual(200);
+    const button = (await bag.locator('.ll-cart-footer .ll-shop-primary').boundingBox())!;
+    expect(button.height, `${width}px: checkout button is one line`).toBeLessThanOrEqual(50);
+    const feeNote = (await bag.locator('.ll-cart-fee-note').boundingBox())!;
+    expect(feeNote.height, `${width}px: the delivery-fee note is one line`).toBeLessThanOrEqual(18);
+    await expect(bag.locator('.ll-cart-fee-note')).not.toContainText('added at checkout');
+    const offer = bag.locator('.bag-welcome');
+    if (await offer.count()) expect((await offer.boundingBox())!.height, `${width}px: the welcome-offer row is slim`).toBeLessThanOrEqual(52);
+    await page.keyboard.press('Escape');
+  }
 });
 
 test('a bag line fits the narrowest phones: gift note button, quantity, line total and Remove on one row', async ({ page }) => {

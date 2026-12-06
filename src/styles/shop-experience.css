@@ -421,14 +421,22 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
   .ll-cart-header { padding-block: 18px 12px; padding-inline-end: 76px; }
   .ll-cart-header h2 { margin-top: 4px; font-size: 32px; }
   .ll-shop-panel--cart .ll-shop-close { top: 10px; width: 44px; height: 44px; }
-  .ll-cart-lines > .bag-welcome { padding-block: 14px; }
+  .ll-cart-lines > .bag-welcome { margin-top: 0; padding-block: 2px; }
+  .ll-cart-lines > .bag-welcome .button--ghost { min-height: 38px; }
   .ll-cart-lines .ll-cart-line { padding: 18px 0; }
-  .ll-cart-footer { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
-  .ll-cart-totals > div { margin-bottom: 4px; }
-  .ll-cart-totals > .ll-cart-fee-note { margin: 0 0 4px; font-size: 11.5px; line-height: 1.45; }
-  .ll-cart-footer .ll-shop-primary { min-height: 52px; margin-top: 8px; gap: 12px; padding-inline: 18px; letter-spacing: .04em; }
+  /* The footer on phones: subtotal, arrival time and the delivery-fee note as one tight block, then the checkout
+     button on a single line and a quiet WhatsApp link (it was 230px tall with a two-line button, 7 Dec 2026). */
+  .ll-cart-footer { padding-block: 10px max(8px, env(safe-area-inset-bottom)); box-shadow: 0 -8px 16px rgb(23 25 22 / 5%); }
+  .ll-cart-totals { display: flex; flex-direction: column; }
+  .ll-cart-totals > div { align-items: baseline; margin-bottom: 2px; font-size: 13px; }
+  .ll-cart-totals > div:not(:first-child) { font-size: 12px; }
+  .ll-cart-totals strong { font-size: 18px; line-height: 1.2; }
+  .ll-cart-footer .ll-cart-totals > .ll-cart-fee-note { order: 3; margin: 3px 0 0; font-size: 11px; line-height: 1.4; text-wrap: balance; }
+  .ll-cart-footer .ll-shop-primary { min-height: 46px; margin-top: 10px; gap: 10px; padding-inline: 16px; font-size: 12px; letter-spacing: .02em; }
+  .ll-cart-footer .ll-shop-primary svg { width: 20px; height: 20px; }
   .ll-cart-footer .ll-shop-primary span { text-wrap: balance; }
-  .ll-cart-wa { min-height: 40px; margin-top: 4px; }
+  .ll-cart-footer .ll-cart-wa { min-height: 34px; margin-top: 2px; font-size: 12px; }
+  .ll-cart-footer .ll-cart-wa svg { width: 16px; height: 16px; }
   .ll-cart-offer { margin-top: 6px; font-size: 14px; }
 }
 @media (max-width: 430px) {
