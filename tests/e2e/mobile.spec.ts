@@ -62,7 +62,7 @@ test('with a delivery time chosen the bag footer stays compact and the checkout 
       await addToBag(page);
     }
     const bag = await openBag(page);
-    await expect(bag.locator('.ll-shop-primary')).toContainText('Continue to secure checkout');
+    await expect(bag.locator('.ll-shop-primary')).toContainText(/Continue to secure checkout|Preview checkout/); // a preview without Shopify says Preview checkout
     const footer = (await bag.locator('.ll-cart-footer').boundingBox())!;
     expect(footer.height, `${width}px: footer height`).toBeLessThanOrEqual(200);
     const button = (await bag.locator('.ll-cart-footer .ll-shop-primary').boundingBox())!;
