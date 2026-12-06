@@ -642,13 +642,22 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
 .bag-gift h3 a { color: inherit; text-decoration: none; }
 .bag-gift h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* The Ferrero add-on's page: two photographs stacked beside the details. */
-.addon-gallery { display: grid; gap: 12px; }
-.addon-gallery__item { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
-.addon-gallery__item img { object-fit: cover; }
+/* The Ferrero add-on's page: one photograph that fits the screen, with small ones to switch between. */
+.addon-gallery { display: grid; gap: 12px; justify-items: center; align-content: start; }
+.addon-gallery__main { position: relative; aspect-ratio: 1 / 1; width: min(100%, 520px); overflow: hidden; }
+.addon-gallery__main img, .addon-gallery__thumb img { object-fit: cover; }
+.addon-gallery__thumbs { display: flex; gap: 10px; }
+.addon-gallery__thumb { position: relative; width: 72px; height: 72px; padding: 0; overflow: hidden; border: 1px solid var(--line); cursor: pointer; }
+.addon-gallery__thumb[aria-pressed='true'] { border-color: var(--mb-wine); outline: 1px solid var(--mb-wine); }
+.addon-page h1 { font-size: clamp(36px, 3.4vw, 54px); line-height: 1; }
+[dir='rtl'] .addon-page h1 { font-size: clamp(32px, 3vw, 46px); line-height: 1.3; }
+.addon-layout { gap: clamp(32px, 5vw, 72px); }
 .addon-page .purchase__line { margin-top: 12px; max-width: 520px; font-size: 17px; }
 @media (max-width: 900px) { .addon-page .purchase__line { order: 0; } }
 .addon-page__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 28px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
 .addon-page__in-bag { margin: 0; color: var(--mb-wine); font: 700 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
 .addon-page__back { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 901px) { .addon-gallery { position: sticky; top: calc(var(--chrome) + 20px); } }
+@media (min-width: 901px) {
+  .addon-gallery { position: sticky; top: calc(var(--chrome) + 20px); }
+  .addon-gallery__main { width: min(100%, 520px, calc(100svh - var(--chrome) - 150px)); min-width: 320px; }
+}

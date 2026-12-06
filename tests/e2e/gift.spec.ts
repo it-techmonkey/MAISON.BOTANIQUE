@@ -58,7 +58,15 @@ test('the Ferrero has its own details page, linked from the bag, with an Add to 
   await link.click();
   await expect(page).toHaveURL(new RegExp(`/shop/${GIFT}$`));
   await expect(page.locator('h1')).toHaveText('Ferrero Rocher Moments');
-  await expect(page.locator('.addon-gallery__item')).toHaveCount(2);
+  // One photograph that fits the screen, with a small picture of each to switch between.
+  await expect(page.locator('.addon-gallery__thumb')).toHaveCount(2);
+  const main = page.locator('.addon-gallery__main img');
+  const first = await main.getAttribute('src');
+  // Retried: a click that lands before the page has finished loading does nothing.
+  await expect(async () => {
+    await page.locator('.addon-gallery__thumb').nth(1).click();
+    await expect(main).not.toHaveAttribute('src', first!, { timeout: 1500 });
+  }).toPass({ timeout: 15_000 });
   await expect(page.locator('.purchase__price')).toContainText('25');
   await expect(page.locator('.details summary')).toContainText(['About the box', 'Ingredients and allergens', 'Delivery and storage', 'The welcome gift']);
   await expect(page.locator('.details')).toContainText('Contains hazelnuts, milk and wheat');
