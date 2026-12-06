@@ -43,7 +43,7 @@ export default function WhatsAppButton() {
   const href = whatsappLink(whatsappMessage.general(ar));
   if (!href) return null;
   return (
-    <a className="wa-float" data-track-location="whatsapp_float" href={href} target="_blank" rel="noopener noreferrer"
+    <a className="wa-float" data-track-location="whatsapp_float" data-wa-intent="general" href={href} target="_blank" rel="noopener noreferrer"
       aria-label={`${t.label} · ${open ? t.open : t.closed}`}>
       <WhatsAppIcon />
       <span className="wa-float__text"><strong>{t.label}</strong><em>{open ? t.open : t.closed}</em></span>

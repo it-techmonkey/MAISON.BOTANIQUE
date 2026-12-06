@@ -447,3 +447,11 @@ main { display: block; min-height: 60vh; }
   .mb-footer__cols > * > h2 { margin-bottom: 4px; }
   .mb-footer__actions button, .mb-footer__actions a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: 4px; }
 }
+
+/* Phones (7 Dec 2026): small links get a thumb-sized tap area without changing how they look. */
+@media (max-width: 640px) {
+  .search-link, .site-header button.header-action { position: relative; }
+  .search-link::after, .site-header button.header-action::after { content: ''; position: absolute; inset: 0 -8px; }
+  .footer-columns ul { gap: 2px; }
+  .footer-columns li > a { display: inline-block; padding-block: 6px; }
+}

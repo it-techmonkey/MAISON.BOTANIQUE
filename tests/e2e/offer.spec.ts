@@ -4,7 +4,9 @@ import { test, expect } from './fixtures';
 
 test.use({ showOffer: true });
 // A date outside the Year End Sale, which changes the ribbon and hero around this offer (year-end-sale.spec.ts).
-test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-08T10:00:00+04:00')));
+const OUTSIDE_SALE = new Date('2027-01-02T10:00:00+04:00');
+// The ad-visitor test runs its own clock forward instead.
+test.beforeEach(({ page }, testInfo) => testInfo.title.startsWith('an ad visitor') ? undefined : page.clock.setFixedTime(OUTSIDE_SALE));
 
 test('welcome offer opens on arrival with the approved wording and validates without sending', async ({ page }) => {
   const sent: string[] = [];
@@ -49,4 +51,24 @@ test('the offer does not cover a product page, and "Ask us" sits beside Add to b
   await page.waitForTimeout(3000); // the offer opens 1.5 s after arrival elsewhere
   await expect(page.getByRole('dialog', { name: 'AED 10 off your first order' })).toHaveCount(0);
   await expect(page.locator('.qa-foot .qa-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+});
+
+test('an ad visitor sees the offer 15 seconds into the visit, not on arrival, and never over a sheet', async ({ page }) => {
+  await page.clock.install({ time: OUTSIDE_SALE });
+  await page.goto('/shop?utm_source=meta&utm_medium=paid_social');
+  const offer = page.getByRole('dialog', { name: 'AED 10 off your first order' });
+  // The visit's start is recorded once the page is interactive.
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('mb-offer-visit-v1'))).toContain('"ad":true');
+  await page.clock.runFor(5_000);
+  await expect(offer).toHaveCount(0);
+  // A quick-add sheet open at 15 s keeps the offer waiting until it closes.
+  await page.locator('.mbc-piece .mbc-add').first().click();
+  await expect(page.locator('.ll-shop-panel--quickadd')).toBeVisible();
+  await page.clock.runFor(12_000);
+  await expect(offer).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.ll-shop-panel--quickadd')).toHaveCount(0);
+  await page.clock.runFor(2_000);
+  await expect(offer).toBeVisible();
+  await expect(offer).toContainText('Sign up and get AED 10 off your first order.');
 });

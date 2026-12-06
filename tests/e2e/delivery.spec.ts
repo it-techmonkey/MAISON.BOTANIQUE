@@ -58,16 +58,18 @@ test('the bag will not go to checkout until a day and time are chosen', async ({
   await openProduct(page);
   await addToBag(page);
   const bag = await openBag(page);
-  await expect(bag.locator('.ll-cart-date-alert[role="status"]')).toHaveText('Choose a delivery day and time to continue.');
-  await expect(bag.locator('.ll-shop-primary')).toHaveAttribute('aria-disabled', 'true');
-  // The blocked button stays clickable on purpose: it points the shopper to the picker.
-  await bag.locator('.ll-shop-primary').dispatchEvent('click');
-  await expect(bag.locator('.dl-picker [role="alert"]')).toHaveText('Choose a delivery day and time to continue.');
-  await expect(page).toHaveURL(/\/shop\//);
-  // Pick the first open window in the bag's own picker.
-  await bag.locator('.dl-picker .qa-day').first().click();
-  await bag.locator('.dl-picker .dl-window input:enabled').first().check();
+  // Without a delivery time the button says what to do next, at full strength, instead of looking disabled.
+  const button = bag.locator('.ll-shop-primary');
+  await expect(button).toContainText('Choose delivery time');
+  await expect(button).not.toHaveAttribute('aria-disabled', 'true');
   await expect(bag.locator('.ll-cart-date-alert[role="status"]')).toHaveCount(0);
+  // It opens the first day that can still be booked, so its times show; the shopper still picks the time.
+  await button.click();
+  await expect(bag.locator('.dl-picker .qa-day.is-selected')).toHaveCount(1);
+  await expect(bag.locator('.dl-picker [role="alert"]')).toHaveText('Choose a delivery time to continue.');
+  await expect(page).toHaveURL(/\/shop\//);
+  await bag.locator('.dl-picker .dl-window input:enabled').first().check();
+  await expect(button).toContainText(/secure checkout|Preview checkout/);
   await expect(bag.locator('.ll-cart-totals')).toContainText('Arrives');
 });
 
@@ -78,6 +80,16 @@ test('the delivery chosen on the product page carries into the bag', async ({ pa
   const bag = await openBag(page);
   await expect(bag.locator('.ll-cart-totals')).toContainText(/Arrives.*(am|pm)/s);
   await expect(bag.locator('.ll-shop-primary')).not.toHaveAttribute('aria-disabled', 'true');
+});
+
+test('a delivery chosen on the product page after adding to the bag still reaches the bag', async ({ page }) => {
+  // The page said "Saved for your order" while the bag still asked for a time (6 Dec 2026).
+  await openProduct(page);
+  await addToBag(page);
+  await useEarliestDelivery(page);
+  const bag = await openBag(page);
+  await expect(bag.locator('.ll-cart-totals')).toContainText(/Arrives.*(am|pm)/s);
+  await expect(bag.locator('.ll-shop-primary')).not.toContainText('Choose delivery time');
 });
 
 test('a delivery day saved on an earlier visit is not restored once it has passed', async ({ page }) => {
@@ -96,6 +108,6 @@ test('a delivery day saved on an earlier visit is not restored once it has passe
   // The passed day is not stamped on the bag either.
   await addToBag(page);
   const bag = await openBag(page);
-  await expect(bag.locator('.ll-cart-date-alert[role="status"]')).toHaveText('Choose a delivery day and time to continue.');
+  await expect(bag.locator('.ll-shop-primary')).toContainText('Choose delivery time');
   expect(await page.evaluate(() => localStorage.getItem('maison-botanique-delivery'))).toBeNull();
 });

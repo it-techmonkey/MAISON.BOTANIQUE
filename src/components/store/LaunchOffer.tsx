@@ -14,6 +14,31 @@ import { useStore } from './StoreProvider';
 const STORAGE_KEY = 'mb-launch-offer-v1';
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
 const OPEN_DELAY_MS = 1500;
+// Ad clicks and Instagram/Facebook's own browsers: the visitor came for the advertised flowers, so the
+// offer waits until they have looked around (owner decision, 6 Dec 2026, after ad visitors bounced).
+const AD_VISIT_DELAY_MS = 15_000;
+const VISIT_KEY = 'mb-offer-visit-v1';
+const CAMPAIGN_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'fbclid', 'gclid', 'ttclid', 'msclkid'];
+
+/** When this visit (browser tab) began, and whether it began from an ad or inside an in-app browser. */
+function visitStart(): { at: number; ad: boolean } {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(VISIT_KEY) || 'null');
+    if (saved && typeof saved.at === 'number') return { at: saved.at, ad: saved.ad === true };
+  } catch { /* storage blocked */ }
+  const params = new URLSearchParams(window.location.search);
+  const ad = /Instagram|FBAN|FBAV/i.test(navigator.userAgent) || CAMPAIGN_PARAMS.some((name) => params.has(name));
+  const visit = { at: Date.now(), ad };
+  try { sessionStorage.setItem(VISIT_KEY, JSON.stringify(visit)); } catch { /* storage blocked */ }
+  return visit;
+}
+
+/** Not on a product page, not over another sheet or drawer, not while typing, and the tab is in view. */
+function quietMoment() {
+  if (window.location.pathname.startsWith('/shop/') || document.visibilityState !== 'visible') return false;
+  if (document.querySelector('[aria-modal="true"]')) return false;
+  return !document.activeElement?.matches('input, textarea, select');
+}
 
 const COPY = {
   en: {
@@ -65,12 +90,24 @@ export default function LaunchOffer() {
   const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Opens on arrival unless the visitor already has a code or dismissed it recently.
+  // Opens on arrival unless the visitor already has a code or dismissed it recently. Visitors from
+  // an ad or an in-app browser see it 15 s into their visit instead, at the first quiet moment.
   useEffect(() => {
     const state = readState();
     setSaved(state);
     if (new URLSearchParams(window.location.search).get('offer') === 'open') { setOpen(true); return; }
     if (state.code || (state.dismissedAt && Date.now() - state.dismissedAt < SNOOZE_MS)) return undefined;
+    const visit = visitStart();
+    if (visit.ad) {
+      const loaded = Date.now();
+      const check = window.setInterval(() => {
+        const now = Date.now();
+        if (now - visit.at < AD_VISIT_DELAY_MS || now - loaded < OPEN_DELAY_MS || !quietMoment()) return;
+        window.clearInterval(check);
+        setOpen(true);
+      }, 500);
+      return () => window.clearInterval(check);
+    }
     // A product page is where an ad visitor came to buy; the modal locks scrolling and hid the page (recordings, 29 Oct). The side tab and bag still offer it.
     if (window.location.pathname.startsWith('/shop/')) return undefined;
     const timer = window.setTimeout(() => setOpen(true), OPEN_DELAY_MS);
@@ -91,7 +128,8 @@ export default function LaunchOffer() {
     const previous = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const focusTimer = window.setTimeout(() => (inputRef.current || panelRef.current?.querySelector('button'))?.focus({ preventScroll: true }), 60);
+    // The dialog itself takes focus, not the field: no keyboard jumps up on phones, and "Form Started" counts real interest.
+    const focusTimer = window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 60);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') dismissRef.current();
       if (event.key === 'Tab') {
@@ -99,7 +137,7 @@ export default function LaunchOffer() {
         if (!nodes?.length) return;
         const first = nodes[0];
         const last = nodes[nodes.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) { event.preventDefault(); last.focus(); }
         if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
     };
@@ -157,7 +195,7 @@ export default function LaunchOffer() {
     {!open && <button type="button" className="lo-tab" onClick={() => setOpen(true)} dir={ar ? 'rtl' : 'ltr'}>{t.tab}</button>}
     {open && (
       <div className="lo-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
-        <section className="lo-panel" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="lo-title" dir={ar ? 'rtl' : 'ltr'} data-track-location="launch_offer">
+        <section className="lo-panel" ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="lo-title" dir={ar ? 'rtl' : 'ltr'} data-track-location="launch_offer">
           <button type="button" className="lo-close" aria-label={t.close} onClick={dismiss}>×</button>
           <div className="lo-photo" aria-hidden="true"><img src="/collection/eloise-pink-and-white-rose-bouquet-960.webp" alt="" /></div>
           <div className="lo-body">

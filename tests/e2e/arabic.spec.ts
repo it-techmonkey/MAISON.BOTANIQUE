@@ -25,6 +25,8 @@ test('Arabic choice is remembered and the product page and bag are in Arabic', a
   await expect(bag).toHaveAttribute('dir', 'rtl');
   await expect(bag.locator('h2')).toHaveText('حقيبتك');
   await expect(bag.locator('.ll-cart-line h3')).toHaveText(arabic);
+  await expect(bag.locator('.ll-note-cta')).toContainText('أضيفوا رسالة إهداء');
+  await expectNoHorizontalScroll(page, 'Arabic bag');
 });
 
 test('the WhatsApp button sits on the left in Arabic', async ({ page }) => {
@@ -32,7 +34,7 @@ test('the WhatsApp button sits on the left in Arabic', async ({ page }) => {
   await page.goto('/delivery');
   const button = page.locator('.wa-float');
   if (!(await button.count())) return notConnected('WhatsApp number');
-  const box = await button.boundingBox();
   const width = page.viewportSize()!.width;
-  expect(box!.x + box!.width / 2).toBeLessThan(width / 2);
+  // The saved Arabic choice is applied after the page loads, so wait for the button to settle.
+  await expect.poll(async () => { const box = await button.boundingBox(); return box!.x + box!.width / 2; }).toBeLessThan(width / 2);
 });
