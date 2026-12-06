@@ -6,11 +6,11 @@ import { uaeMobile } from '@/lib/enquiry';
 import { OFFER_CODE } from '@/lib/site';
 import { useStore } from './StoreProvider';
 
-// Welcome offer: AED 10 off a first order.
+// Welcome offer: a free box of Ferrero Rocher Moments with a first order (owner, 7 Dec 2026; it replaced AED 10 off).
 // The sign-up is saved in Shopify as a newsletter customer (email or SMS
 // marketing consent, src/lib/shopify/forms.ts), and the visitor sees the
 // shared code. Create the code in Shopify (Discounts) with no total-use limit and
-// one use per customer, matching OFFER_CODE and OFFER_AMOUNT in src/lib/site.ts.
+// one use per customer, matching OFFER_CODE in src/lib/site.ts (docs/SHOPIFY_SETUP.md, section 17).
 const STORAGE_KEY = 'mb-launch-offer-v1';
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
 const OPEN_DELAY_MS = 1500;
@@ -42,22 +42,22 @@ function quietMoment() {
 
 const COPY = {
   en: {
-    eyebrow: 'Welcome offer', title: 'AED 10 off your first order', sub: 'Sign up and get AED 10 off your first order.',
+    eyebrow: 'Welcome gift', title: 'A free Ferrero Rocher with your first order', sub: 'Sign up and a box of Ferrero Rocher Moments is on us with your first order.',
     whatsapp: 'WhatsApp', email: 'Email', phoneLabel: 'WhatsApp number', phonePh: '50 123 4567', emailLabel: 'Email address', emailPh: 'you@example.com',
     consent: 'Send me occasional Maison offers by email or SMS (optional). I can unsubscribe at any time.', privacy: 'Privacy policy',
     cta: 'Get my code', sending: 'Sending…', no: 'No thanks', invalidPhone: 'Enter a UAE mobile number, for example 50 123 4567.', invalidEmail: 'Enter a valid email address.', needConsent: 'Tick the box so we can send your code.',
-    doneTitle: 'Your code is ready', doneSub: 'Your code is ready for checkout. Your details have been saved.',
-    copy: 'Copy code', copied: 'Copied', shop: 'Start shopping', terms: 'One use per customer · First order only.',
-    tab: 'AED 10 + up to 65% off', close: 'Close',
+    doneTitle: 'Your code is ready', doneSub: 'Add the Ferrero Rocher to your bag and it is free. Your details have been saved.',
+    copy: 'Copy code', copied: 'Copied', shop: 'Start shopping', terms: 'One per customer · First order only.',
+    tab: 'Free Ferrero + up to 65% off', close: 'Close',
   },
   ar: {
-    eyebrow: 'عرض الترحيب', title: 'خصم ١٠ دراهم على طلبك الأول', sub: 'سجّل واحصل على خصم ١٠ دراهم على طلبك الأول.',
+    eyebrow: 'هدية الترحيب', title: 'علبة فيريرو روشيه مجانية مع طلبك الأول', sub: 'سجّل لتحصل على علبة فيريرو روشيه موميتس هدية مع طلبك الأول.',
     whatsapp: 'واتساب', email: 'البريد', phoneLabel: 'رقم واتساب', phonePh: '50 123 4567', emailLabel: 'البريد الإلكتروني', emailPh: 'you@example.com',
     consent: 'أرسلوا لي عروض ميزون بالبريد أو الرسائل النصية (اختياري). يمكنني إلغاء الاشتراك في أي وقت.', privacy: 'سياسة الخصوصية',
     cta: 'احصل على الرمز', sending: 'جارٍ الإرسال…', no: 'لا، شكراً', invalidPhone: 'أدخل رقم هاتف إماراتياً، مثل 50 123 4567.', invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً.', needConsent: 'ضع علامة في المربع لنرسل لك الرمز.',
-    doneTitle: 'رمزك جاهز', doneSub: 'رمزك جاهز للدفع. تم حفظ بياناتك.',
-    copy: 'انسخ الرمز', copied: 'تم النسخ', shop: 'ابدأ التسوق', terms: 'استخدام واحد لكل عميل · للطلب الأول فقط.',
-    tab: 'خصم ١٠ دراهم + حتى ٦٥٪', close: 'إغلاق',
+    doneTitle: 'رمزك جاهز', doneSub: 'أضف فيريرو روشيه إلى حقيبتك لتحصل عليها مجاناً. تم حفظ بياناتك.',
+    copy: 'انسخ الرمز', copied: 'تم النسخ', shop: 'ابدأ التسوق', terms: 'علبة واحدة لكل عميل · للطلب الأول فقط.',
+    tab: 'فيريرو مجاناً + حتى ٦٥٪', close: 'إغلاق',
   },
 };
 
@@ -197,7 +197,7 @@ export default function LaunchOffer() {
       <div className="lo-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
         <section className="lo-panel" ref={panelRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="lo-title" dir={ar ? 'rtl' : 'ltr'} data-track-location="launch_offer">
           <button type="button" className="lo-close" aria-label={t.close} onClick={dismiss}>×</button>
-          <div className="lo-photo" aria-hidden="true"><img src="/collection/eloise-pink-and-white-rose-bouquet-960.webp" alt="" /></div>
+          <div className="lo-photo" aria-hidden="true"><img src="/collection/ferrero-rocher-moments-2-960.webp" alt="" /></div>
           <div className="lo-body">
             <span className="lo-eyebrow">{t.eyebrow}</span>
             {saved.code ? <>

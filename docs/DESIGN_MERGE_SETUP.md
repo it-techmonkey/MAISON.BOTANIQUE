@@ -22,7 +22,7 @@ Without the session secret the server cannot retain contact details for checkout
 
 Owner approval is required before changing live Shopify settings or making test customer/discount records.
 
-The welcome offer is one shared code, `MAISON10`, for AED 10 off a first order (section 17 of SHOPIFY_SETUP.md). The website gives it only to customers who have not ordered, but Shopify checkout is the authority: restrict the discount there too.
+The welcome offer is one shared code, `MAISONGIFT`, for a free box of Ferrero Rocher Moments with a first order (section 17 of SHOPIFY_SETUP.md; it replaced the AED 10 code `MAISON10` on 7 December 2026). The website gives it only to customers who have not ordered, but Shopify checkout is the authority: restrict the discount there too.
 
 Money bouquet cash value must be collected separately from the online arrangement fee. Only that fee is discountable. Do not publish a cash-value product that would receive a percentage discount on the cash principal.
 

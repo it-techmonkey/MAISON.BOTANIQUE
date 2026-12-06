@@ -10,6 +10,7 @@
 // used, so the design preview keeps working.
 
 import giftsForHer from '@/data/gifts-for-her.json';
+import { previewAddonProduct } from '@/lib/addon-products';
 import { slugify } from '@/lib/format';
 import { roomOf } from '@/lib/catalog-groups';
 import { withSeasonalPreview } from '@/lib/seasonal';
@@ -383,7 +384,7 @@ async function exportCatalog(): Promise<Catalog> {
       answerSummary: '', answerSummaryAr: '', faq: [],
     };
   });
-  return { source: 'sample', products: withSeasonalPreview(inDisplayOrder(products)), collections: [] };
+  return { source: 'sample', products: [...withSeasonalPreview(inDisplayOrder(products)), previewAddonProduct()], collections: [] };
 }
 
 // ---------------------------------------------------------------------------

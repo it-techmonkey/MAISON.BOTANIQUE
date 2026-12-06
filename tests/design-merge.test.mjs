@@ -60,7 +60,7 @@ test('the shared welcome code is given for a first order only', async () => {
     return Response.json({ data: { customer: { numberOfOrders: orders } } });
   };
   try {
-    assert.equal(await getWelcomeCode('gid://shopify/Customer/1'), 'MAISON10');
+    assert.equal(await getWelcomeCode('gid://shopify/Customer/1'), 'MAISONGIFT');
     orders = '1';
     await assert.rejects(getWelcomeCode('gid://shopify/Customer/1'), WelcomeNotEligible);
   } finally { global.fetch = originalFetch; }

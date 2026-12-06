@@ -416,16 +416,39 @@ How it works: `src/proxy.ts` runs Hydrogen's `/account/login`, `/account/authori
 
 Set **`NEXT_PUBLIC_WHATSAPP_NUMBER`** (digits, international format, e.g. `9715XXXXXXXX`) and redeploy. A floating *Need help?* button appears on every page (on product pages the message includes the product link), and the footer and contact page show WhatsApp links. Clicks are tracked as `Contact Clicked` with channel `whatsapp`. Meta gets a `Lead` (with the bag value) for the bag's order link and a `Contact` for the other WhatsApp links, through the pixel and the Conversions API.
 
-## 17. Welcome offer (AED 10 off the first order)
+## 17. Welcome offer (a free Ferrero Rocher with the first order)
 
-Struck prices carry their own "NN% off" tag; the code takes a further AED 10 off the order. The side tab says "AED 10 + up to 65% off" and does not add them up.
+The offer is a box of Ferrero Rocher Moments, free with a first order (owner, 7 December 2026; it replaced AED 10 off). The same box is sold in the bag as an add-on for AED 25. Struck prices carry their own "NN% off" tag, and the side tab says "Free Ferrero + up to 65% off".
 
-The offer ribbon above the header and the pop-up on arrival ask for a WhatsApp number or an email. The sign-up is saved in Shopify as a newsletter customer: an email is subscribed to email marketing, a WhatsApp number to SMS marketing, and both are tagged `newsletter`. The visitor then sees the code. The code itself must exist in Shopify:
+The offer ribbon above the header and the pop-up on arrival ask for a WhatsApp number or an email. The sign-up is saved in Shopify as a newsletter customer: an email is subscribed to email marketing, a WhatsApp number to SMS marketing, and both are tagged `newsletter`. The visitor then sees the code. In the bag the visitor sees "Your welcome gift: Free" with a button that adds the box. Two things must exist in Shopify first, or the bag will say the offer could not be applied:
 
-1. **Discounts → Create discount → Amount off order**: code **`MAISON10`**, fixed amount **AED 10**.
-2. **Usage limits:** **one use per customer**, no limit on the total number of uses.
-3. **Eligibility:** first orders only (a once-per-customer limit alone does not ensure this).
-4. Set the start date, then **Save**. The code and amount are in `src/lib/site.ts`; change both places together.
+**A. The add-on product** (Products → Add product):
+
+1. Title **Ferrero Rocher Moments**, one variant, price **AED 25**, a SKU, and inventory tracked. The description may mention the 16-piece gift box.
+2. Photo: square, ivory background, same look as the shop's product photos.
+3. Tag **`addon`** (the catalog sync never archives products with this tag) and the handle **`ferrero-rocher-moments`**.
+4. Metafield `maison.title_ar` (single line text): **فيريرو روشيه موميتس**.
+5. Publish it to the **Headless** channel. Do **not** add it to any collection: the website keeps it out of the shop, search, sitemap and product pages and offers it only in the bag. Without this product the bag shows no add-on.
+
+**B. The discount code** (Discounts → Create discount → Buy X get Y):
+
+1. Code **`MAISONGIFT`** (the code is in `src/lib/site.ts`; change both places together).
+2. **Customer buys:** a minimum quantity of 1 from the shop's products, as a collection that does **not** include the Ferrero (for example an automated collection of products whose tag is not `addon`). Otherwise a bag with only the Ferrero would be free.
+3. **Customer gets:** quantity 1 of **Ferrero Rocher Moments**, at **100% off**. Set a limit of **1** per order.
+4. **Usage limits:** **one use per customer**, no limit on the total number of uses. **Eligibility:** first orders only (a once-per-customer limit alone does not ensure this).
+5. Combinations: allow with product discounts if you want it to work during the Year End Sale. Set the start date, then **Save**.
+6. **Retire `MAISON10`** (Discounts → MAISON10 → Deactivate). The website no longer applies it, but checkout would still accept it.
+
+**Done in the store on 7 December 2026 (before the site change is merged):**
+
+- The product exists: handle `ferrero-rocher-moments`, tag `addon`, AED 25, one variant (SKU `MB-ADD-FERRERO-16`, inventory not tracked, like the rest of the catalogue), both photos, `maison.title_ar` and the other `maison.*` fields. It is **active but published to no channel**. Publish it to **Headless** only after this branch is merged: on the current live site it would otherwise appear in the shop.
+- The automated collection **Welcome gift: eligible products** (rule: tag is not `addon`, handle `welcome-gift-eligible`, published nowhere) is the "buy" side of the discount.
+- `MAISONGIFT` exists and is active: buy 1 from that collection, get 1 Ferrero Rocher Moments free, 1 per order, one use per customer, not combinable with other discounts. First-order-only is **not** set in Shopify: the site only offers the code to customers with no earlier order (`welcome-offer.ts`). To enforce it in Shopify too, limit eligibility to a customer segment with `number_of_orders = 0`.
+- `MAISON10` is still active. Deactivate it at launch.
+
+**At launch:** merge, publish the product to Headless, deactivate `MAISON10`, then run the test below.
+
+Test with a first-time test customer before launch: add a flower and the Ferrero, apply `MAISONGIFT`, and checkout should show the Ferrero at AED 0 and nothing else discounted. A bag with only the Ferrero should not get it free.
 
 Sign-ups need `SHOPIFY_FORMS_ADMIN_TOKEN` (step 13); without it the visitor still sees the code, but nothing is saved.
 

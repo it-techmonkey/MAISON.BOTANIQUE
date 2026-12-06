@@ -20,9 +20,10 @@ This cleanup preserves that newer application baseline.
 - Signature / Grand / Luxe; only flowers multiply; one Signature photo per product.
 - No product counts in customer UI. Paper/ivory backgrounds; Cormorant Garamond italic for card previews.
 - Preserve the current three-product scroll hero, arrows, approved headline and four promises.
-- Welcome offer (owner, 3 December 2026): AED 10 off a first order, one shared code `MAISON10` (`src/lib/site.ts`), given only to
-  customers who have not ordered. Struck prices carry a calculated "NN% off" tag and the desktop side tab reads "AED 10 + up to 65% off".
-  Product cards show no code price; the product page shows the price with the offer.
+- Welcome offer (owner, 7 December 2026; it replaced AED 10 off, 3 December): a free box of Ferrero Rocher Moments with a first order,
+  one shared code `MAISONGIFT` (`src/lib/site.ts`), given only to customers who have not ordered. The old code `MAISON10` no longer works.
+  The box is also sold as an add-on for AED 25 from the bag (`src/lib/addon-products.ts`; a Shopify product tagged `addon`, off the shop,
+  search and sitemap). Struck prices still carry a calculated "NN% off" tag and the desktop side tab reads "Free Ferrero + up to 65% off".
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
   The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual. Alam boxes are delivered until 6 December.
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.

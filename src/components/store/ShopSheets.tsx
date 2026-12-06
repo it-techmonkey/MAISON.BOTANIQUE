@@ -13,6 +13,7 @@ import {
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
 import { DELIVERY_FEES, OFFER_CODE, SITE_URL } from '@/lib/site';
+import { WELCOME_GIFT_PATH, WELCOME_GIFT_TEXT, isAddonProduct } from '@/lib/addon-products';
 import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
@@ -45,7 +46,9 @@ const copy = {
     deliveryLine: 'Arrives', askAbout: 'Ask about this gift on WhatsApp', askUs: 'Ask us',
     helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead', orderOnWhatsapp: 'Order on WhatsApp', orderOnWhatsappHint: 'Your size, card message and delivery time are sent in the chat.',
     addBag: 'Add to bag', subtotal: 'Subtotal',
-    offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
+    offerLine: 'Welcome gift: a free Ferrero Rocher with your first order, with your code at checkout.',
+    giftKicker: 'Add to your order', giftKickerFree: 'Your welcome gift', giftAdd: 'Add', giftFree: 'Free',
+    giftFreeLine: 'Free with your welcome offer', giftAdded: 'Added to your bag',
     included: "What's included", alsoLike: 'You may also like',
     previewCheckout: 'Preview checkout', secureCheckout: 'Continue to secure checkout', chooseTime: 'Choose delivery time',
     reviewTitle: 'Checkout preview', reviewIntro: 'Your selections are saved in this browser for up to 30 days. Checkout is not connected yet; no order or payment will be taken.',
@@ -82,7 +85,9 @@ const copy = {
     deliveryLine: 'موعد الوصول', askAbout: 'استفسر عن هذه الهدية عبر واتساب', askUs: 'اسألنا',
     helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك', orderOnWhatsapp: 'اطلب عبر واتساب', orderOnWhatsappHint: 'يصل اختيارك للحجم ورسالة البطاقة ووقت التوصيل في المحادثة.',
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
-    offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
+    offerLine: 'هدية الترحيب: علبة فيريرو روشيه مجانية مع طلبك الأول برمزك عند الدفع.',
+    giftKicker: 'أضف إلى طلبك', giftKickerFree: 'هديتك الترحيبية', giftAdd: 'أضف', giftFree: 'مجاناً',
+    giftFreeLine: 'مجاناً مع عرض الترحيب', giftAdded: 'تمت الإضافة إلى حقيبتك',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
     previewCheckout: 'معاينة الدفع', secureCheckout: 'متابعة الدفع الآمن', chooseTime: 'اختر وقت التوصيل',
     reviewTitle: 'معاينة الدفع', reviewIntro: 'اختياراتك محفوظة في هذا المتصفح لمدة تصل إلى ٣٠ يومًا. الدفع غير متصل بعد؛ لن يُنشأ طلب أو تُحصّل دفعة.',
@@ -562,15 +567,41 @@ function DeliveryPicker({ t, value, onChange, problem, scope = 'bag', range = nu
   );
 }
 
+/** What a bag line says after its name: the size, or the box description for the add-on. */
+function lineSizeLabel(line: CartLineView, arabic: boolean) {
+  if (isAddonProduct(line.handle)) return WELCOME_GIFT_TEXT.detail[arabic ? 'ar' : 'en'];
+  return arabic ? line.sizeNameAr : line.sizeName;
+}
+
+/** The add-on offered in the bag: a box of Ferrero Rocher Moments, free with the welcome offer. */
+function GiftAddon({ product, free, busy, onAdd, t, ar }: { product: Product; free: boolean; busy: boolean; onAdd: () => void; t: typeof copy.en; ar: boolean }) {
+  const size = product.sizes[0];
+  const name = ar ? product.nameAr : product.name;
+  return (
+    <section className={`bag-gift${free ? ' is-free' : ''}`} aria-label={name}>
+      <a className="bag-gift__photo" href={WELCOME_GIFT_PATH} tabIndex={-1} aria-hidden="true"><img src={product.imageSmall} alt="" loading="lazy" /></a>
+      <div className="bag-gift__body">
+        <span className="bag-gift__kicker">{free ? t.giftKickerFree : t.giftKicker}</span>
+        <h3><a href={WELCOME_GIFT_PATH}>{name}</a></h3>
+        <p className="bag-gift__detail">{WELCOME_GIFT_TEXT.detail[ar ? 'ar' : 'en']}</p>
+        <p className="bag-gift__price">
+          {free ? <><strong>{t.giftFree}</strong> <s><Money amount={size.price} ar={ar} whole /></s></> : <strong><Money amount={size.price} ar={ar} whole /></strong>}
+        </p>
+      </div>
+      <button type="button" className="bag-gift__add" onClick={onAdd} disabled={busy || !size.available}>{t.giftAdd}</button>
+    </section>
+  );
+}
+
 function bagSummary(lines: CartLineView[], arabic: boolean) {
   return lines.map((line) => {
     const extras = [line.custom, line.note && `“${line.note}”`].filter(Boolean).join(' · ');
-    return `• ${line.quantity} × ${arabic ? line.nameAr : line.name} (${arabic ? line.sizeNameAr : line.sizeName})${extras ? ` · ${extras}` : ''}`;
+    return `• ${line.quantity} × ${arabic ? line.nameAr : line.name} (${lineSizeLabel(line, arabic)})${extras ? ` · ${extras}` : ''}`;
   }).join('\n');
 }
 
 function Bag() {
-  const { ar, locale, live, cart, setCartOpen, openOffer } = useStore();
+  const { ar, locale, live, cart, setCartOpen, openOffer, addon } = useStore();
   const t = copy[ar ? 'ar' : 'en'];
   const { lines, subtotal } = cart;
   const now = useDubaiNow();
@@ -670,15 +701,19 @@ function Bag() {
     }
   }
 
+  const giftInBag = lines.some((line) => isAddonProduct(line.handle));
+  // The gift is free for a shopper who has the welcome code and has not switched it off.
+  const giftFree = !!welcomeCode && useWelcome;
+  const showGiftAddon = !!addon && !review && !giftInBag && lines.some((line) => !isAddonProduct(line.handle));
   const welcomeApplied = !!cart.shopifyCart?.discountCodes.some((item) => item.applicable && item.code === welcomeCode);
   const afterDiscount = cart.shopifyCart?.total ?? subtotal;
   const discounted = welcomeApplied && afterDiscount.amount < subtotal.amount;
   const welcome = (
     <section className="bag-welcome">
       {welcomeCode ? <>
-        <p>{welcomeApplied ? (ar ? 'تم تطبيق خصم الترحيب' : 'Welcome discount applied') : (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')}</p>
+        <p>{welcomeApplied ? (ar ? 'تم تطبيق هدية الترحيب' : 'Welcome gift applied') : giftInBag ? (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout') : addon ? (ar ? 'هدية الترحيب جاهزة: أضف فيريرو روشيه أدناه' : 'Your welcome gift is ready: add the Ferrero Rocher below') : (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')}</p>
         <label><input type="checkbox" checked={useWelcome} onChange={(event) => { setUseWelcome(event.target.checked); void cart.applyWelcomeOffer?.(event.target.checked).catch(() => setError(t.error)); }} />{ar ? 'استخدم عرض الترحيب' : 'Use my welcome offer'}</label>
-      </> : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على خصم ١٠ دراهم على طلبك الأول' : 'Get AED 10 off your first order'}</button>}
+      </> : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على علبة فيريرو روشيه مجانية مع طلبك الأول' : 'Get a free Ferrero Rocher with your first order'}</button>}
     </section>
   );
 
@@ -717,21 +752,26 @@ function Bag() {
               <img src={line.image} alt="" />
               <div className="ll-cart-line-info">
                 <h3>{line.product ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
-                <p>{ar ? line.sizeNameAr : line.sizeName} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
+                <p>{lineSizeLabel(line, ar)} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
                 {line.custom && <p className="ll-cart-line-detail">{t.customLine}: {line.custom}</p>}
+                {isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1 && <p className="ll-cart-line-gift">{t.giftFreeLine}</p>}
               </div>
-              <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />
+              {!isAddonProduct(line.handle) && <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />}
               <div className="ll-cart-controls">
                 <div className="ll-quantity" role="group" aria-label={t.quantity}>
                   <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
                   <span aria-live="polite">{line.quantity}</span>
                   <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
                 </div>
-                <strong className="ll-cart-line-total"><Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole /></strong>
+                <strong className="ll-cart-line-total">{isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1
+                  ? <><s className="ll-cart-was"><Money amount={line.unitPrice.amount} ar={ar} whole /></s> {t.giftFree}</>
+                  : <Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole />}</strong>
                 <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
               </div>
             </article>
           ))}
+          {showGiftAddon && addon && <GiftAddon product={addon} free={giftFree} busy={cart.busy} t={t} ar={ar}
+            onAdd={() => { void cart.addItem(addon, { source: 'bag_extra' }); }} />}
           <DeliveryPicker t={t} value={schedule} onChange={changeSchedule} problem={problem} range={range} />
         </div>
         <div className="ll-cart-footer">
