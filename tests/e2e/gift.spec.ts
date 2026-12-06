@@ -21,7 +21,7 @@ test('the bag offers the Ferrero as an add-on for AED 25, and adding it makes it
   await expect(line).toBeVisible();
   await expect(card).toHaveCount(0); // offered once
   await expect(line.locator('.ll-note-cta, .ll-note')).toHaveCount(0); // no handwritten card for chocolates
-  await expect(line.locator('a[href^="/shop/"]')).toHaveCount(0); // it has no product page
+  await expect(line.locator('h3 a')).toHaveAttribute('href', `/shop/${GIFT}`); // the name opens its details page
   await expect(line).toContainText('Gift box · 16 pieces');
   await expect(bag.locator('.ll-cart-line')).toHaveCount(2);
 });
@@ -49,9 +49,29 @@ test('the old AED 10 code is dropped from the browser, and the offer is not adve
   await expect(page.locator('body')).not.toContainText('AED 10');
 });
 
-test('the Ferrero is not in the shop, search, product pages or sitemap', async ({ page, request }) => {
-  const missing = await page.goto(`/shop/${GIFT}`);
-  expect(missing?.status()).toBe(404);
+test('the Ferrero has its own details page, linked from the bag, with an Add to bag button', async ({ page }) => {
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  const link = bag.locator('.bag-gift h3 a');
+  await expect(link).toHaveAttribute('href', `/shop/${GIFT}`);
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`/shop/${GIFT}$`));
+  await expect(page.locator('h1')).toHaveText('Ferrero Rocher Moments');
+  await expect(page.locator('.addon-gallery__item')).toHaveCount(2);
+  await expect(page.locator('.purchase__price')).toContainText('25');
+  await expect(page.locator('.details summary')).toContainText(['About the box', 'Ingredients and allergens', 'Delivery and storage', 'The welcome gift']);
+  await expect(page.locator('.details')).toContainText('Contains hazelnuts, milk and wheat');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  // The page's own button adds the box; the bag then lists it once.
+  await expect(page.locator('.site-header .header-action', { hasText: /Bag/ })).toContainText('(1)'); // the saved bag has loaded
+  await page.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(page.locator('.addon-page__in-bag')).toHaveText('In your bag');
+  await page.locator('.site-header .header-action', { hasText: /Bag/ }).click();
+  await expect(page.locator('.ll-shop-panel--cart .ll-cart-line', { hasText: 'Ferrero Rocher Moments' })).toHaveCount(1);
+});
+
+test('the Ferrero is not in the shop, search or sitemap', async ({ page, request }) => {
   await page.goto('/shop');
   await expect(page.locator('.mbc-piece').first()).toBeVisible();
   await expect(page.locator(`a[href="/shop/${GIFT}"]`)).toHaveCount(0);
@@ -59,4 +79,15 @@ test('the Ferrero is not in the shop, search, product pages or sitemap', async (
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).not.toContain(GIFT);
+});
+
+test.describe('sign-up pop-up', () => {
+  test.use({ showOffer: true });
+  test('shows the Ferrero', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2027-01-02T10:00:00+04:00')); // outside the Year End Sale
+    await page.goto('/');
+    const offer = page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' });
+    await expect(offer).toBeVisible({ timeout: 10_000 });
+    await expect(offer.locator('.lo-photo img')).toHaveAttribute('src', /ferrero-rocher-moments/);
+  });
 });

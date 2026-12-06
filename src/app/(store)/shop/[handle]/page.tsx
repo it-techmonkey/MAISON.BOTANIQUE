@@ -13,7 +13,8 @@ import { productSchema } from '@/lib/product-schema';
 import { formatDeliveryDate } from '@/lib/delivery';
 import { REAL_PUMPKIN_HANDLES, seasonalDeliveryRange } from '@/lib/seasonal';
 import { getCatalog } from '@/lib/shopify/catalog';
-import { isAddonProduct } from '@/lib/addon-products';
+import AddonDetails from '@/components/store/AddonDetails';
+import { WELCOME_GIFT_GALLERY, isAddonProduct } from '@/lib/addon-products';
 import { isHamperProduct } from '@/lib/hamper-products';
 import '@/styles/shop.css';
 
@@ -22,17 +23,19 @@ export const revalidate = 300;
 async function findProduct(handle: string) {
   const { products } = await getCatalog();
   // The retired hamper pieces (cc-<code>) have no product page.
-  return products.find((product) => product.id === handle && !isHamperProduct(product.id) && !isAddonProduct(product.id));
+  return products.find((product) => product.id === handle && !isHamperProduct(product.id));
 }
 
 export async function generateStaticParams() {
   const { products } = await getCatalog();
-  return products.filter((product) => !isHamperProduct(product.id) && !isAddonProduct(product.id)).map((product) => ({ handle: product.id }));
+  return products.filter((product) => !isHamperProduct(product.id)).map((product) => ({ handle: product.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<'/shop/[handle]'>): Promise<Metadata> {
   const product = await findProduct((await params).handle);
   if (!product) return {};
+  // The add-on has a page for the bag to link to, but it is not a shop page: out of search results and the sitemap.
+  if (isAddonProduct(product.id)) return { title: product.name, description: product.line || product.description, robots: { index: false, follow: true } };
   const title = product.name;
   const description = product.answerSummary || product.description || `${product.name} from Maison Botanique, Dubai.`;
   return {
@@ -113,6 +116,25 @@ const DETAILS = [
 export default async function ProductPage({ params }: PageProps<'/shop/[handle]'>) {
   const product = await findProduct((await params).handle);
   if (!product) notFound();
+  if (isAddonProduct(product.id)) return (
+    <div className="section section--top product-page">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/shop"><T en="Shop" ar="المتجر" /></Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page"><T en={product.name} ar={product.nameAr} /></span>
+      </nav>
+      <div className="product-layout addon-layout">
+        <div className="addon-gallery">
+          {[product.image, ...WELCOME_GIFT_GALLERY].map((src, index) => (
+            <div className="product-gallery__media addon-gallery__item" key={src} style={{ backgroundColor: product.bg }}>
+              <Image src={src} alt={index === 0 ? product.imageAlt || product.name : `${product.name} (2)`} fill priority={index === 0} sizes="(max-width: 900px) 100vw, 55vw" />
+            </div>
+          ))}
+        </div>
+        <div className="product-info"><AddonDetails product={product} /></div>
+      </div>
+    </div>
+  );
   const range = seasonalDeliveryRange(product.id);
   const faqs = FAQS_BY_PRODUCT[product.id];
   const details = [...DETAILS, ...(faqs ?? []).map((faq) => ({ title: faq.question, body: faq.answer }))].map((item, index) => {

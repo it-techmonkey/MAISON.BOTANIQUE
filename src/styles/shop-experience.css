@@ -638,3 +638,17 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
   .bag-gift img { width: 60px; height: 60px; }
   .bag-gift h3 { font-size: 18px; }
 }
+.bag-gift__photo { display: block; line-height: 0; }
+.bag-gift h3 a { color: inherit; text-decoration: none; }
+.bag-gift h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The Ferrero add-on's page: two photographs stacked beside the details. */
+.addon-gallery { display: grid; gap: 12px; }
+.addon-gallery__item { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.addon-gallery__item img { object-fit: cover; }
+.addon-page .purchase__line { margin-top: 12px; max-width: 520px; font-size: 17px; }
+@media (max-width: 900px) { .addon-page .purchase__line { order: 0; } }
+.addon-page__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 28px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
+.addon-page__in-bag { margin: 0; color: var(--mb-wine); font: 700 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+.addon-page__back { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 901px) { .addon-gallery { position: sticky; top: calc(var(--chrome) + 20px); } }

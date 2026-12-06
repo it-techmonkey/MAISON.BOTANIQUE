@@ -13,7 +13,7 @@ import {
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
 import { DELIVERY_FEES, OFFER_CODE, SITE_URL } from '@/lib/site';
-import { WELCOME_GIFT_TEXT, isAddonProduct } from '@/lib/addon-products';
+import { WELCOME_GIFT_PATH, WELCOME_GIFT_TEXT, isAddonProduct } from '@/lib/addon-products';
 import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
@@ -579,10 +579,10 @@ function GiftAddon({ product, free, busy, onAdd, t, ar }: { product: Product; fr
   const name = ar ? product.nameAr : product.name;
   return (
     <section className={`bag-gift${free ? ' is-free' : ''}`} aria-label={name}>
-      <img src={product.imageSmall} alt="" loading="lazy" />
+      <a className="bag-gift__photo" href={WELCOME_GIFT_PATH} tabIndex={-1} aria-hidden="true"><img src={product.imageSmall} alt="" loading="lazy" /></a>
       <div className="bag-gift__body">
         <span className="bag-gift__kicker">{free ? t.giftKickerFree : t.giftKicker}</span>
-        <h3>{name}</h3>
+        <h3><a href={WELCOME_GIFT_PATH}>{name}</a></h3>
         <p className="bag-gift__detail">{WELCOME_GIFT_TEXT.detail[ar ? 'ar' : 'en']}</p>
         <p className="bag-gift__price">
           {free ? <><strong>{t.giftFree}</strong> <s><Money amount={size.price} ar={ar} whole /></s></> : <strong><Money amount={size.price} ar={ar} whole /></strong>}
@@ -751,7 +751,7 @@ function Bag() {
             <article className="ll-cart-line" key={line.key}>
               <img src={line.image} alt="" />
               <div className="ll-cart-line-info">
-                <h3>{line.product && !isAddonProduct(line.handle) ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
+                <h3>{line.product ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
                 <p>{lineSizeLabel(line, ar)} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
                 {line.custom && <p className="ll-cart-line-detail">{t.customLine}: {line.custom}</p>}
                 {isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1 && <p className="ll-cart-line-gift">{t.giftFreeLine}</p>}

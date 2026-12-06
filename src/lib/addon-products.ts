@@ -32,3 +32,44 @@ export function previewAddonProduct(): Product {
     available: true, heroOrder: null, featured: false, answerSummary: '', answerSummaryAr: '', faq: [],
   };
 }
+
+/** The add-on's own page (not in the shop, search or sitemap): the bag links here. */
+export const WELCOME_GIFT_PATH = `/shop/${WELCOME_GIFT_ID}`;
+
+/** A second photograph, kept with the site (the Shopify product carries the first). */
+export const WELCOME_GIFT_GALLERY = [`/collection/${WELCOME_GIFT_ID}-2-960.webp`];
+
+/**
+ * What the page says about the box. The ingredients and allergens are the manufacturer's: the page points to the box
+ * for the full list. Check "Contains" against the box that is delivered.
+ */
+export const WELCOME_GIFT_DETAILS = [
+  {
+    title: { en: 'About the box', ar: 'عن العلبة' },
+    body: {
+      en: 'Ferrero Rocher Moments: a crunchy wafer shell covered in chocolate crumbs, with a smooth heart of cocoa and hazelnut cream. A gift box of 16 pieces, delivered with your flowers.',
+      ar: 'فيريرو روشيه موميتس: قشرة ويفر مقرمشة مغطاة بفتات الشوكولاتة، بقلب ناعم من كريمة الكاكاو والبندق. علبة هدايا من ١٦ قطعة، تصلك مع زهورك.',
+    },
+  },
+  {
+    title: { en: 'Ingredients and allergens', ar: 'المكونات ومسببات الحساسية' },
+    body: {
+      en: 'Contains hazelnuts, milk and wheat. The full ingredients, allergens and nutrition information are printed on the box.',
+      ar: 'يحتوي على البندق والحليب والقمح. المكونات الكاملة ومسببات الحساسية والمعلومات الغذائية مطبوعة على العلبة.',
+    },
+  },
+  {
+    title: { en: 'Delivery and storage', ar: 'التوصيل والتخزين' },
+    body: {
+      en: 'It travels with your flowers, on the day and in the time window you choose. Keep the box cool and dry, away from direct sun and heat.',
+      ar: 'تصل مع زهورك في اليوم والفترة التي تختارها. احفظ العلبة في مكان بارد وجاف بعيداً عن الشمس المباشرة والحرارة.',
+    },
+  },
+  {
+    title: { en: 'The welcome gift', ar: 'هدية الترحيب' },
+    body: {
+      en: 'Sign up for the welcome offer and one box is free with your first order, one per customer. Otherwise it is AED 25 as an add-on.',
+      ar: 'سجّل في عرض الترحيب لتحصل على علبة مجاناً مع طلبك الأول، علبة واحدة لكل عميل. وإلا فسعرها ٢٥ درهماً كإضافة.',
+    },
+  },
+];
