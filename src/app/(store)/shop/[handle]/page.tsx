@@ -14,6 +14,7 @@ import { formatDeliveryDate } from '@/lib/delivery';
 import { REAL_PUMPKIN_HANDLES, seasonalDeliveryRange } from '@/lib/seasonal';
 import { getCatalog } from '@/lib/shopify/catalog';
 import AddonDetails from '@/components/store/AddonDetails';
+import AddonGallery from '@/components/store/AddonGallery';
 import { WELCOME_GIFT_GALLERY, isAddonProduct } from '@/lib/addon-products';
 import { isHamperProduct } from '@/lib/hamper-products';
 import '@/styles/shop.css';
@@ -124,13 +125,7 @@ export default async function ProductPage({ params }: PageProps<'/shop/[handle]'
         <span aria-current="page"><T en={product.name} ar={product.nameAr} /></span>
       </nav>
       <div className="product-layout addon-layout">
-        <div className="addon-gallery">
-          {[product.image, ...WELCOME_GIFT_GALLERY].map((src, index) => (
-            <div className="product-gallery__media addon-gallery__item" key={src} style={{ backgroundColor: product.bg }}>
-              <Image src={src} alt={index === 0 ? product.imageAlt || product.name : `${product.name} (2)`} fill priority={index === 0} sizes="(max-width: 900px) 100vw, 55vw" />
-            </div>
-          ))}
-        </div>
+        <AddonGallery images={[product.image, ...WELCOME_GIFT_GALLERY]} name={product.name} alt={product.imageAlt || product.name} background={product.bg} />
         <div className="product-info"><AddonDetails product={product} /></div>
       </div>
     </div>
