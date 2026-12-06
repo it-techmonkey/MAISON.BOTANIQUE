@@ -16,6 +16,7 @@ test('product enquiry link carries name, size, price, delivery and product link 
   expect(text).toContain(`AED ${price})`);
   expect(text).toMatch(/\nDelivery: .+ · \d+(am|pm) – \d+(am|pm)\n/);
   expect(text).toMatch(new RegExp(`https://[^\\s]+/shop/${PRODUCT}$`));
+  await expect(ask).toHaveAttribute('data-wa-intent', 'product');
 });
 
 test('bag "Order on WhatsApp" link lists the line and the delivery', async ({ page }) => {
@@ -29,6 +30,8 @@ test('bag "Order on WhatsApp" link lists the line and the delivery', async ({ pa
   expect(text).toContain("I'd like to order:");
   expect(text).toContain(`• 1 × ${name} (Signature)`);
   expect(text).toMatch(/Delivery: .+ · \d+(am|pm) – \d+(am|pm)$/);
+  // Analytics tells orders from questions by this attribute (tests/whatsapp-tracking.test.mjs covers what is sent).
+  await expect(bag.locator('.ll-cart-wa')).toHaveAttribute('data-wa-intent', 'order');
 });
 
 test('floating WhatsApp button opens a chat with the general greeting', async ({ page }) => {
@@ -37,6 +40,7 @@ test('floating WhatsApp button opens a chat with the general greeting', async ({
   await expect(button).toBeVisible();
   expect(whatsappText((await button.getAttribute('href'))!)).toBe('Hello Maison Botanique, I have a question about an order.');
   await expect(button).toHaveAttribute('target', '_blank');
+  await expect(button).toHaveAttribute('data-wa-intent', 'general');
 });
 
 test('footer and contact page link to the same WhatsApp number', async ({ page }) => {

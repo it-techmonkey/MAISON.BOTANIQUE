@@ -19,8 +19,8 @@ import type { EnquiryKind } from '@/lib/enquiry';
 import { dubaiNow, windowLabel, type DeliverySchedule, type ScheduleProblem } from '@/lib/delivery';
 import { CART_ATTRIBUTE_DISTINCT_ID, CART_ATTRIBUTE_SESSION_ID, isPostHogEnabled } from './config';
 import { publishCartViewed, publishProductViewed, publishSearchViewed } from './shopify';
-import { metaCheckout, metaProduct } from './meta-pixel';
-import { sourceCartAttributes } from './source';
+import { metaCheckout, metaProduct, metaWhatsAppChat, metaWhatsAppOrder } from './meta-pixel';
+import { savedVisitSource, sourceCartAttributes } from './source';
 
 type Properties = Record<string, unknown>;
 
@@ -213,8 +213,32 @@ export function trackFormError(kind: EnquiryKind, reason: 'invalid' | 'failed', 
   capture('Form Error', { form: kind, reason, field });
 }
 
-export function trackContactClicked(channel: string, location: string) {
-  capture('Contact Clicked', { channel, location }, { beacon: true });
+/**
+ * Any email, phone, WhatsApp or Instagram link. For WhatsApp, `intent` says what the link is for
+ * (`order`, `product`, `late_delivery` or `general`); the bag's order link also sends
+ * "WhatsApp Order Clicked" with the bag.
+ */
+export function trackContactClicked(channel: string, location: string, intent?: string) {
+  capture('Contact Clicked', { channel, location, ...(channel === 'whatsapp' ? { intent: intent || 'general' } : {}) }, { beacon: true });
+  if (channel === 'whatsapp' && intent !== 'order') metaWhatsAppChat(location);
+}
+
+/**
+ * The bag's "Order on WhatsApp" link was tapped: the order is placed in the chat, outside Shopify, so this is
+ * the only record of what the shopper wanted and where they came from. The click is not a confirmed order.
+ * Sends the bag, the delivery choice and the visit's source; never the gift note or any contact detail.
+ */
+export function trackWhatsAppOrderClicked(lines: CartLineView[], subtotal: number, currency: string, cartId: string | null, schedule: DeliverySchedule | null, location: string) {
+  const source = savedVisitSource();
+  capture('WhatsApp Order Clicked', {
+    ...cartProperties(lines, subtotal, currency, cartId),
+    ...scheduleProperties(schedule),
+    location,
+    order_source: source?.source ?? null,
+    order_source_medium: source?.medium ?? null,
+    order_source_campaign: source?.campaign ?? null,
+  }, { beacon: true });
+  metaWhatsAppOrder(lines, subtotal, currency);
 }
 
 export function trackNavigationClicked(label: string, href: string, location: string) {
