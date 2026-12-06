@@ -93,6 +93,13 @@ def check_prices():
             cursor = next_cursor
         # Hamper parts (cc-*) live in Shopify before their PR merges; they have no ledger entry (owner, 3 Nov 2026).
         live = {sku: v for sku, v in live.items() if not sku.startswith('CC-')}
+        # Add-ons (tag `addon`, SKUs MB-ADD-*) are sold only from the bag and have no ledger entry. The Ferrero Rocher
+        # Moments box is AED 25 (owner, 7 Dec 2026); the bag's offer text and the welcome gift depend on it.
+        addons = {sku: v for sku, v in live.items() if sku.startswith('MB-ADD-')}
+        live = {sku: v for sku, v in live.items() if sku not in addons}
+        ferrero = addons.get('MB-ADD-FERRERO-16')
+        if ferrero is not None:
+            assert Decimal(ferrero['price']['amount']) == Decimal('25'), 'Live add-on price: MB-ADD-FERRERO-16'
         seasonal = seasonal_prices()
         for sku, size in seasonal.items():
             variant = live.pop(sku, None)
