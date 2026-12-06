@@ -421,7 +421,8 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
   .ll-cart-header { padding-block: 18px 12px; padding-inline-end: 76px; }
   .ll-cart-header h2 { margin-top: 4px; font-size: 32px; }
   .ll-shop-panel--cart .ll-shop-close { top: 10px; width: 44px; height: 44px; }
-  .ll-cart-lines > .bag-welcome { padding-block: 14px; }
+  .ll-cart-lines > .bag-welcome { margin-top: 0; padding-block: 2px; }
+  .ll-cart-lines > .bag-welcome .button--ghost { min-height: 38px; }
   .ll-cart-lines .ll-cart-line { padding: 18px 0; }
   /* The footer on phones: subtotal, arrival time and the delivery-fee note as one tight block, then the checkout
      button on a single line and a quiet WhatsApp link (it was 230px tall with a two-line button, 7 Dec 2026). */

@@ -67,6 +67,11 @@ test('with a delivery time chosen the bag footer stays compact and the checkout 
     expect(footer.height, `${width}px: footer height`).toBeLessThanOrEqual(200);
     const button = (await bag.locator('.ll-cart-footer .ll-shop-primary').boundingBox())!;
     expect(button.height, `${width}px: checkout button is one line`).toBeLessThanOrEqual(50);
+    const feeNote = (await bag.locator('.ll-cart-fee-note').boundingBox())!;
+    expect(feeNote.height, `${width}px: the delivery-fee note is one line`).toBeLessThanOrEqual(18);
+    await expect(bag.locator('.ll-cart-fee-note')).not.toContainText('added at checkout');
+    const offer = bag.locator('.bag-welcome');
+    if (await offer.count()) expect((await offer.boundingBox())!.height, `${width}px: the welcome-offer row is slim`).toBeLessThanOrEqual(52);
     await page.keyboard.press('Escape');
   }
 });
