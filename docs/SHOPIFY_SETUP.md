@@ -439,6 +439,15 @@ The offer ribbon above the header and the pop-up on arrival ask for a WhatsApp n
 5. Combinations: allow with product discounts if you want it to work during the Year End Sale. Set the start date, then **Save**.
 6. **Retire `MAISON10`** (Discounts → MAISON10 → Deactivate). The website no longer applies it, but checkout would still accept it.
 
+**Done in the store on 7 December 2026 (before the site change is merged):**
+
+- The product exists: handle `ferrero-rocher-moments`, tag `addon`, AED 25, one variant (SKU `MB-ADD-FERRERO-16`, inventory not tracked, like the rest of the catalogue), both photos, `maison.title_ar` and the other `maison.*` fields. It is **active but published to no channel**. Publish it to **Headless** only after this branch is merged: on the current live site it would otherwise appear in the shop.
+- The automated collection **Welcome gift: eligible products** (rule: tag is not `addon`, handle `welcome-gift-eligible`, published nowhere) is the "buy" side of the discount.
+- `MAISONGIFT` exists and is active: buy 1 from that collection, get 1 Ferrero Rocher Moments free, 1 per order, one use per customer, not combinable with other discounts. First-order-only is **not** set in Shopify: the site only offers the code to customers with no earlier order (`welcome-offer.ts`). To enforce it in Shopify too, limit eligibility to a customer segment with `number_of_orders = 0`.
+- `MAISON10` is still active. Deactivate it at launch.
+
+**At launch:** merge, publish the product to Headless, deactivate `MAISON10`, then run the test below.
+
 Test with a first-time test customer before launch: add a flower and the Ferrero, apply `MAISONGIFT`, and checkout should show the Ferrero at AED 0 and nothing else discounted. A bag with only the Ferrero should not get it free.
 
 Sign-ups need `SHOPIFY_FORMS_ADMIN_TOKEN` (step 13); without it the visitor still sees the code, but nothing is saved.
