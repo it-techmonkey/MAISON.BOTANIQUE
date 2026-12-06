@@ -236,9 +236,9 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     url: `${SITE_URL}/shop/${product.id}`,
   }));
 
-  // "Order on WhatsApp" on the product page: this piece, as chosen above, in one message. Offered only when
+  // "Order on WhatsApp" on the product page and in the quick-add sheet: this piece, as chosen above, in one message. Offered only when
   // "Add to bag" would be (the size is in stock, a required letter or age is filled in, the dates work).
-  const orderOnWhatsapp = compact && chosen.available && !customMissing && !unavailableSeasonal;
+  const orderOnWhatsapp = chosen.available && !customMissing && !unavailableSeasonal;
   const orderLink = orderOnWhatsapp ? whatsappLink(whatsappMessage.order(ar, {
     name, size: ar ? chosen.nameAr : chosen.name, price: formatAED(chosen.price, ar),
     custom: custom.trim(), note: note.trim(),
@@ -251,7 +251,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     sizeName: chosen.name, sizeNameAr: chosen.nameAr, category: product.category, categoryAr: product.categoryAr,
     image: product.imageSmall, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
     quantity: 1, unitPrice: { amount: chosen.price, currencyCode: product.currencyCode },
-  }], chosen.price, product.currencyCode, null, deliveryChosen ? delivery as DeliverySchedule : null, 'product_page');
+  }], chosen.price, product.currencyCode, null, deliveryChosen ? delivery as DeliverySchedule : null, compact ? 'product_page' : 'quick_add');
 
   const chooseSize = (id: string) => {
     setSizeId(id);

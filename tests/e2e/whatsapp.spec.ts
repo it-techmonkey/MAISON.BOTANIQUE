@@ -49,6 +49,22 @@ test('product page "Order on WhatsApp" is in Arabic in Arabic', async ({ page })
   expect(whatsappText((await order.getAttribute('href'))!)).toMatch(/^مرحباً ميزون بوتانيك، أود طلب:\n• 1 × /);
 });
 
+test('the quick-add sheet has the same "Order on WhatsApp" button for the chosen size', async ({ page }) => {
+  await page.goto('/shop');
+  await page.locator('.mbc-add').first().click();
+  const sheet = page.locator('.ll-shop-panel--quickadd');
+  await expect(sheet).toBeVisible();
+  const order = sheet.locator('.qa-wa-order a');
+  if (!(await order.count())) return notConnected('WhatsApp number');
+  await expect(order).toHaveAttribute('data-wa-intent', 'order');
+  const name = (await sheet.locator('.qa-hero h2').innerText()).trim();
+  await sheet.locator('.qa-size', { hasText: 'Grand' }).click();
+  const text = whatsappText((await order.getAttribute('href'))!);
+  expect(text).toContain("I'd like to order:");
+  expect(text).toContain(`• 1 × ${name} (Grand, AED `);
+  expect(text).toMatch(/https:\/\/\S+\/shop\/[a-z0-9-]+$/);
+});
+
 test('bag "Order on WhatsApp" link lists the line and the delivery', async ({ page }) => {
   await openProduct(page);
   await expect(page.locator('.qa-delivery .pd-ask')).toBeVisible();
