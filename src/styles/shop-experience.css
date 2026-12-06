@@ -616,3 +616,25 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
 .qa-wa-order a:hover, .qa-wa-order a:focus-visible { background: var(--ink); color: #f7f4ee; }
 .qa-wa-order small { text-align: center; font-size: 12px; line-height: 1.4; color: var(--qa-ink-2); }
 [dir='rtl'] .qa-wa-order a { font-family: var(--font-arabic); letter-spacing: 0; text-transform: none; font-size: 14px; }
+
+/* The add-on offered in the bag (the Ferrero Rocher welcome gift): a quiet card between the pieces and the delivery picker. */
+.bag-gift { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 4px 0 18px; padding: 12px 14px 12px 12px; border: 1px solid rgb(23 25 22 / 14%); background: #faf8f3; }
+.bag-gift.is-free { border-color: rgb(103 60 67 / 30%); background: rgb(103 60 67 / 6%); }
+.bag-gift img { display: block; width: 72px; height: 72px; object-fit: cover; background: #e9e1d5; }
+.bag-gift__body { min-width: 0; }
+.bag-gift__kicker { display: block; color: var(--mb-wine); font: 700 10.5px/1.2 var(--font-body); letter-spacing: .14em; text-transform: uppercase; }
+.bag-gift h3 { margin: 3px 0 0; font: 400 20px/1.1 var(--font-display); letter-spacing: -.01em; }
+.bag-gift__detail { margin: 3px 0 0; color: #625b5b; font-size: 12px; line-height: 1.3; }
+.bag-gift__price { margin: 5px 0 0; font-size: 13px; }
+.bag-gift__price strong { font-weight: 700; }
+.bag-gift.is-free .bag-gift__price strong { color: var(--mb-wine); }
+.bag-gift__price s { margin-inline-start: 4px; color: #625b5b; font-size: 12px; }
+.bag-gift__add { min-width: 64px; min-height: 40px; padding: 0 16px; border: 1px solid var(--mb-wine); color: var(--mb-wine); background: transparent; font: 700 12px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: color .2s ease, background .2s ease; }
+.bag-gift__add:hover:not(:disabled) { color: #fff; background: var(--mb-wine); }
+.bag-gift__add:disabled { opacity: .5; cursor: not-allowed; }
+.ll-cart-line-gift { margin: 4px 0 0; color: var(--mb-wine); font: 700 11px/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 760px) {
+  .bag-gift { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; margin-block: 0 14px; padding: 10px 12px 10px 10px; }
+  .bag-gift img { width: 60px; height: 60px; }
+  .bag-gift h3 { font-size: 18px; }
+}

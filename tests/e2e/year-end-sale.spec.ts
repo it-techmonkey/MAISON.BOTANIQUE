@@ -18,7 +18,7 @@ test('home: the same three 51-rose bouquets in the hero and sale band', async ({
   }
   await expect(page.locator('.sale .mbc-piece h3')).toHaveText(featuredBouquets);
   await expect(page.locator('.sale .sale-cta')).toHaveAttribute('href', '/year-end-sale');
-  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Year End Sale · Up to 65% off.*Welcome offer · AED 10 off your first order/);
+  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Year End Sale · Up to 65% off.*Welcome gift · A free Ferrero Rocher with your first order/);
   const occasionTile = page.locator('#occasions .hs-occasions a').first();
   await expect(occasionTile).toHaveAttribute('href', '/year-end-sale');
   const occasionPhoto = occasionTile.locator('img');
@@ -26,7 +26,6 @@ test('home: the same three 51-rose bouquets in the hero and sale band', async ({
   await occasionPhoto.scrollIntoViewIfNeeded();
   await expect.poll(() => occasionPhoto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('#site-footer').getByRole('link', { name: 'Year End Sale', exact: true })).toHaveAttribute('href', '/year-end-sale');
-  await expect(page.locator('.mbc-piece .first-order, #shop .first-order')).toHaveCount(0);
   await page.locator('.sale .mbc-add').first().click();
   await expect(page.locator('.ll-shop-panel--quickadd .qa-size.is-selected')).toContainText('51 roses');
 });
@@ -56,7 +55,6 @@ test('the sale page overlays the offer on the floral cover and shows every produ
   await expect(pieces.locator('h3').filter({ hasText: /Alam|Watan/ })).toHaveCount(0);
   await expect(page.locator('.sale-grid > .mbc-piece:nth-child(-n+6) h3')).toHaveText(roseBouquets);
   await expect(page.locator('main h2')).toHaveCount(0);
-  await expect(page.locator('.sale-grid .first-order')).toHaveCount(0);
   await hero.getByRole('link', { name: 'Shop the sale' }).click();
   await expect(page).toHaveURL(/#sale-products$/);
   await expect(page.locator('#sale-products .mbc-piece').first()).toBeInViewport();
@@ -84,8 +82,8 @@ test('during the sale the bag offers the welcome sign-up, and an old code is ign
   await openProduct(page);
   await addToBag(page);
   const bag = await openBag(page);
-  await bag.getByRole('button', { name: 'Get AED 10 off your first order' }).click();
-  await expect(page.getByRole('dialog', { name: 'AED 10 off your first order' })).toBeVisible();
+  await bag.getByRole('button', { name: 'Get a free Ferrero Rocher with your first order' }).click();
+  await expect(page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' })).toBeVisible();
   expect(offerCalls).toEqual([]);
 });
 
@@ -93,7 +91,6 @@ test('Alam boxes can be delivered until Sunday 6 December', async ({ page }) => 
   await page.clock.setFixedTime(new Date('2026-12-05T10:00:00+04:00'));
   await openProduct(page, 'alam-heart-uae-flag-roses');
   await expect(page.locator('.dl-picker-product')).toContainText('Sun 6 Dec');
-  await expect(page.locator('.first-order')).toHaveCount(0); // seasonal pieces carry no welcome price
 });
 
 test('after 31 December the usual hero and welcome offer return', async ({ page }) => {
@@ -102,7 +99,7 @@ test('after 31 December the usual hero and welcome offer return', async ({ page 
   await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\./ }).first()).toBeVisible();
   await expect(page.locator('.sale')).toHaveCount(0);
   await expect(page.locator('a[href="/year-end-sale"]')).toHaveCount(0);
-  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /AED 10 off your first order/);
+  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /free Ferrero Rocher with your first order/);
   await expect(page.locator('.offer-bar__sale')).toHaveCount(0);
   await page.goto('/year-end-sale');
   await expect(page.locator('main')).toContainText('Our Year End Sale has ended.');

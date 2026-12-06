@@ -7,7 +7,7 @@ const { SALE_ROSE_BOUQUET_HANDLES, SALE_HANDLES, YEAR_END_SALE_MAX_DISCOUNT, isY
 const { dubaiNow } = await import('../src/lib/delivery.ts');
 const { discountPercent } = await import('../src/lib/discount.ts');
 const { parseEnquiry } = await import('../src/lib/enquiry.ts');
-const { OFFER_AMOUNT, OFFER_CODE } = await import('../src/lib/site.ts');
+const { OFFER_CODE } = await import('../src/lib/site.ts');
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
 test('Year End Sale runs from 1 December to 11:59pm on 31 December, Dubai time', () => {
@@ -36,9 +36,8 @@ test('the advertised sale discount matches the highest saving on a sale variant'
   assert.equal(Math.max(...saleSizes.map((size) => discountPercent(size.price, size.compareAtPrice))), YEAR_END_SALE_MAX_DISCOUNT);
 });
 
-test('the separate welcome offer is AED 10 and uses the usual sign-up', () => {
-  assert.equal(OFFER_CODE, 'MAISON10');
-  assert.equal(OFFER_AMOUNT, 10);
+test('the separate welcome offer is the free Ferrero (not AED 10) and uses the usual sign-up', () => {
+  assert.equal(OFFER_CODE, 'MAISONGIFT');
   assert.equal('campaign' in parseEnquiry({ kind: 'offer', campaign: 'year-end-sale', email: 'test@example.com' }).value, false);
   for (const file of ['src/lib/year-end-sale.ts', 'src/app/api/enquiry/route.ts', 'src/app/api/offer-cart/route.ts', '.env.example']) {
     assert.equal(/(?:NATIONAL_DAY|YEAR_END_SALE)_OFFER_CODE/.test(read(file)), false, file);

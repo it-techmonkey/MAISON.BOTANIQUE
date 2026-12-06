@@ -13,6 +13,7 @@ import { productSchema } from '@/lib/product-schema';
 import { formatDeliveryDate } from '@/lib/delivery';
 import { REAL_PUMPKIN_HANDLES, seasonalDeliveryRange } from '@/lib/seasonal';
 import { getCatalog } from '@/lib/shopify/catalog';
+import { isAddonProduct } from '@/lib/addon-products';
 import { isHamperProduct } from '@/lib/hamper-products';
 import '@/styles/shop.css';
 
@@ -21,12 +22,12 @@ export const revalidate = 300;
 async function findProduct(handle: string) {
   const { products } = await getCatalog();
   // The retired hamper pieces (cc-<code>) have no product page.
-  return products.find((product) => product.id === handle && !isHamperProduct(product.id));
+  return products.find((product) => product.id === handle && !isHamperProduct(product.id) && !isAddonProduct(product.id));
 }
 
 export async function generateStaticParams() {
   const { products } = await getCatalog();
-  return products.filter((product) => !isHamperProduct(product.id)).map((product) => ({ handle: product.id }));
+  return products.filter((product) => !isHamperProduct(product.id) && !isAddonProduct(product.id)).map((product) => ({ handle: product.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<'/shop/[handle]'>): Promise<Metadata> {

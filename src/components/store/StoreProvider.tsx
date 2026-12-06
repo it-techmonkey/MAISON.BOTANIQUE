@@ -9,6 +9,7 @@ import { registerCatalogSource, trackLocale } from '@/lib/analytics/track';
 import { hydrateBrowserCatalog, type BrowserCatalog } from '@/lib/browser-catalog';
 import { isYearEndSale } from '@/lib/year-end-sale';
 import { useDubaiNow } from '@/lib/use-today';
+import { isAddonProduct } from '@/lib/addon-products';
 import { isHamperProduct } from '@/lib/hamper-products';
 import type { Collection, Locale, Product } from '@/lib/types';
 
@@ -23,6 +24,8 @@ interface StoreValue {
   t: <T,>(en: T, ar: T) => T;
   /** The shop's products. The partner's hamper items (cc-<code>) are left out: they are no longer sold. */
   products: Product[];
+  /** The welcome-gift add-on (Ferrero Rocher Moments) the bag offers; null when the store does not have it. */
+  addon: Product | null;
   collections: Collection[];
   live: boolean;
   cart: ShopCart;
@@ -124,7 +127,8 @@ export default function StoreProvider({ catalog: cards, initialDubaiDate, childr
     ar: locale === 'ar',
     setLocale,
     t: (en, ar) => (locale === 'ar' ? ar : en),
-    products: catalog.products.filter((product) => !isHamperProduct(product.id)),
+    products: catalog.products.filter((product) => !isHamperProduct(product.id) && !isAddonProduct(product.id)),
+    addon: catalog.products.find((product) => isAddonProduct(product.id)) ?? null,
     collections: catalog.collections,
     live: catalog.source === 'shopify',
     cart,

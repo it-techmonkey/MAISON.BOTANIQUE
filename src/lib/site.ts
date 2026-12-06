@@ -13,9 +13,11 @@ export interface Bilingual {
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.maisonbotaniqueflowers.com').replace(/\/+$/, '');
 
-/** The welcome offer: AED off a first order, and its code (the Shopify discount must match). */
-export const OFFER_CODE = 'MAISON10';
-export const OFFER_AMOUNT = 10;
+/**
+ * The welcome offer: a free box of Ferrero Rocher Moments with a first order, and its code. The Shopify discount
+ * (Buy X, get Y) must match. It replaced the AED 10 code MAISON10 on 7 Dec 2026, which no longer works.
+ */
+export const OFFER_CODE = 'MAISONGIFT';
 
 /** Delivery fees in AED, shown in the bag. Shopify shipping rates must match; change both together. */
 export const DELIVERY_FEES = { dubai: 35, otherEmirates: 65 } as const;

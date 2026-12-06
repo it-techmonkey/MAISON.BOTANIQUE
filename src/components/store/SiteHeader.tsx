@@ -40,8 +40,8 @@ export function CollectionLink({ hash, onClick, children, className, 'aria-label
 
 // The opening offer runs above the header; the whole ribbon opens the sign-up.
 const OFFER = {
-  en: ['Welcome offer · AED 10 off your first order', 'Same-day delivery in the UAE', 'Pre-book up to 60 days ahead'],
-  ar: ['عرض الترحيب · خصم ١٠ دراهم على طلبك الأول', 'توصيل في اليوم نفسه داخل الإمارات', 'احجز مسبقاً حتى ٦٠ يوماً'],
+  en: ['Welcome gift · A free Ferrero Rocher with your first order', 'Same-day delivery in the UAE', 'Pre-book up to 60 days ahead'],
+  ar: ['هدية الترحيب · علبة فيريرو روشيه مجانية مع طلبك الأول', 'توصيل في اليوم نفسه داخل الإمارات', 'احجز مسبقاً حتى ٦٠ يوماً'],
 };
 
 /** UAE Flag Day (3 Nov 2026 only): the first message in the ribbon, opening the flag boxes instead of the sign-up. */
@@ -53,7 +53,7 @@ function OfferBar({ flagDay }: { flagDay: boolean }) {
   const lang = ar ? 'ar' : 'en';
   const saleItem = `${YEAR_END_SALE_LABEL[lang]} · ${YEAR_END_SALE_OFFER[lang]}`;
   const items = [...(flagDay ? [FLAG_ITEM[lang]] : []), ...(yearEndSale ? [saleItem] : []), ...OFFER[lang]];
-  const claim = ar ? 'احصل على خصم ١٠ دراهم ←' : 'Claim your AED 10 →';
+  const claim = ar ? 'احصل على فيريرو مجاناً ←' : 'Claim your free Ferrero →';
   const isSale = (item: string) => yearEndSale && item === saleItem;
   const isFlag = (item: string) => flagDay && item === FLAG_ITEM[lang];
   // Rendered twice so the loop is seamless; screen readers get the copy once from the label.

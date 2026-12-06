@@ -12,10 +12,10 @@ test('welcome offer opens on arrival with the approved wording and validates wit
   const sent: string[] = [];
   await page.route('**/api/enquiry', (route) => { sent.push(route.request().method()); return route.abort(); });
   await page.goto('/');
-  const offer = page.getByRole('dialog', { name: 'AED 10 off your first order' });
+  const offer = page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' });
   await expect(offer).toBeVisible({ timeout: 10_000 });
-  await expect(offer).toContainText('Sign up and get AED 10 off your first order.');
-  await expect(offer).toContainText('One use per customer');
+  await expect(offer).toContainText('Sign up and a box of Ferrero Rocher Moments is on us with your first order.');
+  await expect(offer).toContainText('One per customer');
   // Marketing consent is optional and starts unticked.
   await expect(offer.locator('#lo-consent')).not.toBeChecked();
   // WhatsApp is the default channel with a +971 prefix; email is the alternative.
@@ -37,7 +37,7 @@ test('welcome offer opens on arrival with the approved wording and validates wit
 
 test('the offer stays closed after "No thanks" on the next visit', async ({ page }) => {
   await page.goto('/');
-  const offer = page.getByRole('dialog', { name: 'AED 10 off your first order' });
+  const offer = page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' });
   await expect(offer).toBeVisible({ timeout: 10_000 });
   await offer.locator('.lo-no').click();
   await page.reload();
@@ -49,14 +49,14 @@ test('the offer does not cover a product page, and "Ask us" sits beside Add to b
   await page.goto('/shop/aimee-red-rose-bouquet?utm_source=meta&utm_medium=paid_social');
   await expect(page.locator('.qa-add')).toBeVisible();
   await page.waitForTimeout(3000); // the offer opens 1.5 s after arrival elsewhere
-  await expect(page.getByRole('dialog', { name: 'AED 10 off your first order' })).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' })).toHaveCount(0);
   await expect(page.locator('.qa-foot .qa-ask')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
 });
 
 test('an ad visitor sees the offer 15 seconds into the visit, not on arrival, and never over a sheet', async ({ page }) => {
   await page.clock.install({ time: OUTSIDE_SALE });
   await page.goto('/shop?utm_source=meta&utm_medium=paid_social');
-  const offer = page.getByRole('dialog', { name: 'AED 10 off your first order' });
+  const offer = page.getByRole('dialog', { name: 'A free Ferrero Rocher with your first order' });
   // The visit's start is recorded once the page is interactive.
   await expect.poll(() => page.evaluate(() => sessionStorage.getItem('mb-offer-visit-v1'))).toContain('"ad":true');
   await page.clock.runFor(5_000);
@@ -70,5 +70,5 @@ test('an ad visitor sees the offer 15 seconds into the visit, not on arrival, an
   await expect(page.locator('.ll-shop-panel--quickadd')).toHaveCount(0);
   await page.clock.runFor(2_000);
   await expect(offer).toBeVisible();
-  await expect(offer).toContainText('Sign up and get AED 10 off your first order.');
+  await expect(offer).toContainText('Sign up and a box of Ferrero Rocher Moments is on us with your first order.');
 });
