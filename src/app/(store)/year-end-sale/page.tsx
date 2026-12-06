@@ -4,7 +4,7 @@ import { YEAR_END_SALE_COVER, YEAR_END_SALE_LABEL, YEAR_END_SALE_OFFER, YEAR_END
 
 export const revalidate = 300;
 
-const description = `${YEAR_END_SALE_OFFER.en} selected flowers and gifts in the Maison Botanique Year End Sale, 1–6 December 2026. Delivery across the UAE.`;
+const description = `${YEAR_END_SALE_OFFER.en} selected flowers and gifts in the Maison Botanique Year End Sale, 1–31 December 2026. Delivery across the UAE.`;
 
 export const metadata: Metadata = {
   title: YEAR_END_SALE_LABEL.en,

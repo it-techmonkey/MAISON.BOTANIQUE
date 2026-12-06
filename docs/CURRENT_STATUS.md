@@ -24,7 +24,7 @@ This cleanup preserves that newer application baseline.
   customers who have not ordered. Struck prices carry a calculated "NN% off" tag and the desktop side tab reads "AED 10 + up to 65% off".
   Product cards show no code price; the product page shows the price with the offer.
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
-  The campaign runs until 6 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual. Alam boxes are delivered until 6 December.
+  The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual. Alam boxes are delivered until 6 December.
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.
 - Prices show the new UAE Dirham sign instead of the letters AED (PR #6).
 - Product names and URLs changed on 20 October 2026: every product has a brand-style name ("Eloise — Pink & White Rose Bouquet"), an

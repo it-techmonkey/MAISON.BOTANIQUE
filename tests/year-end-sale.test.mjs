@@ -10,12 +10,12 @@ const { parseEnquiry } = await import('../src/lib/enquiry.ts');
 const { OFFER_AMOUNT, OFFER_CODE } = await import('../src/lib/site.ts');
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
-test('Year End Sale runs from 1 December to 11:59pm on 6 December, Dubai time', () => {
+test('Year End Sale runs from 1 December to 11:59pm on 31 December, Dubai time', () => {
   const at = (iso) => isYearEndSale(dubaiNow(new Date(iso)).date);
   assert.equal(at('2026-11-30T23:59:00+04:00'), false);
   assert.equal(at('2026-12-01T00:00:00+04:00'), true);
-  assert.equal(at('2026-12-06T23:59:00+04:00'), true);
-  assert.equal(at('2026-12-07T00:00:00+04:00'), false);
+  assert.equal(at('2026-12-31T23:59:00+04:00'), true);
+  assert.equal(at('2027-01-01T00:00:00+04:00'), false);
 });
 
 test('every sale product exists once, and the six 51-rose bouquets come first', () => {

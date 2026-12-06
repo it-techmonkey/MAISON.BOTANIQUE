@@ -41,7 +41,7 @@ test('Add buttons line up in each row of the shop grid', async ({ page }) => {
 
 test('the Bag button stays on screen at every desktop width, with and without the event link', async ({ page }) => {
   test.setTimeout(120_000);
-  for (const date of ['2026-12-02T10:00:00+04:00', '2026-12-08T10:00:00+04:00']) {
+  for (const date of ['2026-12-02T10:00:00+04:00', '2027-01-02T10:00:00+04:00']) {
     await page.clock.setFixedTime(new Date(date));
     for (const lang of ['en', 'ar']) {
       await page.setViewportSize({ width: 1440, height: 800 });
