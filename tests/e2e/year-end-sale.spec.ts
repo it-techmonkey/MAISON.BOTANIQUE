@@ -3,7 +3,7 @@
 import { test, expect, openProduct, addToBag, openBag, expectNoHorizontalScroll } from './fixtures';
 
 const during = new Date('2026-12-02T10:00:00+04:00');
-const after = new Date('2026-12-07T10:00:00+04:00');
+const after = new Date('2027-01-01T10:00:00+04:00');
 const roseBouquets = ['Aimée', 'Eloise', 'Nacre', 'Aveline', 'Rosamund', 'Ines'];
 
 test('home: the same three 51-rose bouquets in the hero and sale band', async ({ page }) => {
@@ -82,7 +82,7 @@ test('Alam boxes can be delivered until Sunday 6 December', async ({ page }) => 
   await expect(page.locator('.first-order')).toHaveCount(0); // seasonal pieces carry no welcome price
 });
 
-test('after 6 December the usual hero and welcome offer return', async ({ page }) => {
+test('after 31 December the usual hero and welcome offer return', async ({ page }) => {
   await page.clock.setFixedTime(after);
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\./ }).first()).toBeVisible();

@@ -10,7 +10,7 @@ export const YEAR_END_SALE_OFFER = {
 export const YEAR_END_SALE_COVER = '/assets/dark-editorial-concept.jpg';
 
 /** First and last day, Dubai time, inclusive. */
-const SALE_DATES = { from: '2026-12-01', to: '2026-12-06' } as const;
+const SALE_DATES = { from: '2026-12-01', to: '2026-12-31' } as const;
 export const isYearEndSale = (dubaiDate: string) => dubaiDate >= SALE_DATES.from && dubaiDate <= SALE_DATES.to;
 
 /** The six 51-rose bouquets, with the first available bouquets leading the home hero. */
