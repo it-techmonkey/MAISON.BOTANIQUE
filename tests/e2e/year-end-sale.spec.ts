@@ -62,6 +62,20 @@ test('the sale page overlays the offer on the floral cover and shows every produ
   await expect(page.locator('#sale-products .mbc-piece').first()).toBeInViewport();
 });
 
+test('on a phone the product section starts below the sale banner and the button stays whole', async ({ page }) => {
+  await page.clock.setFixedTime(during);
+  for (const width of [320, 390, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/year-end-sale');
+    const hero = page.locator('.sale-hero');
+    const button = hero.getByRole('link', { name: 'Shop the sale' });
+    await expect(button).toBeVisible();
+    const [h, b, grid] = await Promise.all([hero.boundingBox(), button.boundingBox(), page.locator('#sale-products').boundingBox()]);
+    expect(b!.y + b!.height, `${width}px: the button ends inside the banner`).toBeLessThanOrEqual(h!.y + h!.height);
+    expect(grid!.y, `${width}px: the products start below the banner`).toBeGreaterThanOrEqual(h!.y + h!.height);
+  }
+});
+
 test('during the sale the bag offers the welcome sign-up, and an old code is ignored', async ({ page }) => {
   const offerCalls: unknown[] = [];
   await page.route('**/api/offer-cart', (route) => { offerCalls.push(route.request().postDataJSON()); return route.fulfill({ json: { applied: false } }); });

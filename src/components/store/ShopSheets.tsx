@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   trackCartViewed, trackCheckoutFailed, trackCheckoutStarted, trackDeliveryScheduled, trackGiftOptionAdded,
   trackProductSizeSelected, trackProductViewed,
@@ -30,7 +30,7 @@ const copy = {
     close: 'Close', bag: 'Your bag', bagEmpty: 'Your bag is waiting for a little beauty.',
     bagEmptyDetail: 'Explore the collection and add a flower moment.',
     backToShop: 'Explore the collection',
-    addNote: 'Add a gift note', quickAdd: 'Add', quickAdded: 'Added',
+    addNote: 'Add a gift note', noteCta: 'Add a gift note', noteCtaHint: 'Handwritten on a card in our studio', saveNote: 'Save note', cancelNote: 'Cancel', editNote: 'Edit', removeNote: 'Remove note', noteSavedFor: 'Gift note', quickAdd: 'Add', quickAdded: 'Added',
     presentation: 'Size', giftNote: 'Gift note', notePlaceholder: 'Your message, if you wish…',
     date: 'When should it arrive?',
     dateHint: 'Book today or up to 60 days ahead. One delivery date and time for the whole order.',
@@ -67,7 +67,7 @@ const copy = {
     close: 'إغلاق', bag: 'حقيبتك', bagEmpty: 'حقيبتك تنتظر لمسة من الجمال.',
     bagEmptyDetail: 'تصفّح المجموعة وأضف لحظة من الزهور.',
     backToShop: 'تصفّح المجموعة',
-    addNote: 'أضيفوا رسالة إهداء', quickAdd: 'أضف', quickAdded: 'تمت الإضافة',
+    addNote: 'أضيفوا رسالة إهداء', noteCta: 'أضيفوا رسالة إهداء', noteCtaHint: 'تُكتب بخط اليد على بطاقة في مشغلنا', saveNote: 'حفظ الرسالة', cancelNote: 'إلغاء', editNote: 'تعديل', removeNote: 'إزالة الرسالة', noteSavedFor: 'رسالة الإهداء', quickAdd: 'أضف', quickAdded: 'تمت الإضافة',
     presentation: 'الحجم', giftNote: 'رسالة الإهداء', notePlaceholder: 'رسالتك إن رغبت…',
     date: 'متى تريد أن تصل؟',
     dateHint: 'احجز لليوم أو حتى ٦٠ يوماً مقدماً. موعد توصيل واحد للطلب كله.',
@@ -118,6 +118,14 @@ function ArrowIcon() {
 /** Points down to the delivery picker above the button. */
 function DownIcon() {
   return <svg className="ll-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+function GiftIcon() {
+  return (
+    <svg className="ll-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="9" width="17" height="11" rx="1" /><path d="M3.5 13h17M12 9v11M12 9c-1-3.5-5-4-5-1.6C7 9 9 9 12 9Zm0 0c1-3.5 5-4 5-1.6C17 9 15 9 12 9Z" />
+    </svg>
+  );
 }
 
 function DialogShell({ children, onClose, label, kind }: { children: ReactNode; onClose: () => void; label: string; kind: 'quickadd' | 'cart' }) {
@@ -338,22 +346,57 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
   );
 }
 
-/** One gift note per product in the bag: a small link that opens a box, saved when the shopper leaves it. */
-function LineNote({ line, t, onSave }: { line: CartLineView; t: Copy; onSave: (note: string) => void }) {
-  const [open, setOpen] = useState(Boolean(line.note));
-  const [value, setValue] = useState(line.note);
+type CardDetails = { signedAs: string; anonymous: boolean };
+
+/** One gift note per product in the bag. Without a note it is an inviting button; it opens the same card, message
+ *  and signature the product page has, and a saved note reads back as the card text with Edit and Remove. */
+function LineNote({ line, t, onSave }: { line: CartLineView; t: Copy; onSave: (note: string, card: CardDetails) => void }) {
+  const [editing, setEditing] = useState(false);
+  const [note, setNote] = useState(line.note);
+  const [signedAs, setSignedAs] = useState(line.signedAs);
+  const [anonymous, setAnonymous] = useState(line.anonymous);
+  const id = useId();
+  const arabic = /[؀-ۿ]/.test(line.note);
+  const edit = () => { setNote(line.note); setSignedAs(line.signedAs); setAnonymous(line.anonymous); setEditing(true); };
   const save = () => {
-    const next = value.trim();
-    if (next === line.note) return;
-    onSave(next);
-    if (next && line.product) trackGiftOptionAdded(line.product, 'gift_note', { note_length: next.length, source: 'bag' });
+    const next = note.trim();
+    if (!next) return;
+    onSave(next, { signedAs: anonymous ? '' : signedAs.trim(), anonymous });
+    if (line.product) trackGiftOptionAdded(line.product, 'gift_note', { note_length: next.length, source: 'bag' });
+    setEditing(false);
   };
-  if (!open) return <button type="button" className="ll-line-note-add" onClick={() => setOpen(true)}>+ {t.addNote}</button>;
+  if (editing) return (
+    <div className="ll-note is-editing" data-ph-mask>
+      <label className="ll-note-label" htmlFor={`${id}-note`}>{t.giftNote}</label>
+      <textarea id={`${id}-note`} autoFocus value={note} maxLength={NOTE_LIMIT} rows={3} placeholder={t.notePlaceholder} onChange={(event) => setNote(event.target.value)} />
+      <span className="ll-note-count" aria-hidden="true">{note.length}/{NOTE_LIMIT}</span>
+      <div className="qa-sign">
+        <input aria-label={t.signedAs} placeholder={t.signedAs} value={signedAs} maxLength={60} disabled={anonymous} onChange={(event) => setSignedAs(event.target.value)} />
+        <button type="button" role="switch" aria-checked={anonymous} className="qa-switch" onClick={() => setAnonymous(!anonymous)}><i />{t.secret}</button>
+      </div>
+      <div className="ll-note-actions">
+        <button type="button" className="ll-note-save" disabled={!note.trim()} onClick={save}>{t.saveNote}</button>
+        <button type="button" className="ll-note-cancel" onClick={() => setEditing(false)}>{t.cancelNote}</button>
+      </div>
+    </div>
+  );
+  if (line.note) return (
+    <div className="ll-note is-saved" data-ph-mask>
+      <span className="ll-note-label">{t.noteSavedFor}</span>
+      <blockquote className={arabic ? 'is-arabic' : undefined}>{line.note}</blockquote>
+      <span className="ll-note-from">{line.anonymous ? t.secretSign : line.signedAs ? `${t.signedLine}: ${line.signedAs}` : ''}</span>
+      <div className="ll-note-actions">
+        <button type="button" className="ll-note-link" onClick={edit}>{t.editNote}</button>
+        <button type="button" className="ll-note-link" onClick={() => onSave('', { signedAs: '', anonymous: false })}>{t.removeNote}</button>
+      </div>
+    </div>
+  );
   return (
-    <label className="ll-line-note" data-ph-mask>
-      <span>{t.giftNote}</span>
-      <textarea value={value} maxLength={NOTE_LIMIT} rows={2} placeholder={t.notePlaceholder} onChange={(event) => setValue(event.target.value)} onBlur={save} />
-    </label>
+    <button type="button" className="ll-note-cta" onClick={edit}>
+      <GiftIcon />
+      <span><strong>{t.noteCta}</strong><small>{t.noteCtaHint}</small></span>
+      <i aria-hidden="true">+</i>
+    </button>
   );
 }
 
@@ -652,16 +695,16 @@ function Bag() {
                 <h3>{line.product ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
                 <p>{ar ? line.sizeNameAr : line.sizeName} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
                 {line.custom && <p className="ll-cart-line-detail">{t.customLine}: {line.custom}</p>}
-                <LineNote line={line} t={t} onSave={(note) => cart.updateNote(line.key, note)} />
-                {(line.anonymous || line.signedAs) && <p className="ll-cart-line-detail" data-ph-mask>{line.anonymous ? t.anonymousLine : `${t.signedLine}: ${line.signedAs}`}</p>}
-                <div className="ll-cart-controls">
-                  <div className="ll-quantity" role="group" aria-label={t.quantity}>
-                    <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
-                    <span aria-live="polite">{line.quantity}</span>
-                    <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
-                  </div>
-                  <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
+              </div>
+              <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />
+              <div className="ll-cart-controls">
+                <div className="ll-quantity" role="group" aria-label={t.quantity}>
+                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
+                  <span aria-live="polite">{line.quantity}</span>
+                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
                 </div>
+                <strong className="ll-cart-line-total"><Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole /></strong>
+                <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
               </div>
             </article>
           ))}
@@ -693,7 +736,9 @@ function Bag() {
 
 /** The add-to-bag confirmation: the visitor keeps browsing. */
 function BagToast() {
-  const { ar, toast, dismissToast, setCartOpen } = useStore();
+  const { ar, toast, dismissToast, setCartOpen, cartOpen } = useStore();
+  // Once the bag is open the confirmation has done its job; left up it covers the checkout button.
+  useEffect(() => { if (cartOpen && toast) dismissToast(); }, [cartOpen, toast, dismissToast]);
   return (
     <div className={`bag-toast${toast ? ' is-on' : ''}`} role="status" aria-live="polite">
       {toast && <>

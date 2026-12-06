@@ -130,8 +130,8 @@
   .mbc-head { padding-block: 36px 20px; }
   /* /shop: the collection starts right under the header (no band of page background above it),
      with one modest gap before the heading. 36px = the .section--top gap at this width. */
-  .section--top > .mbc { margin-top: -36px; }
-  .section--top > .mbc .mbc-head { padding-block: 22px 16px; gap: 12px; }
+  .section--top > .mbc:not(.sale-all, .fd) { margin-top: -36px; } /* the shop collection only; the sale page has its own spacing */
+  .section--top > .mbc:not(.sale-all, .fd) .mbc-head { padding-block: 22px 16px; gap: 12px; }
   .mbc-search { flex-basis: 100%; }
   .mbc .mbc-occ { flex-basis: 72px; gap: 7px; }
   .mbc-occ-name { font-size: 13px; }

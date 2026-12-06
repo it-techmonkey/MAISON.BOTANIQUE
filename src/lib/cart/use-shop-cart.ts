@@ -72,7 +72,8 @@ export interface ShopCart {
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
   /** Sets (or clears) the handwritten gift note on one line of the bag. */
-  updateNote: (key: string, note: string) => void;
+  /** Sets or clears the gift note. With `card`, the signature is replaced too. */
+  updateNote: (key: string, note: string, card?: { signedAs: string; anonymous: boolean }) => void;
   /** The order's delivery date and time slot (one per order). */
   delivery: DeliverySchedule | null;
   setDelivery: (schedule: DeliverySchedule) => Promise<void>;
@@ -390,14 +391,20 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
 
   const removeItem = useCallback((key: string) => updateQuantity(key, 0), [updateQuantity]);
 
-  const updateNote = useCallback((key: string, note: string) => {
+  const updateNote = useCallback((key: string, note: string, card?: { signedAs: string; anonymous: boolean }) => {
     const next = note.trim().slice(0, NOTE_LIMIT);
     void enqueue('note', async () => {
       const current = cartRef.current;
       const line = current?.lines.find((item) => item.id === key);
       if (!current || !line) return;
-      const attributes = Object.entries(line.attributes).filter(([name]) => name !== GIFT_NOTE_ATTRIBUTE).map(([name, value]) => ({ key: name, value }));
+      const replaced = card ? [GIFT_NOTE_ATTRIBUTE, SIGNED_ATTRIBUTE, ANONYMOUS_ATTRIBUTE] : [GIFT_NOTE_ATTRIBUTE];
+      const attributes = Object.entries(line.attributes).filter(([name]) => !replaced.includes(name)).map(([name, value]) => ({ key: name, value }));
       if (next) attributes.push({ key: GIFT_NOTE_ATTRIBUTE, value: next });
+      // The signature belongs to a note, so it is written the way adding to the bag writes it.
+      if (card && next) {
+        if (card.anonymous) attributes.push({ key: ANONYMOUS_ATTRIBUTE, value: 'Yes' });
+        else if (card.signedAs.trim()) attributes.push({ key: SIGNED_ATTRIBUTE, value: card.signedAs.trim().slice(0, 60) });
+      }
       commit(await updateCartLineAttributes(current.id, [{ id: key, attributes }], localeRef.current));
     });
   }, [commit, enqueue]);
@@ -622,9 +629,10 @@ function usePreviewCart(products: Product[]): ShopCart {
     addItem,
     updateQuantity,
     removeItem: (key) => updateQuantity(key, 0),
-    updateNote: (key, note) => setSaved((current) => {
+    updateNote: (key, note, card) => setSaved((current) => {
       const line = current.find((item) => item.key === key);
-      const edited = line && safePreviewLine({ ...line, note: note.trim() }, products);
+      const next = note.trim();
+      const edited = line && safePreviewLine({ ...line, note: next, ...(card ? (next ? card : { signedAs: '', anonymous: false }) : {}) }, products);
       if (!line || !edited) return current;
       // A line whose note now matches another identical line merges into it, as in the live cart.
       const twin = current.find((item) => item.key === edited.key && item.key !== key);

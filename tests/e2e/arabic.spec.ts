@@ -25,6 +25,8 @@ test('Arabic choice is remembered and the product page and bag are in Arabic', a
   await expect(bag).toHaveAttribute('dir', 'rtl');
   await expect(bag.locator('h2')).toHaveText('حقيبتك');
   await expect(bag.locator('.ll-cart-line h3')).toHaveText(arabic);
+  await expect(bag.locator('.ll-note-cta')).toContainText('أضيفوا رسالة إهداء');
+  await expectNoHorizontalScroll(page, 'Arabic bag');
 });
 
 test('the WhatsApp button sits on the left in Arabic', async ({ page }) => {
