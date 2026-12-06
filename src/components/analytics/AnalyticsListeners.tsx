@@ -19,7 +19,7 @@ function contactChannel(href: string) {
 /**
  * Site-wide listeners that need no per-component wiring:
  * - Visit source: the landing's UTM tags, Meta click or referrer, for the order's source.
- * - Contact Clicked: email, phone, WhatsApp and Instagram links, wherever they are.
+ * - Contact Clicked: email, phone, WhatsApp and Instagram links, wherever they are (WhatsApp links say what they are for with `data-wa-intent`).
  * - Navigation Clicked: links in the header, footer, offer ribbon, bag and sheets (`data-track-location`).
  * - Section Viewed: each `data-track-section` element, once per page view.
  */
@@ -35,7 +35,7 @@ export default function AnalyticsListeners() {
       const href = link.getAttribute('href') ?? '';
       const location = link.closest<HTMLElement>('[data-track-location]')?.dataset.trackLocation ?? 'page';
       const channel = contactChannel(href);
-      if (channel) { trackContactClicked(channel, location); return; }
+      if (channel) { trackContactClicked(channel, location, link.dataset.waIntent); return; }
       // Site paths and the home collection's hash links (#roses, #occasion/birthday).
       if (location !== 'page' && (href.startsWith('/') || href.startsWith('#'))) {
         const label = (link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);

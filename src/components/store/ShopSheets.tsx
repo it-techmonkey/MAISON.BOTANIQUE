@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  trackCartViewed, trackCheckoutFailed, trackCheckoutStarted, trackDeliveryScheduled, trackGiftOptionAdded,
+  trackCartViewed, trackCheckoutFailed, trackCheckoutStarted, trackWhatsAppOrderClicked, trackDeliveryScheduled, trackGiftOptionAdded,
   trackProductSizeSelected, trackProductViewed,
 } from '@/lib/analytics/track';
 import { withMetaClickId } from '@/lib/analytics/meta-pixel';
@@ -30,7 +30,7 @@ const copy = {
     close: 'Close', bag: 'Your bag', bagEmpty: 'Your bag is waiting for a little beauty.',
     bagEmptyDetail: 'Explore the collection and add a flower moment.',
     backToShop: 'Explore the collection',
-    addNote: 'Add a gift note', quickAdd: 'Add', quickAdded: 'Added',
+    addNote: 'Add a gift note', noteCta: 'Add a gift note', noteCtaHint: 'Handwritten on a card in our studio', saveNote: 'Save note', cancelNote: 'Cancel', editNote: 'Edit', removeNote: 'Remove note', noteSavedFor: 'Gift note', quickAdd: 'Add', quickAdded: 'Added',
     presentation: 'Size', giftNote: 'Gift note', notePlaceholder: 'Your message, if you wish…',
     date: 'When should it arrive?',
     dateHint: 'Book today or up to 60 days ahead. One delivery date and time for the whole order.',
@@ -43,7 +43,7 @@ const copy = {
     date_passed: 'That delivery day has passed. Please choose another.', slot_passed: 'That delivery time has passed. Please choose another.',
     day_closed: "We aren't delivering on that day. Please choose another.",
     deliveryLine: 'Arrives', askAbout: 'Ask about this gift on WhatsApp', askUs: 'Ask us',
-    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead',
+    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead', orderOnWhatsapp: 'Order on WhatsApp', orderOnWhatsappHint: 'Your size, card message and delivery time are sent in the chat.',
     addBag: 'Add to bag', subtotal: 'Subtotal',
     offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
     included: "What's included", alsoLike: 'You may also like',
@@ -67,7 +67,7 @@ const copy = {
     close: 'إغلاق', bag: 'حقيبتك', bagEmpty: 'حقيبتك تنتظر لمسة من الجمال.',
     bagEmptyDetail: 'تصفّح المجموعة وأضف لحظة من الزهور.',
     backToShop: 'تصفّح المجموعة',
-    addNote: 'أضيفوا رسالة إهداء', quickAdd: 'أضف', quickAdded: 'تمت الإضافة',
+    addNote: 'أضيفوا رسالة إهداء', noteCta: 'أضيفوا رسالة إهداء', noteCtaHint: 'تُكتب بخط اليد على بطاقة في مشغلنا', saveNote: 'حفظ الرسالة', cancelNote: 'إلغاء', editNote: 'تعديل', removeNote: 'إزالة الرسالة', noteSavedFor: 'رسالة الإهداء', quickAdd: 'أضف', quickAdded: 'تمت الإضافة',
     presentation: 'الحجم', giftNote: 'رسالة الإهداء', notePlaceholder: 'رسالتك إن رغبت…',
     date: 'متى تريد أن تصل؟',
     dateHint: 'احجز لليوم أو حتى ٦٠ يوماً مقدماً. موعد توصيل واحد للطلب كله.',
@@ -80,7 +80,7 @@ const copy = {
     date_passed: 'انقضى يوم التوصيل هذا. يرجى اختيار يوم آخر.', slot_passed: 'انقضى موعد التوصيل هذا. يرجى اختيار موعد آخر.',
     day_closed: 'لا نوصّل في هذا اليوم. يرجى اختيار يوم آخر.',
     deliveryLine: 'موعد الوصول', askAbout: 'استفسر عن هذه الهدية عبر واتساب', askUs: 'اسألنا',
-    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك',
+    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك', orderOnWhatsapp: 'اطلب عبر واتساب', orderOnWhatsappHint: 'يصل اختيارك للحجم ورسالة البطاقة ووقت التوصيل في المحادثة.',
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
     offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
@@ -118,6 +118,14 @@ function ArrowIcon() {
 /** Points down to the delivery picker above the button. */
 function DownIcon() {
   return <svg className="ll-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+function GiftIcon() {
+  return (
+    <svg className="ll-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="9" width="17" height="11" rx="1" /><path d="M3.5 13h17M12 9v11M12 9c-1-3.5-5-4-5-1.6C7 9 9 9 12 9Zm0 0c1-3.5 5-4 5-1.6C17 9 15 9 12 9Z" />
+    </svg>
+  );
 }
 
 function DialogShell({ children, onClose, label, kind }: { children: ReactNode; onClose: () => void; label: string; kind: 'quickadd' | 'cart' }) {
@@ -228,6 +236,23 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     url: `${SITE_URL}/shop/${product.id}`,
   }));
 
+  // "Order on WhatsApp" on the product page and in the quick-add sheet: this piece, as chosen above, in one message. Offered only when
+  // "Add to bag" would be (the size is in stock, a required letter or age is filled in, the dates work).
+  const orderOnWhatsapp = chosen.available && !customMissing && !unavailableSeasonal;
+  const orderLink = orderOnWhatsapp ? whatsappLink(whatsappMessage.order(ar, {
+    name, size: ar ? chosen.nameAr : chosen.name, price: formatAED(chosen.price, ar),
+    custom: custom.trim(), note: note.trim(),
+    signed: anonymous ? t.anonymousLine : signedAs.trim() ? `${t.signedLine}: ${signedAs.trim()}` : '',
+    delivery: deliveryChosen ? `${formatDeliveryDate(delivery.date!, ar)} · ${windowLabel(delivery.slotId!, ar)}` : '',
+    url: `${SITE_URL}/shop/${product.id}`,
+  })) : null;
+  const reportWhatsAppOrder = () => trackWhatsAppOrderClicked([{
+    key: product.id, handle: product.id, product, size: chosen, name: product.name, nameAr: product.nameAr,
+    sizeName: chosen.name, sizeNameAr: chosen.nameAr, category: product.category, categoryAr: product.categoryAr,
+    image: product.imageSmall, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
+    quantity: 1, unitPrice: { amount: chosen.price, currencyCode: product.currencyCode },
+  }], chosen.price, product.currencyCode, null, deliveryChosen ? delivery as DeliverySchedule : null, compact ? 'product_page' : 'quick_add');
+
   const chooseSize = (id: string) => {
     setSizeId(id);
     const size = product.sizes.find((item) => item.id === id);
@@ -295,6 +320,11 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
           </div>
         </section>
 
+        {orderLink && <div className="qa-wa-order">
+          <a href={orderLink} data-wa-intent="order" onClick={reportWhatsAppOrder} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderOnWhatsapp}</span></a>
+          <small>{t.orderOnWhatsappHint}</small>
+        </div>}
+
         <ul className="qa-promises" aria-label={ar ? 'وعودنا' : 'Our promises'}>
           {PROMISES.map((item) => <li key={item.text.en}>{item.icon}<span>{ar ? item.text.ar : item.text.en}</span></li>)}
         </ul>
@@ -321,7 +351,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
       </div>
       <div className="qa-foot">
         {REAL_PUMPKIN_HANDLES.includes(product.id) && <p className="qa-natural"><PumpkinMark />{ar ? 'يقطينة حقيقية قابلة للتحلل، يختلف شكلها ولونها قليلاً عن الصورة.' : 'Real, compostable pumpkin: shape and shade vary slightly from the photo.'}</p>}
-        {compact && askLink && <a className="qa-ask" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout}><WhatsAppIcon /><span>{t.askUs}</span></a>}
+        {compact && askLink && <a className="qa-ask" data-wa-intent="product" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout}><WhatsAppIcon /><span>{t.askUs}</span></a>}
         <button className="qa-add" type="button" disabled={customMissing || !chosen.available || unavailableSeasonal}
           onClick={() => onAdd({
             sizeId: chosen.id, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
@@ -338,22 +368,57 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
   );
 }
 
-/** One gift note per product in the bag: a small link that opens a box, saved when the shopper leaves it. */
-function LineNote({ line, t, onSave }: { line: CartLineView; t: Copy; onSave: (note: string) => void }) {
-  const [open, setOpen] = useState(Boolean(line.note));
-  const [value, setValue] = useState(line.note);
+type CardDetails = { signedAs: string; anonymous: boolean };
+
+/** One gift note per product in the bag. Without a note it is an inviting button; it opens the same card, message
+ *  and signature the product page has, and a saved note reads back as the card text with Edit and Remove. */
+function LineNote({ line, t, onSave }: { line: CartLineView; t: Copy; onSave: (note: string, card: CardDetails) => void }) {
+  const [editing, setEditing] = useState(false);
+  const [note, setNote] = useState(line.note);
+  const [signedAs, setSignedAs] = useState(line.signedAs);
+  const [anonymous, setAnonymous] = useState(line.anonymous);
+  const id = useId();
+  const arabic = /[؀-ۿ]/.test(line.note);
+  const edit = () => { setNote(line.note); setSignedAs(line.signedAs); setAnonymous(line.anonymous); setEditing(true); };
   const save = () => {
-    const next = value.trim();
-    if (next === line.note) return;
-    onSave(next);
-    if (next && line.product) trackGiftOptionAdded(line.product, 'gift_note', { note_length: next.length, source: 'bag' });
+    const next = note.trim();
+    if (!next) return;
+    onSave(next, { signedAs: anonymous ? '' : signedAs.trim(), anonymous });
+    if (line.product) trackGiftOptionAdded(line.product, 'gift_note', { note_length: next.length, source: 'bag' });
+    setEditing(false);
   };
-  if (!open) return <button type="button" className="ll-line-note-add" onClick={() => setOpen(true)}>+ {t.addNote}</button>;
+  if (editing) return (
+    <div className="ll-note is-editing" data-ph-mask>
+      <label className="ll-note-label" htmlFor={`${id}-note`}>{t.giftNote}</label>
+      <textarea id={`${id}-note`} autoFocus value={note} maxLength={NOTE_LIMIT} rows={3} placeholder={t.notePlaceholder} onChange={(event) => setNote(event.target.value)} />
+      <span className="ll-note-count" aria-hidden="true">{note.length}/{NOTE_LIMIT}</span>
+      <div className="qa-sign">
+        <input aria-label={t.signedAs} placeholder={t.signedAs} value={signedAs} maxLength={60} disabled={anonymous} onChange={(event) => setSignedAs(event.target.value)} />
+        <button type="button" role="switch" aria-checked={anonymous} className="qa-switch" onClick={() => setAnonymous(!anonymous)}><i />{t.secret}</button>
+      </div>
+      <div className="ll-note-actions">
+        <button type="button" className="ll-note-save" disabled={!note.trim()} onClick={save}>{t.saveNote}</button>
+        <button type="button" className="ll-note-cancel" onClick={() => setEditing(false)}>{t.cancelNote}</button>
+      </div>
+    </div>
+  );
+  if (line.note) return (
+    <div className="ll-note is-saved" data-ph-mask>
+      <span className="ll-note-label">{t.noteSavedFor}</span>
+      <blockquote className={arabic ? 'is-arabic' : undefined}>{line.note}</blockquote>
+      <span className="ll-note-from">{line.anonymous ? t.secretSign : line.signedAs ? `${t.signedLine}: ${line.signedAs}` : ''}</span>
+      <div className="ll-note-actions">
+        <button type="button" className="ll-note-link" onClick={edit}>{t.editNote}</button>
+        <button type="button" className="ll-note-link" onClick={() => onSave('', { signedAs: '', anonymous: false })}>{t.removeNote}</button>
+      </div>
+    </div>
+  );
   return (
-    <label className="ll-line-note" data-ph-mask>
-      <span>{t.giftNote}</span>
-      <textarea value={value} maxLength={NOTE_LIMIT} rows={2} placeholder={t.notePlaceholder} onChange={(event) => setValue(event.target.value)} onBlur={save} />
-    </label>
+    <button type="button" className="ll-note-cta" onClick={edit}>
+      <GiftIcon />
+      <span><strong>{t.noteCta}</strong><small>{t.noteCtaHint}</small></span>
+      <i aria-hidden="true">+</i>
+    </button>
   );
 }
 
@@ -416,7 +481,7 @@ function ProductDelivery({ t, value, onChange, askLink, range = null }: { t: Cop
         </div>
         <div className="pd-actions">
           {!complete && earliest && <button type="button" className="pd-link" onClick={() => { onChange(earliest); trackDeliveryScheduled(earliest, 'product_page'); }}>{t.useEarliest}</button>}
-          {askLink && <a className="pd-ask" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout} data-tip={t.askAbout}><WhatsAppIcon /></a>}
+          {askLink && <a className="pd-ask" data-wa-intent="product" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout} data-tip={t.askAbout}><WhatsAppIcon /></a>}
         </div>
       </div>
       <DeliveryPicker t={t} scope="product" value={value} problem={null} range={range}
@@ -489,7 +554,7 @@ function DeliveryPicker({ t, value, onChange, problem, scope = 'bag', range = nu
           </label>
         ))}
       </div>}
-      {date && !closed && !range && <a className="dl-night" href={whatsappLink(whatsappMessage.general(ar)) ?? undefined} target="_blank" rel="noopener noreferrer">{t.nightNote}</a>}
+      {date && !closed && !range && <a className="dl-night" data-wa-intent="late_delivery" href={whatsappLink(whatsappMessage.general(ar)) ?? undefined} target="_blank" rel="noopener noreferrer">{t.nightNote}</a>}
       {problem && problem !== 'day_closed' && <p className="ll-cart-date-alert" role="alert">{t[problem]}</p>}
       <span className="ll-shop-help">{range ? t.seasonalDateHint : t.dateHint}</span>
       </>}
@@ -545,6 +610,8 @@ function Bag() {
   const orderLink = lines.length && (!range || !blocked)
     ? whatsappLink(whatsappMessage.bag(ar, bagSummary(lines, ar), summary)) : null;
   const close = () => { cart.clearError(); setCartOpen(false); };
+  // Orders sent on WhatsApp never reach Shopify checkout, so the tap is recorded with the bag it was sent from.
+  const reportWhatsAppOrder = (where: string) => trackWhatsAppOrderClicked(lines, subtotal.amount, subtotal.currencyCode, cart.shopifyCart?.id ?? null, cart.delivery, where);
 
   // One cart view per opening, reported once the cart has settled.
   const viewReported = useRef(false);
@@ -625,7 +692,7 @@ function Bag() {
           <p className="ll-review-lead">{t.reviewIntro}</p>
           <p>{t.reviewNotice}</p>
           <div className="ll-review-total"><span>{t.subtotal}</span><strong><Money amount={subtotal.amount} ar={ar} whole /></strong></div>
-          {orderLink && <a className="ll-shop-primary wa-order" href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderWhatsapp}</span></a>}
+          {orderLink && <a className="ll-shop-primary wa-order" data-wa-intent="order" onClick={() => reportWhatsAppOrder('bag_review')} href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderWhatsapp}</span></a>}
           <button className="ll-shop-secondary" type="button" onClick={() => setReview(false)}>{t.backBag}</button>
         </div>
       ) : lines.length === 0 ? (
@@ -652,16 +719,16 @@ function Bag() {
                 <h3>{line.product ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
                 <p>{ar ? line.sizeNameAr : line.sizeName} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
                 {line.custom && <p className="ll-cart-line-detail">{t.customLine}: {line.custom}</p>}
-                <LineNote line={line} t={t} onSave={(note) => cart.updateNote(line.key, note)} />
-                {(line.anonymous || line.signedAs) && <p className="ll-cart-line-detail" data-ph-mask>{line.anonymous ? t.anonymousLine : `${t.signedLine}: ${line.signedAs}`}</p>}
-                <div className="ll-cart-controls">
-                  <div className="ll-quantity" role="group" aria-label={t.quantity}>
-                    <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
-                    <span aria-live="polite">{line.quantity}</span>
-                    <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
-                  </div>
-                  <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
+              </div>
+              <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />
+              <div className="ll-cart-controls">
+                <div className="ll-quantity" role="group" aria-label={t.quantity}>
+                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
+                  <span aria-live="polite">{line.quantity}</span>
+                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
                 </div>
+                <strong className="ll-cart-line-total"><Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole /></strong>
+                <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
               </div>
             </article>
           ))}
@@ -684,7 +751,7 @@ function Bag() {
             <span>{pending ? t.pending : cart.busy ? t.updating : needsTime ? t.chooseTime : live ? t.secureCheckout : t.previewCheckout}</span>{needsTime ? <DownIcon /> : <ArrowIcon />}
           </button>
           {(error || cart.error) && <p className="ll-shop-error" role="alert">{error || t.cartError}</p>}
-          {orderLink && <a className="wa-inline ll-cart-wa" href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t.orderWhatsapp}</a>}
+          {orderLink && <a className="wa-inline ll-cart-wa" data-wa-intent="order" onClick={() => reportWhatsAppOrder('bag')} href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t.orderWhatsapp}</a>}
         </div>
       </>}
     </DialogShell>
@@ -693,7 +760,9 @@ function Bag() {
 
 /** The add-to-bag confirmation: the visitor keeps browsing. */
 function BagToast() {
-  const { ar, toast, dismissToast, setCartOpen } = useStore();
+  const { ar, toast, dismissToast, setCartOpen, cartOpen } = useStore();
+  // Once the bag is open the confirmation has done its job; left up it covers the checkout button.
+  useEffect(() => { if (cartOpen && toast) dismissToast(); }, [cartOpen, toast, dismissToast]);
   return (
     <div className={`bag-toast${toast ? ' is-on' : ''}`} role="status" aria-live="polite">
       {toast && <>

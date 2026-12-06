@@ -53,6 +53,27 @@ test('the bag keeps its footer short, leaving room for the pieces and delivery p
   expect(footer.height, 'bag footer height at 390 × 664').toBeLessThanOrEqual(240);
 });
 
+test('a bag line fits the narrowest phones: gift note button, quantity, line total and Remove on one row', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    await openProduct(page);
+    if (width === 320) await addToBag(page);
+    const bag = await openBag(page);
+    const line = bag.locator('.ll-cart-line').first();
+    await expect(line.locator('.ll-note-cta')).toBeVisible();
+    const row = await line.locator('.ll-cart-controls').boundingBox();
+    for (const part of ['.ll-quantity', '.ll-cart-line-total', '.ll-remove']) {
+      const box = (await line.locator(`.ll-cart-controls ${part}`).boundingBox())!;
+      expect(box.y, `${width}px: ${part} shares the row`).toBeGreaterThanOrEqual(row!.y - 1);
+      expect(box.y + box.height, `${width}px: ${part} stays in the row`).toBeLessThanOrEqual(row!.y + row!.height + 1);
+      expect(box.x + box.width, `${width}px: ${part} stays on screen`).toBeLessThanOrEqual(width);
+    }
+    const sideways = await bag.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(sideways, `${width}px: the bag does not scroll sideways`).toBeLessThanOrEqual(0);
+    await page.keyboard.press('Escape');
+  }
+});
+
 test('Add buttons line up in each row of the shop grid', async ({ page }) => {
   await page.goto('/shop');
   const adds = page.locator('.mbc-piece .mbc-add');

@@ -4,7 +4,7 @@ import { test, expect } from './fixtures';
 
 test.use({ showOffer: true });
 // A date outside the Year End Sale, which changes the ribbon and hero around this offer (year-end-sale.spec.ts).
-const OUTSIDE_SALE = new Date('2026-12-08T10:00:00+04:00');
+const OUTSIDE_SALE = new Date('2027-01-02T10:00:00+04:00');
 // The ad-visitor test runs its own clock forward instead.
 test.beforeEach(({ page }, testInfo) => testInfo.title.startsWith('an ad visitor') ? undefined : page.clock.setFixedTime(OUTSIDE_SALE));
 

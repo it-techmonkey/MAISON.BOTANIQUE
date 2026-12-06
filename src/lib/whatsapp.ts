@@ -36,6 +36,9 @@ export function isWhatsappOpen(now = new Date()) {
 /** What the product enquiry names. The link lets WhatsApp show the product photo. */
 export interface ProductEnquiry { name: string; size: string; price?: string; delivery?: string; url?: string }
 
+/** One piece ordered straight from its product page: what was chosen there. `signed` is already worded for the card. */
+export interface ProductOrder extends ProductEnquiry { custom?: string; note?: string; signed?: string }
+
 const MESSAGES = {
   en: {
     general: 'Hello Maison Botanique, I have a question about an order.',
@@ -45,6 +48,7 @@ const MESSAGES = {
       p.url,
     ].filter(Boolean).join('\n'),
     events: 'Hello Maison Botanique, I would like to discuss flowers for an event (wedding, corporate or a large order).',
+    order: (p: ProductOrder) => orderMessage("Hello Maison Botanique, I'd like to order:", 'Delivery', ', ', p),
     bag: (lines: string, delivery: string) => `Hello Maison Botanique, I'd like to order:\n${lines}${delivery ? `\n\nDelivery: ${delivery}` : ''}`,
   },
   ar: {
@@ -55,13 +59,26 @@ const MESSAGES = {
       p.url,
     ].filter(Boolean).join('\n'),
     events: 'مرحباً ميزون بوتانيك، أود مناقشة تنسيق زهور لمناسبة (زفاف أو شركة أو طلب كبير).',
+    order: (p: ProductOrder) => orderMessage('مرحباً ميزون بوتانيك، أود طلب:', 'التوصيل', '، ', p),
     bag: (lines: string, delivery: string) => `مرحباً ميزون بوتانيك، أود طلب:\n${lines}${delivery ? `\n\nالتوصيل: ${delivery}` : ''}`,
   },
 };
 
+/** The same layout as the bag's order message, with the price and the product link (so WhatsApp shows the photo). */
+function orderMessage(greeting: string, deliveryLabel: string, comma: string, p: ProductOrder) {
+  const extras = [p.custom, p.note && `“${p.note}”`, p.note && p.signed].filter(Boolean).join(' · ');
+  return [
+    greeting,
+    `• 1 × ${p.name} (${p.size}${p.price ? `${comma}${p.price}` : ''})${extras ? ` · ${extras}` : ''}`,
+    p.delivery && `\n${deliveryLabel}: ${p.delivery}`,
+    p.url,
+  ].filter(Boolean).join('\n');
+}
+
 export const whatsappMessage = {
   general: (arabic: boolean) => MESSAGES[arabic ? 'ar' : 'en'].general,
   events: (arabic: boolean) => MESSAGES[arabic ? 'ar' : 'en'].events,
+  order: (arabic: boolean, order: ProductOrder) => MESSAGES[arabic ? 'ar' : 'en'].order(order),
   product: (arabic: boolean, enquiry: ProductEnquiry) => MESSAGES[arabic ? 'ar' : 'en'].product(enquiry),
   bag: (arabic: boolean, lines: string, delivery: string) => MESSAGES[arabic ? 'ar' : 'en'].bag(lines, delivery),
 };
