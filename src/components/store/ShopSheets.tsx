@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  trackCartViewed, trackCheckoutFailed, trackCheckoutStarted, trackDeliveryScheduled, trackGiftOptionAdded,
+  trackCartViewed, trackCheckoutFailed, trackCheckoutStarted, trackWhatsAppOrderClicked, trackDeliveryScheduled, trackGiftOptionAdded,
   trackProductSizeSelected, trackProductViewed,
 } from '@/lib/analytics/track';
 import { withMetaClickId } from '@/lib/analytics/meta-pixel';
@@ -43,7 +43,7 @@ const copy = {
     date_passed: 'That delivery day has passed. Please choose another.', slot_passed: 'That delivery time has passed. Please choose another.',
     day_closed: "We aren't delivering on that day. Please choose another.",
     deliveryLine: 'Arrives', askAbout: 'Ask about this gift on WhatsApp', askUs: 'Ask us',
-    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead',
+    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead', orderOnWhatsapp: 'Order on WhatsApp', orderOnWhatsappHint: 'Your size, card message and delivery time are sent in the chat.',
     addBag: 'Add to bag', subtotal: 'Subtotal',
     offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
     included: "What's included", alsoLike: 'You may also like',
@@ -80,7 +80,7 @@ const copy = {
     date_passed: 'انقضى يوم التوصيل هذا. يرجى اختيار يوم آخر.', slot_passed: 'انقضى موعد التوصيل هذا. يرجى اختيار موعد آخر.',
     day_closed: 'لا نوصّل في هذا اليوم. يرجى اختيار يوم آخر.',
     deliveryLine: 'موعد الوصول', askAbout: 'استفسر عن هذه الهدية عبر واتساب', askUs: 'اسألنا',
-    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك',
+    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك', orderOnWhatsapp: 'اطلب عبر واتساب', orderOnWhatsappHint: 'يصل اختيارك للحجم ورسالة البطاقة ووقت التوصيل في المحادثة.',
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
     offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
@@ -236,6 +236,23 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     url: `${SITE_URL}/shop/${product.id}`,
   }));
 
+  // "Order on WhatsApp" on the product page and in the quick-add sheet: this piece, as chosen above, in one message. Offered only when
+  // "Add to bag" would be (the size is in stock, a required letter or age is filled in, the dates work).
+  const orderOnWhatsapp = chosen.available && !customMissing && !unavailableSeasonal;
+  const orderLink = orderOnWhatsapp ? whatsappLink(whatsappMessage.order(ar, {
+    name, size: ar ? chosen.nameAr : chosen.name, price: formatAED(chosen.price, ar),
+    custom: custom.trim(), note: note.trim(),
+    signed: anonymous ? t.anonymousLine : signedAs.trim() ? `${t.signedLine}: ${signedAs.trim()}` : '',
+    delivery: deliveryChosen ? `${formatDeliveryDate(delivery.date!, ar)} · ${windowLabel(delivery.slotId!, ar)}` : '',
+    url: `${SITE_URL}/shop/${product.id}`,
+  })) : null;
+  const reportWhatsAppOrder = () => trackWhatsAppOrderClicked([{
+    key: product.id, handle: product.id, product, size: chosen, name: product.name, nameAr: product.nameAr,
+    sizeName: chosen.name, sizeNameAr: chosen.nameAr, category: product.category, categoryAr: product.categoryAr,
+    image: product.imageSmall, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
+    quantity: 1, unitPrice: { amount: chosen.price, currencyCode: product.currencyCode },
+  }], chosen.price, product.currencyCode, null, deliveryChosen ? delivery as DeliverySchedule : null, compact ? 'product_page' : 'quick_add');
+
   const chooseSize = (id: string) => {
     setSizeId(id);
     const size = product.sizes.find((item) => item.id === id);
@@ -303,6 +320,11 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
           </div>
         </section>
 
+        {orderLink && <div className="qa-wa-order">
+          <a href={orderLink} data-wa-intent="order" onClick={reportWhatsAppOrder} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderOnWhatsapp}</span></a>
+          <small>{t.orderOnWhatsappHint}</small>
+        </div>}
+
         <ul className="qa-promises" aria-label={ar ? 'وعودنا' : 'Our promises'}>
           {PROMISES.map((item) => <li key={item.text.en}>{item.icon}<span>{ar ? item.text.ar : item.text.en}</span></li>)}
         </ul>
@@ -329,7 +351,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
       </div>
       <div className="qa-foot">
         {REAL_PUMPKIN_HANDLES.includes(product.id) && <p className="qa-natural"><PumpkinMark />{ar ? 'يقطينة حقيقية قابلة للتحلل، يختلف شكلها ولونها قليلاً عن الصورة.' : 'Real, compostable pumpkin: shape and shade vary slightly from the photo.'}</p>}
-        {compact && askLink && <a className="qa-ask" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout}><WhatsAppIcon /><span>{t.askUs}</span></a>}
+        {compact && askLink && <a className="qa-ask" data-wa-intent="product" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout}><WhatsAppIcon /><span>{t.askUs}</span></a>}
         <button className="qa-add" type="button" disabled={customMissing || !chosen.available || unavailableSeasonal}
           onClick={() => onAdd({
             sizeId: chosen.id, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
@@ -459,7 +481,7 @@ function ProductDelivery({ t, value, onChange, askLink, range = null }: { t: Cop
         </div>
         <div className="pd-actions">
           {!complete && earliest && <button type="button" className="pd-link" onClick={() => { onChange(earliest); trackDeliveryScheduled(earliest, 'product_page'); }}>{t.useEarliest}</button>}
-          {askLink && <a className="pd-ask" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout} data-tip={t.askAbout}><WhatsAppIcon /></a>}
+          {askLink && <a className="pd-ask" data-wa-intent="product" href={askLink} target="_blank" rel="noopener noreferrer" aria-label={t.askAbout} data-tip={t.askAbout}><WhatsAppIcon /></a>}
         </div>
       </div>
       <DeliveryPicker t={t} scope="product" value={value} problem={null} range={range}
@@ -532,7 +554,7 @@ function DeliveryPicker({ t, value, onChange, problem, scope = 'bag', range = nu
           </label>
         ))}
       </div>}
-      {date && !closed && !range && <a className="dl-night" href={whatsappLink(whatsappMessage.general(ar)) ?? undefined} target="_blank" rel="noopener noreferrer">{t.nightNote}</a>}
+      {date && !closed && !range && <a className="dl-night" data-wa-intent="late_delivery" href={whatsappLink(whatsappMessage.general(ar)) ?? undefined} target="_blank" rel="noopener noreferrer">{t.nightNote}</a>}
       {problem && problem !== 'day_closed' && <p className="ll-cart-date-alert" role="alert">{t[problem]}</p>}
       <span className="ll-shop-help">{range ? t.seasonalDateHint : t.dateHint}</span>
       </>}
@@ -588,6 +610,8 @@ function Bag() {
   const orderLink = lines.length && (!range || !blocked)
     ? whatsappLink(whatsappMessage.bag(ar, bagSummary(lines, ar), summary)) : null;
   const close = () => { cart.clearError(); setCartOpen(false); };
+  // Orders sent on WhatsApp never reach Shopify checkout, so the tap is recorded with the bag it was sent from.
+  const reportWhatsAppOrder = (where: string) => trackWhatsAppOrderClicked(lines, subtotal.amount, subtotal.currencyCode, cart.shopifyCart?.id ?? null, cart.delivery, where);
 
   // One cart view per opening, reported once the cart has settled.
   const viewReported = useRef(false);
@@ -668,7 +692,7 @@ function Bag() {
           <p className="ll-review-lead">{t.reviewIntro}</p>
           <p>{t.reviewNotice}</p>
           <div className="ll-review-total"><span>{t.subtotal}</span><strong><Money amount={subtotal.amount} ar={ar} whole /></strong></div>
-          {orderLink && <a className="ll-shop-primary wa-order" href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderWhatsapp}</span></a>}
+          {orderLink && <a className="ll-shop-primary wa-order" data-wa-intent="order" onClick={() => reportWhatsAppOrder('bag_review')} href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderWhatsapp}</span></a>}
           <button className="ll-shop-secondary" type="button" onClick={() => setReview(false)}>{t.backBag}</button>
         </div>
       ) : lines.length === 0 ? (
@@ -727,7 +751,7 @@ function Bag() {
             <span>{pending ? t.pending : cart.busy ? t.updating : needsTime ? t.chooseTime : live ? t.secureCheckout : t.previewCheckout}</span>{needsTime ? <DownIcon /> : <ArrowIcon />}
           </button>
           {(error || cart.error) && <p className="ll-shop-error" role="alert">{error || t.cartError}</p>}
-          {orderLink && <a className="wa-inline ll-cart-wa" href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t.orderWhatsapp}</a>}
+          {orderLink && <a className="wa-inline ll-cart-wa" data-wa-intent="order" onClick={() => reportWhatsAppOrder('bag')} href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t.orderWhatsapp}</a>}
         </div>
       </>}
     </DialogShell>

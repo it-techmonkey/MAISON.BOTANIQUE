@@ -159,6 +159,26 @@ export function metaProduct(event: 'ViewContent' | 'AddToCart', product: { name:
   });
 }
 
+/**
+ * "Order on WhatsApp" tapped in the bag. WhatsApp orders never reach Shopify checkout, so this is how
+ * Meta learns that an ad produced an order attempt. It is a Lead with the bag's value, not a Purchase.
+ */
+export function metaWhatsAppOrder(lines: Array<{ quantity: number; size: { variantId: string | null } | null }>, subtotal: number, currency: string) {
+  metaTrack('Lead', {
+    content_ids: lines.flatMap((line) => line.size?.variantId ? [metaContentId(line.size.variantId)] : []),
+    content_type: 'product',
+    content_name: 'WhatsApp order',
+    num_items: lines.reduce((total, line) => total + line.quantity, 0),
+    value: subtotal,
+    currency,
+  });
+}
+
+/** A WhatsApp chat opened from a question link (not an order). `where` is the page area, never typed text. */
+export function metaWhatsAppChat(where: string) {
+  metaTrack('Contact', { content_name: `WhatsApp ${where}`.slice(0, 100) });
+}
+
 export function metaCheckout(lines: Array<{ quantity: number; size: { variantId: string | null } | null }>, subtotal: number, currency: string) {
   metaTrack('InitiateCheckout', {
     content_ids: lines.flatMap((line) => line.size?.variantId ? [metaContentId(line.size.variantId)] : []),
