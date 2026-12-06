@@ -128,10 +128,18 @@
 }
 @media (max-width: 640px) {
   .mbc-head { padding-block: 36px 20px; }
+  /* /shop: the collection starts right under the header (no band of page background above it),
+     with one modest gap before the heading. 36px = the .section--top gap at this width. */
+  .section--top > .mbc { margin-top: -36px; }
+  .section--top > .mbc .mbc-head { padding-block: 22px 16px; gap: 12px; }
   .mbc-search { flex-basis: 100%; }
-  .mbc .mbc-occ { flex-basis: 76px; }
-  .mbc-occ-name { font-size: 13.5px; }
-  .mbc-occasions { padding-bottom: 22px; }
+  .mbc .mbc-occ { flex-basis: 72px; gap: 7px; }
+  .mbc-occ-name { font-size: 13px; }
+  .mbc-occ-title { margin-bottom: 12px; }
+  .mbc-occasions { padding-bottom: 18px; }
+  /* No refinements chosen: no empty strip between the tabs and the first pieces. */
+  .mbc-active:empty { display: none; }
+  .mbc-active:empty + .mbc-grid { margin-top: 4px; }
   .mbc-tools { display: none; }
   .mbc .mbc-room { font-size: 16px; }
   .mbc-room-list { gap: 20px; }

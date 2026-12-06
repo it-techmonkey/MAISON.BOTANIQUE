@@ -30,6 +30,29 @@ test('product page, quick-add sheet and bag fit a 390px phone', async ({ page })
   await expectNoHorizontalScroll(page, 'quick-add sheet');
 });
 
+test('the shop starts under the header and shows its first pieces on the first screen', async ({ page }) => {
+  // An iPhone screen inside Instagram's browser, where most ad visitors arrive (6 Dec 2026).
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/shop');
+  await expect(page.locator('.mbc-frame').first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const header = (await page.locator('.site-header').boundingBox())!;
+  const collection = (await page.locator('.mbc').boundingBox())!;
+  expect(Math.abs(collection.y - (header.y + header.height)), 'no band between the header and the collection').toBeLessThanOrEqual(1);
+  const image = (await page.locator('.mbc-frame').first().boundingBox())!;
+  expect(image.y + image.height, 'first piece fully on the first screen').toBeLessThanOrEqual(664);
+});
+
+test('the bag keeps its footer short, leaving room for the pieces and delivery picker', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  await expect(bag.locator('.ll-shop-primary')).toContainText('Choose delivery time');
+  const footer = (await bag.locator('.ll-cart-footer').boundingBox())!;
+  expect(footer.height, 'bag footer height at 390 × 664').toBeLessThanOrEqual(240);
+});
+
 test('Add buttons line up in each row of the shop grid', async ({ page }) => {
   await page.goto('/shop');
   const adds = page.locator('.mbc-piece .mbc-add');

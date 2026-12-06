@@ -32,7 +32,7 @@ test('the WhatsApp button sits on the left in Arabic', async ({ page }) => {
   await page.goto('/delivery');
   const button = page.locator('.wa-float');
   if (!(await button.count())) return notConnected('WhatsApp number');
-  const box = await button.boundingBox();
   const width = page.viewportSize()!.width;
-  expect(box!.x + box!.width / 2).toBeLessThan(width / 2);
+  // The saved Arabic choice is applied after the page loads, so wait for the button to settle.
+  await expect.poll(async () => { const box = await button.boundingBox(); return box!.x + box!.width / 2; }).toBeLessThan(width / 2);
 });

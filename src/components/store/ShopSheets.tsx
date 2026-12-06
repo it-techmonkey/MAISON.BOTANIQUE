@@ -47,7 +47,7 @@ const copy = {
     addBag: 'Add to bag', subtotal: 'Subtotal',
     offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
     included: "What's included", alsoLike: 'You may also like',
-    previewCheckout: 'Preview checkout', secureCheckout: 'Continue to secure checkout',
+    previewCheckout: 'Preview checkout', secureCheckout: 'Continue to secure checkout', chooseTime: 'Choose delivery time',
     reviewTitle: 'Checkout preview', reviewIntro: 'Your selections are saved in this browser for up to 30 days. Checkout is not connected yet; no order or payment will be taken.',
     reviewNotice: 'A real Shopify store, approved product variants, final prices and delivery rules are required before orders can open.',
     backBag: 'Back to bag', remove: 'Remove', quantity: 'Quantity',
@@ -84,7 +84,7 @@ const copy = {
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
     offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
-    previewCheckout: 'معاينة الدفع', secureCheckout: 'متابعة الدفع الآمن',
+    previewCheckout: 'معاينة الدفع', secureCheckout: 'متابعة الدفع الآمن', chooseTime: 'اختر وقت التوصيل',
     reviewTitle: 'معاينة الدفع', reviewIntro: 'اختياراتك محفوظة في هذا المتصفح لمدة تصل إلى ٣٠ يومًا. الدفع غير متصل بعد؛ لن يُنشأ طلب أو تُحصّل دفعة.',
     reviewNotice: 'يلزم متجر Shopify فعلي ومنتجات معتمدة وأسعار نهائية وقواعد توصيل قبل استقبال الطلبات.',
     backBag: 'العودة إلى الحقيبة', remove: 'إزالة', quantity: 'الكمية',
@@ -113,6 +113,11 @@ function CloseIcon() {
 
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M3 12h18m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+}
+
+/** Points down to the delivery picker above the button. */
+function DownIcon() {
+  return <svg className="ll-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 function DialogShell({ children, onClose, label, kind }: { children: ReactNode; onClose: () => void; label: string; kind: 'quickadd' | 'cart' }) {
@@ -210,6 +215,12 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
   const seasonalProblem = nowDubai ? rangeProblem(range, nowDubai) : null;
   const unavailableSeasonal = seasonalProblem === 'range_conflict' || seasonalProblem === 'range_closed';
   const deliveryChosen = Boolean(delivery.date && delivery.slotId && nowDubai && !checkSchedule(delivery, nowDubai, range));
+  // One delivery for the whole order. With pieces already in the bag, a complete choice here is the
+  // order's delivery straight away ("Saved for your order"); otherwise it is saved with the add.
+  const chooseDelivery = (next: Partial<DeliverySchedule>) => {
+    setDelivery(next);
+    if (cart.lines.length && next.date && next.slotId && nowDubai && !checkSchedule(next, nowDubai, range)) void cart.setDelivery(next as DeliverySchedule);
+  };
   const askLink = whatsappLink(whatsappMessage.product(ar, {
     name, size: ar ? chosen.nameAr : chosen.name,
     price: chosen.available ? formatAED(chosen.price, ar) : '',
@@ -271,7 +282,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
           </div>}
         </fieldset>
 
-        <ProductDelivery t={t} value={delivery} onChange={setDelivery} askLink={askLink} range={range} />
+        <ProductDelivery t={t} value={delivery} onChange={chooseDelivery} askLink={askLink} range={range} />
 
         <section className="qa-section" aria-labelledby={`qa-card-title-${product.id}`}>
           <div className="qa-legend"><span id={`qa-card-title-${product.id}`}>{t.yourCard}</span><em>{t.handwritten}</em></div>
@@ -384,8 +395,8 @@ function earliestSlot(now: NonNullable<ReturnType<typeof useDubaiNow>>, range: D
 
 /**
  * Delivery day and time on the product page. The picker is always open: it suggests the earliest
- * window and lets the shopper use it or choose another. The choice is for the whole order and is
- * saved to the cart with the add; it never blocks "Add to bag".
+ * window and lets the shopper use it or choose another. The choice is for the whole order: saved to
+ * the bag at once when it already holds pieces, otherwise with the add. It never blocks "Add to bag".
  */
 function ProductDelivery({ t, value, onChange, askLink, range = null }: { t: Copy; value: Partial<DeliverySchedule>; onChange: (next: Partial<DeliverySchedule>) => void; askLink: string | null; range?: DeliveryRange | null }) {
   const { ar } = useStore();
@@ -528,6 +539,7 @@ function Bag() {
   const range = deliveryRangeFor(lines.map((line) => line.handle));
   // Checkout stays closed until a delivery day and a time window that can still be booked are chosen.
   const blocked = checkSchedule(schedule, now ?? undefined, range);
+  const needsTime = blocked === 'missing_date' || blocked === 'missing_slot';
   const summary = cart.delivery && !blocked ? deliverySummary(cart.delivery, ar) : '';
   // Seasonal orders need a valid schedule even when the shopper switches to WhatsApp.
   const orderLink = lines.length && (!range || !blocked)
@@ -562,8 +574,14 @@ function Bag() {
     const found = checkSchedule(schedule, now ?? undefined, range);
     if (found) {
       trackCheckoutFailed(found, cart.shopifyCart?.id ?? null, subtotal.amount);
-      setProblem(found);
-      document.querySelector<HTMLElement>('.dl-picker')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // "Choose delivery time": open the first day that can still be booked so its times show at once.
+      // The shopper still picks the time; nothing is chosen for them.
+      const firstDay = found === 'missing_date' && now ? bookableDays(1, now, range)[0] : undefined;
+      if (firstDay) {
+        setDraft({ date: firstDay });
+        setProblem('missing_slot');
+      } else setProblem(found);
+      window.setTimeout(() => document.querySelector<HTMLElement>('.dl-picker')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60);
       return;
     }
     setPending(true);
@@ -659,10 +677,11 @@ function Bag() {
               : <>Delivery: <Money amount={DELIVERY_FEES.dubai} ar={ar} whole /> in Dubai · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> other emirates, added at checkout</>}</p>
             {summary && <div><span>{t.deliveryLine}</span><span data-ph-mask>{summary}</span></div>}
           </div>
-          {blocked && blocked !== 'range_conflict' && blocked !== 'range_closed' && <p className="ll-cart-date-alert" role="status">{t[blocked]}</p>}
-          <button className={`ll-shop-primary${blocked ? ' is-blocked' : ''}`} type="button" onClick={handleCheckout}
-            disabled={pending || cart.busy} aria-disabled={blocked ? true : undefined}>
-            <span>{pending ? t.pending : cart.busy ? t.updating : live ? t.secureCheckout : t.previewCheckout}</span><ArrowIcon />
+          {blocked && !needsTime && blocked !== 'range_conflict' && blocked !== 'range_closed' && <p className="ll-cart-date-alert" role="status">{t[blocked]}</p>}
+          {/* Without a delivery time the button says what to do next and leads to the picker. */}
+          <button className={`ll-shop-primary${blocked && !needsTime ? ' is-blocked' : ''}`} type="button" onClick={handleCheckout}
+            disabled={pending || cart.busy} aria-disabled={blocked && !needsTime ? true : undefined}>
+            <span>{pending ? t.pending : cart.busy ? t.updating : needsTime ? t.chooseTime : live ? t.secureCheckout : t.previewCheckout}</span>{needsTime ? <DownIcon /> : <ArrowIcon />}
           </button>
           {(error || cart.error) && <p className="ll-shop-error" role="alert">{error || t.cartError}</p>}
           {orderLink && <a className="wa-inline ll-cart-wa" href={orderLink} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t.orderWhatsapp}</a>}
