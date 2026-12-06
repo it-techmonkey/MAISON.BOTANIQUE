@@ -6,7 +6,7 @@ const piecePrice = (piece: import('@playwright/test').Locator) =>
 
 test('home page shows the approved hero headline and the collection @live', async ({ page }) => {
   await page.goto('/');
-  // The sale headline replaces the brand line from 1 to 6 December 2026.
+  // The sale headline replaces the brand line from 1 to 31 December 2026.
   await expect(page.getByRole('heading', { name: /Beautiful flowers\.\s*Thoughtfully delivered\.|Year End Sale/ }).first()).toBeVisible();
   await expect(page.locator('#shop .mbc-piece').first()).toBeVisible();
 });
