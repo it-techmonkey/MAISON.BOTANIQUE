@@ -69,3 +69,28 @@ test('florist hours are judged in Dubai time', () => {
   assert.equal(isWhatsappOpen(new Date('2026-10-21T16:59:00Z')), true); // 20:59
   assert.equal(isWhatsappOpen(new Date('2026-10-21T17:00:00Z')), false); // 21:00
 });
+
+test('product-page order message lists the piece as chosen, with price, card, delivery and link', () => {
+  const text = whatsappMessage.order(false, {
+    name: 'Eloise — Pink & White Rose Bouquet', size: 'Grand', price: 'AED 470', note: 'Happy birthday, Mum', signed: 'Signed: Sam',
+    delivery: 'Thu 22 Oct · 9am – 12pm', url: 'https://x/shop/eloise',
+  });
+  assert.equal(text, [
+    "Hello Maison Botanique, I'd like to order:",
+    '• 1 × Eloise — Pink & White Rose Bouquet (Grand, AED 470) · “Happy birthday, Mum” · Signed: Sam',
+    '',
+    'Delivery: Thu 22 Oct · 9am – 12pm',
+    'https://x/shop/eloise',
+  ].join('\n'));
+});
+
+test('product-page order message leaves out what was not chosen, and a signature without a note', () => {
+  const text = whatsappMessage.order(false, { name: 'Hazel', size: 'Signature', price: 'AED 239', signed: 'Signed: Sam', custom: 'A', url: 'https://x/shop/hazel' });
+  assert.equal(text, "Hello Maison Botanique, I'd like to order:\n• 1 × Hazel (Signature, AED 239) · A\nhttps://x/shop/hazel");
+});
+
+test('Arabic product-page order message uses the Arabic greeting and delivery label', () => {
+  const text = whatsappMessage.order(true, { name: 'إيلويز', size: 'غراند', price: '٤٧٠ د.إ.', delivery: 'الخميس · ٩ص – ١٢م', url: 'https://x/shop/eloise' });
+  assert.match(text, /^مرحباً ميزون بوتانيك، أود طلب:\n• 1 × إيلويز \(غراند، ٤٧٠ د\.إ\.\)\n\nالتوصيل: /);
+  assert.match(text, /https:\/\/x\/shop\/eloise$/);
+});

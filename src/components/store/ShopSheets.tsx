@@ -43,7 +43,7 @@ const copy = {
     date_passed: 'That delivery day has passed. Please choose another.', slot_passed: 'That delivery time has passed. Please choose another.',
     day_closed: "We aren't delivering on that day. Please choose another.",
     deliveryLine: 'Arrives', askAbout: 'Ask about this gift on WhatsApp', askUs: 'Ask us',
-    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead',
+    helpOrder: 'Questions? Chat with us on WhatsApp', orderWhatsapp: 'Order on WhatsApp instead', orderOnWhatsapp: 'Order on WhatsApp', orderOnWhatsappHint: 'Your size, card message and delivery time are sent in the chat.',
     addBag: 'Add to bag', subtotal: 'Subtotal',
     offerLine: 'Welcome offer: AED 10 off your first order with your code at checkout.',
     included: "What's included", alsoLike: 'You may also like',
@@ -80,7 +80,7 @@ const copy = {
     date_passed: 'انقضى يوم التوصيل هذا. يرجى اختيار يوم آخر.', slot_passed: 'انقضى موعد التوصيل هذا. يرجى اختيار موعد آخر.',
     day_closed: 'لا نوصّل في هذا اليوم. يرجى اختيار يوم آخر.',
     deliveryLine: 'موعد الوصول', askAbout: 'استفسر عن هذه الهدية عبر واتساب', askUs: 'اسألنا',
-    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك',
+    helpOrder: 'لديك سؤال؟ تحدّث معنا عبر واتساب', orderWhatsapp: 'اطلب عبر واتساب بدلاً من ذلك', orderOnWhatsapp: 'اطلب عبر واتساب', orderOnWhatsappHint: 'يصل اختيارك للحجم ورسالة البطاقة ووقت التوصيل في المحادثة.',
     addBag: 'أضف إلى الحقيبة', subtotal: 'المجموع الفرعي',
     offerLine: 'عرض الترحيب: خصم ١٠ دراهم على طلبك الأول برمزك عند الدفع.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
@@ -236,6 +236,23 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
     url: `${SITE_URL}/shop/${product.id}`,
   }));
 
+  // "Order on WhatsApp" on the product page and in the quick-add sheet: this piece, as chosen above, in one message. Offered only when
+  // "Add to bag" would be (the size is in stock, a required letter or age is filled in, the dates work).
+  const orderOnWhatsapp = chosen.available && !customMissing && !unavailableSeasonal;
+  const orderLink = orderOnWhatsapp ? whatsappLink(whatsappMessage.order(ar, {
+    name, size: ar ? chosen.nameAr : chosen.name, price: formatAED(chosen.price, ar),
+    custom: custom.trim(), note: note.trim(),
+    signed: anonymous ? t.anonymousLine : signedAs.trim() ? `${t.signedLine}: ${signedAs.trim()}` : '',
+    delivery: deliveryChosen ? `${formatDeliveryDate(delivery.date!, ar)} · ${windowLabel(delivery.slotId!, ar)}` : '',
+    url: `${SITE_URL}/shop/${product.id}`,
+  })) : null;
+  const reportWhatsAppOrder = () => trackWhatsAppOrderClicked([{
+    key: product.id, handle: product.id, product, size: chosen, name: product.name, nameAr: product.nameAr,
+    sizeName: chosen.name, sizeNameAr: chosen.nameAr, category: product.category, categoryAr: product.categoryAr,
+    image: product.imageSmall, note: note.trim(), signedAs: signedAs.trim(), anonymous, custom: custom.trim(),
+    quantity: 1, unitPrice: { amount: chosen.price, currencyCode: product.currencyCode },
+  }], chosen.price, product.currencyCode, null, deliveryChosen ? delivery as DeliverySchedule : null, compact ? 'product_page' : 'quick_add');
+
   const chooseSize = (id: string) => {
     setSizeId(id);
     const size = product.sizes.find((item) => item.id === id);
@@ -302,6 +319,11 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
             <button type="button" role="switch" aria-checked={anonymous} className="qa-switch" onClick={() => setAnonymous(!anonymous)}><i />{t.secret}</button>
           </div>
         </section>
+
+        {orderLink && <div className="qa-wa-order">
+          <a href={orderLink} data-wa-intent="order" onClick={reportWhatsAppOrder} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t.orderOnWhatsapp}</span></a>
+          <small>{t.orderOnWhatsappHint}</small>
+        </div>}
 
         <ul className="qa-promises" aria-label={ar ? 'وعودنا' : 'Our promises'}>
           {PROMISES.map((item) => <li key={item.text.en}>{item.icon}<span>{ar ? item.text.ar : item.text.en}</span></li>)}
