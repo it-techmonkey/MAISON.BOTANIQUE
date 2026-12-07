@@ -39,7 +39,7 @@ test('Meta events wait for consent, then load the pixel once and send in order',
     ['init', '123456789'],
     ['track', 'PageView', {}],
     ['track', 'AddToCart', addToCart],
-    ['track', 'InitiateCheckout', checkout],
+    ['trackCustom', 'ProceedToCheckout', checkout],
   ]);
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].src, 'https://connect.facebook.net/en_US/fbevents.js');
