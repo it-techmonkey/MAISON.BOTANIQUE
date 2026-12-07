@@ -4,7 +4,7 @@
 
 import { isIP } from 'node:net';
 
-const EVENTS = new Set(['PageView', 'ViewContent', 'AddToCart', 'InitiateCheckout', 'Lead', 'Contact']);
+const EVENTS = new Set(['PageView', 'ViewContent', 'AddToCart', 'ProceedToCheckout', 'Lead', 'Contact']);
 const MAX_AGE_SECONDS = 3600;
 
 type Input = Record<string, unknown>;

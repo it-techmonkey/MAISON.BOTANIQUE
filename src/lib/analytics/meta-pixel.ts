@@ -1,6 +1,8 @@
 // Meta Pixel for the storefront. Purchase is not sent from here: Shopify's
 // Facebook & Instagram channel reports it from checkout, and sending both
-// would count every order twice.
+// would count every order twice. The same goes for InitiateCheckout, which
+// Shopify's checkout reports with its own event ID: the storefront sends the
+// button press as a custom event, ProceedToCheckout, instead.
 //
 // Every event is sent twice with one event ID: by the browser pixel, and to
 // /api/meta-events, which forwards it through the Conversions API. Meta keeps
@@ -11,6 +13,8 @@ const FBCLID_KEY = 'mb_fbclid';
 const FBCLID_AT_KEY = 'mb_fbclid_at';
 const MAX_PENDING = 20;
 const SERVER_PATH = '/api/meta-events';
+/** Not Meta standard events: the pixel needs `trackCustom` for these. */
+const CUSTOM_EVENTS = new Set(['ProceedToCheckout']);
 /** On a first visit the pixel needs a moment to set its `_fbp` browser ID cookie. */
 const FBP_RETRY_MS = 250;
 const FBP_RETRIES = 8;
@@ -56,7 +60,7 @@ function sendToServer(item: MetaEvent, retries: number) {
     setTimeout(() => sendToServer(item, retries - 1), FBP_RETRY_MS);
     return;
   }
-  // keepalive: checkout leaves the page right after InitiateCheckout.
+  // keepalive: checkout leaves the page right after ProceedToCheckout.
   void fetch(SERVER_PATH, {
     method: 'POST',
     keepalive: true,
@@ -88,7 +92,7 @@ function send(item: MetaEvent) {
     browser.fbq!('init', PIXEL_ID);
     initialized = true;
   }
-  browser.fbq!('track', event, params ?? {}, { eventID: id });
+  browser.fbq!(CUSTOM_EVENTS.has(event) ? 'trackCustom' : 'track', event, params ?? {}, { eventID: id });
   // The two load-time events can wait for the cookie; the others follow a tap
   // and may be followed by leaving the page.
   sendToServer(item, event === 'PageView' || event === 'ViewContent' ? FBP_RETRIES : 0);
@@ -179,8 +183,9 @@ export function metaWhatsAppChat(where: string) {
   metaTrack('Contact', { content_name: `WhatsApp ${where}`.slice(0, 100) });
 }
 
+/** "Continue to secure checkout" tapped. A custom event: Shopify's checkout sends the real InitiateCheckout. */
 export function metaCheckout(lines: Array<{ quantity: number; size: { variantId: string | null } | null }>, subtotal: number, currency: string) {
-  metaTrack('InitiateCheckout', {
+  metaTrack('ProceedToCheckout', {
     content_ids: lines.flatMap((line) => line.size?.variantId ? [metaContentId(line.size.variantId)] : []),
     content_type: 'product',
     num_items: lines.reduce((total, line) => total + line.quantity, 0),
