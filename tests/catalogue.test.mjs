@@ -48,6 +48,16 @@ test('every product and size has a positive price; the card price is the lowest 
   none(problems((p) => (p.price === Math.min(...p.sizes.map((s) => s.price)) ? '' : `card price ${p.price}`)), 'card price is not the lowest size');
 });
 
+test('every selling and struck price ends in 9, or in 5 where it already did (owner, 7 Dec 2026)', () => {
+  const ends = (n) => n % 10 === 9 || n % 10 === 5;
+  none(problems((p) => p.sizes.filter((s) => !ends(s.price)).map((s) => `${s.name} ${s.price}`).join(', ')), 'selling prices not ending in 9 or 5');
+  none(problems((p) => p.sizes.filter((s) => s.compareAtPrice != null && !ends(s.compareAtPrice)).map((s) => `${s.name} struck ${s.compareAtPrice}`).join(', ')), 'struck prices not ending in 9 or 5');
+  const { products: seasonal } = JSON.parse(readFileSync(new URL('src/data/seasonal-products.json', root), 'utf8'));
+  const odd = seasonal.filter((p) => p.id.startsWith('marigold') || ['brass-lota-posy', 'flower-rangoli-tray'].includes(p.id))
+    .flatMap((p) => p.sizes.filter((s) => !ends(s.price) || !ends(s.compareAtPrice)).map((s) => `${s.sku} ${s.price}/${s.compareAtPrice}`));
+  assert.deepEqual(odd, [], 'marigold prices not ending in 9');
+});
+
 test('every struck price is above the selling price and shows an off tag', () => {
   none(problems((p) => p.sizes
     .filter((s) => s.compareAtPrice != null && !(s.compareAtPrice > s.price))

@@ -1,60 +1,38 @@
-// Seasonal buying-flow regression: no delivery before a pre-order or after its season closes.
-import { test, expect, openProduct, useEarliestDelivery, addToBag, openBag } from './fixtures';
+// Seasonal pieces: once a season's delivery window has ended the pieces are hidden, not left on the shop as unorderable.
+// Halloween ended 1 Nov and the Alam flag boxes 6 Dec 2026 (owner: hide them, 7 Dec 2026). The marigold pieces stay as ordinary products.
+import { test, expect } from './fixtures';
 
-const atDubaiNoon = (date: string) => new Date(`${date}T08:00:00Z`);
-async function openClosedSeasonal(page: import('@playwright/test').Page, handle: string) {
-  const response = await page.goto(`/shop/${handle}`);
-  expect(response?.status()).toBe(200);
-  await expect(page.locator('.purchase h1')).toBeVisible();
-}
+const ENDED = ['pumpkin-and-pralines', 'the-pumpkin-basket', 'jack-o-bloom', 'the-midnight-pumpkin', 'alam-heart-uae-flag-roses', 'alam-round-uae-flag-roses'];
 
-test('the pumpkin delivery picker runs to Sunday 1 November', async ({ page }) => {
-  await page.clock.install({ time: atDubaiNoon('2026-10-30') });
-  await openProduct(page, 'pumpkin-and-pralines');
-  await expect(page.locator('.dl-picker-product')).toContainText('Sun 1 Nov');
+test('seasonal pieces whose season has ended are not on the shop, and their addresses go to the shop', async ({ page, request }) => {
+  await page.goto('/shop');
+  await expect(page.locator('.mbc-piece').first()).toBeVisible();
+  for (const handle of ENDED) await expect(page.locator(`a[href="/shop/${handle}"]`)).toHaveCount(0);
+  await expect(page.locator('#shop')).not.toContainText(/Pumpkin|Jack-o|Alam/);
+  for (const handle of ENDED) {
+    for (const path of [`/shop/${handle}`, `/products/${handle}`]) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), path).toBeGreaterThanOrEqual(300);
+      expect(response.status(), path).toBeLessThan(400);
+      expect(response.headers().location, path).toMatch(/\/shop$/);
+    }
+  }
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const handle of ENDED) expect(sitemap).not.toContain(handle);
 });
 
-test('Halloween closes after 1 November', async ({ page }) => {
-  await page.clock.install({ time: atDubaiNoon('2026-11-02') });
+test('the home page has no Halloween or Flag Day band, and Flag Day goes to the sale page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.sea-hw')).toHaveCount(0);
-  await openClosedSeasonal(page, 'pumpkin-and-pralines');
-  await expect(page.locator('.dl-picker-product [role="alert"]')).toContainText('has ended');
-  await expect(page.locator('.qa-add')).toBeDisabled();
+  await expect(page.locator('.offer-bar')).not.toContainText(/Flag Day/);
+  await expect(page.locator('.site-header .nav-flag')).toHaveCount(0);
+  await page.goto('/flag-day');
+  await expect(page).toHaveURL(/\/year-end-sale$/);
 });
 
-test('ordering closes when the last delivery window can no longer be booked', async ({ page }) => {
-  await page.clock.install({ time: new Date('2026-11-01T16:01:00Z') });
-  await openClosedSeasonal(page, 'pumpkin-and-pralines');
-  await expect(page.locator('.dl-picker-product [role="alert"]')).toContainText('has ended');
-  await expect(page.locator('.qa-add')).toBeDisabled();
-});
-
-test('a saved early date cannot be sent through the seasonal WhatsApp order link', async ({ page }) => {
-  await page.clock.install({ time: atDubaiNoon('2026-10-25') });
-  await openProduct(page);
-  await useEarliestDelivery(page);
-  await addToBag(page);
-  await openProduct(page, 'alam-round-uae-flag-roses');
-  await addToBag(page);
-  const bag = await openBag(page);
-  await expect(bag.locator('.dl-picker .ll-cart-date-alert')).toContainText('choose another');
-  await expect(bag.locator('.ll-cart-totals')).not.toContainText('Arrives');
-  await expect(bag.getByRole('link', { name: 'Order on WhatsApp instead' })).toHaveCount(0);
-  await bag.locator('.dl-picker .qa-day').first().click();
-  // The time saved with the early date is kept for the new day, so a window is usually already chosen.
-  const timeWindow = bag.locator('.dl-picker .dl-window input:enabled').first();
-  await expect(async () => {
-    if (!(await timeWindow.isChecked())) await timeWindow.check({ timeout: 2_000 });
-    expect(await timeWindow.isChecked()).toBe(true);
-  }).toPass();
-  await expect(bag).toContainText(/Arrives\s*\w{3} \d{1,2} \w{3}/);
-  const whatsapp = bag.getByRole('link', { name: 'Order on WhatsApp instead' });
-  // Local builds may omit WhatsApp; a connected site must restore the link with the valid date.
-  if (await page.locator('a[href^="https://wa.me/"]').count()) {
-    await expect(whatsapp).toBeVisible();
-    await expect(whatsapp).toHaveAttribute('href', /Delivery%3A/);
-  }
+test('the marigold pieces stay on the shop', async ({ page }) => {
+  await page.goto('/shop/marigold-haat-bouquet');
+  await expect(page.locator('.purchase h1')).toContainText('Marigold Haat Bouquet');
 });
 
 test('Diwali is gone: its pages and the toran redirect to the shop, and it is not an occasion', async ({ page }) => {
