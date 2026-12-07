@@ -661,3 +661,10 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
   .addon-gallery { position: sticky; top: calc(var(--chrome) + 20px); }
   .addon-gallery__main { width: min(100%, 520px, calc(100svh - var(--chrome) - 150px)); min-width: 320px; }
 }
+
+/* Free delivery in Dubai: the line by the product price, in the quick-add sheet, and in the bag's totals. */
+.free-delivery-note { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.free-delivery-note svg { flex: none; width: 20px; height: 20px; color: var(--mb-wine); }
+.free-delivery-note strong { color: var(--mb-wine); font-weight: 600; }
+.qa-free-delivery { margin: 0 0 4px; padding: 11px 14px; background: rgba(103, 60, 67, .06); }
+.ll-cart-totals > .ll-cart-fee-note strong { color: var(--mb-wine); font: inherit; font-weight: 600; }

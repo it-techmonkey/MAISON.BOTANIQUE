@@ -19,8 +19,18 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.maison
  */
 export const OFFER_CODE = 'MAISONGIFT';
 
-/** Delivery fees in AED, shown in the bag. Shopify shipping rates must match; change both together. */
-export const DELIVERY_FEES = { dubai: 35, otherEmirates: 65 } as const;
+/** Delivery fees in AED, shown in the bag. Shopify shipping rates must match; change both together. Free in Dubai, AED 35 elsewhere (owner, 7 Dec 2026). */
+export const DELIVERY_FEES = { dubai: 0, otherEmirates: 35 } as const;
+
+/** How free delivery is worded on the site. Every message about delivery fees uses these, so they stay in step with DELIVERY_FEES. */
+export const FREE_DELIVERY = {
+  /** Short: ribbon, hero, product page. */
+  headline: { en: 'Free delivery in Dubai', ar: 'توصيل مجاني في دبي' },
+  /** With the other emirates, for places that have room. */
+  withOthers: { en: 'Free delivery in Dubai · AED 35 to the other emirates', ar: 'توصيل مجاني في دبي · ٣٥ درهماً لبقية الإمارات' },
+  /** Full sentence for the delivery page, the FAQ and the footer. */
+  sentence: { en: 'Delivery is free in Dubai and AED 35 elsewhere in the UAE.', ar: 'التوصيل مجاني في دبي و٣٥ درهماً في بقية الإمارات.' },
+} as const;
 const PUBLIC_PHONE = '+971545578803';
 
 /** The seven emirates served. Same-day delivery is offered in every emirate (owner decision, 29 Oct 2026). */
