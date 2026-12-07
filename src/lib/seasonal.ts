@@ -70,6 +70,11 @@ function previewProduct(item: typeof data.products[number], index: number): Prod
   };
 }
 
+/** Drops the seasonal pieces whose delivery window has ended, so they are no longer shown or sold (owner, 7 Dec 2026). */
+export function withoutEndedSeasonal(products: Product[], dubaiDate: string): Product[] {
+  return products.filter((product) => !seasonalExpired(product.id, dubaiDate));
+}
+
 /** Adds the seasonal records Shopify did not return, on preview builds only. */
 export function withSeasonalPreview(products: Product[]): Product[] {
   if (!previewFallbackAllowed) return products;

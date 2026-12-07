@@ -16,6 +16,8 @@ const productDestination = (handle: string) => (retiredProducts.has(handle) ? RE
 const allRenames = [...renamedProducts, ...interimRenames];
 // Diwali 2026 was taken down on 1 Dec 2026: its pages and the toran pieces now go to the shop.
 const takenDownDiwali = ['marigold-toran', 'the-doorstep-set', 'the-marigold-welcome', 'the-marigold-and-mithai-trunk', 'the-hosts-trunk', 'thoranam-door-arch', 'entrance-pair'];
+// Seasonal pieces whose delivery window has ended (Halloween to 1 Nov, Alam flag boxes to 6 Dec 2026) are hidden: their addresses go to the shop.
+const endedSeasonal = ['pumpkin-and-pralines', 'the-pumpkin-basket', 'jack-o-bloom', 'the-midnight-pumpkin', 'alam-heart-uae-flag-roses', 'alam-round-uae-flag-roses'];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -59,6 +61,8 @@ const nextConfig: NextConfig = {
       { source: '/conscious-curations/diwali', destination: '/conscious-curations', permanent: true },
       ...takenDownDiwali.map((handle) => ({ source: `/shop/${handle}`, destination: '/shop', permanent: true })),
       ...takenDownDiwali.map((handle) => ({ source: `/products/${handle}`, destination: '/shop', permanent: true })),
+      ...endedSeasonal.map((handle) => ({ source: `/shop/${handle}`, destination: '/shop', permanent: true })),
+      ...endedSeasonal.map((handle) => ({ source: `/products/${handle}`, destination: '/shop', permanent: true })),
       { source: '/jvc', destination: '/?offer=open', permanent: true },
       ...allRenames.map(({ oldHandle, handle }) => ({ source: `/products/${oldHandle}`, destination: productDestination(handle), permanent: true })),
       ...[...retiredProducts].map((handle) => ({ source: `/products/${handle}`, destination: RETIRED_DESTINATION, permanent: true })),

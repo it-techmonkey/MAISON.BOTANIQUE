@@ -30,9 +30,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 231.0,
+          "add": 230.0,
           "sku": "MB-RB-065-GRD",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1169.0
         },
         {
@@ -41,9 +41,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 701.0,
+          "add": 700.0,
           "sku": "MB-RB-065-LUX",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2269.0
         }
       ],
@@ -102,9 +102,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 231.0,
+          "add": 230.0,
           "sku": "MB-RB-049-GRD",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1349.0
         },
         {
@@ -113,9 +113,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 701.0,
+          "add": 700.0,
           "sku": "MB-RB-049-LUX",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2629.0
         }
       ],
@@ -152,7 +152,7 @@
       "name": "Beau — Red Roses in Glass with Plush Bear",
       "nameAr": "بو — ورد أحمر في زجاج مع دبدوب",
       "room": "gifts",
-      "price": 440.0,
+      "price": 439.0,
       "sizes": [
         {
           "id": "signature",
@@ -162,7 +162,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-TC-001-SIG",
-          "price": 440.0,
+          "price": 439.0,
           "compareAtPrice": 1069.0
         },
         {
@@ -171,7 +171,7 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 389.0,
+          "add": 390.0,
           "sku": "MB-TC-001-GRD",
           "price": 829.0,
           "compareAtPrice": 2019.0
@@ -182,7 +182,7 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 789.0,
+          "add": 790.0,
           "sku": "MB-TC-001-LUX",
           "price": 1229.0,
           "compareAtPrice": 2999.0
@@ -246,9 +246,9 @@
           "nameAr": "101 roses",
           "detail": "101 roses",
           "detailAr": "101 roses",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1259.0,
-          "add": 231.0
+          "add": 230.0
         },
         {
           "id": "mb-rb-047-201",
@@ -257,9 +257,9 @@
           "nameAr": "201 roses",
           "detail": "201 roses",
           "detailAr": "201 roses",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2419.0,
-          "add": 701.0
+          "add": 700.0
         },
         {
           "id": "mb-rb-047-301",
@@ -268,9 +268,9 @@
           "nameAr": "301 roses",
           "detail": "301 roses",
           "detailAr": "301 roses",
-          "price": 1440.0,
+          "price": 1439.0,
           "compareAtPrice": 3609.0,
-          "add": 1171.0
+          "add": 1170.0
         },
         {
           "id": "mb-rb-047-401",
@@ -279,9 +279,9 @@
           "nameAr": "401 roses",
           "detail": "401 roses",
           "detailAr": "401 roses",
-          "price": 1910.0,
+          "price": 1909.0,
           "compareAtPrice": 4769.0,
-          "add": 1641.0
+          "add": 1640.0
         },
         {
           "id": "mb-rb-047-501",
@@ -290,9 +290,9 @@
           "nameAr": "501 roses",
           "detail": "501 roses",
           "detailAr": "501 roses",
-          "price": 2380.0,
+          "price": 2379.0,
           "compareAtPrice": 5959.0,
-          "add": 2111.0
+          "add": 2110.0
         }
       ],
       "line": "51 blush roses, soft pink wrap",
@@ -345,10 +345,10 @@
           "nameAr": "غراند",
           "detail": "200 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-RB-034-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 3399.0
+          "price": 1389.0,
+          "compareAtPrice": 3389.0
         },
         {
           "id": "luxe",
@@ -356,10 +356,10 @@
           "nameAr": "لوكس",
           "detail": "300 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-RB-034-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 5099.0
+          "price": 2089.0,
+          "compareAtPrice": 5089.0
         }
       ],
       "line": "100 white roses, tied with ribbon",
@@ -416,10 +416,10 @@
           "nameAr": "غراند",
           "detail": "200 roses (red and white)",
           "detailAr": "200 وردة",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-RB-025-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2789.0
+          "price": 1389.0,
+          "compareAtPrice": 2779.0
         },
         {
           "id": "luxe",
@@ -427,10 +427,10 @@
           "nameAr": "لوكس",
           "detail": "300 roses (red and white)",
           "detailAr": "300 وردة",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-RB-025-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 4189.0
+          "price": 2089.0,
+          "compareAtPrice": 4179.0
         }
       ],
       "line": "100 roses (red and white), black paper packing",
@@ -487,9 +487,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 231.0,
+          "add": 230.0,
           "sku": "MB-RB-051-GRD",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1319.0
         },
         {
@@ -498,9 +498,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 701.0,
+          "add": 700.0,
           "sku": "MB-RB-051-LUX",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2559.0
         }
       ],
@@ -557,9 +557,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 231.0,
+          "add": 230.0,
           "sku": "MB-RB-052-GRD",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1119.0
         },
         {
@@ -568,9 +568,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 701.0,
+          "add": 700.0,
           "sku": "MB-RB-052-LUX",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2169.0
         }
       ],
@@ -625,9 +625,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 356.0,
+          "add": 354.0,
           "sku": "MB-FT-008-GRD",
-          "price": 761.0,
+          "price": 759.0,
           "compareAtPrice": 1899.0
         },
         {
@@ -636,10 +636,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 731.0,
+          "add": 734.0,
           "sku": "MB-FT-008-LUX",
-          "price": 1136.0,
-          "compareAtPrice": 2839.0
+          "price": 1139.0,
+          "compareAtPrice": 2849.0
         }
       ],
       "line": "15 Red roses, 24 pieces of Ferrero Rocher chocolates",
@@ -747,10 +747,10 @@
           "nameAr": "غراند",
           "detail": "40 pink lilies",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-VA-006-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 3399.0
+          "price": 1389.0,
+          "compareAtPrice": 3389.0
         },
         {
           "id": "luxe",
@@ -758,10 +758,10 @@
           "nameAr": "لوكس",
           "detail": "60 pink lilies",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-VA-006-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 5099.0
+          "price": 2089.0,
+          "compareAtPrice": 5089.0
         }
       ],
       "line": "20 pink lilies, glass vase",
@@ -829,10 +829,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 829.0,
+          "add": 824.0,
           "sku": "MB-BX-001-LUX",
-          "price": 1284.0,
-          "compareAtPrice": 3059.0
+          "price": 1279.0,
+          "compareAtPrice": 3049.0
         }
       ],
       "line": "5 Stems of White Lilies, basket arrangement",
@@ -895,9 +895,9 @@
           "nameAr": "غراند",
           "detail": "80 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-RB-001-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1369.0
         },
         {
@@ -906,9 +906,9 @@
           "nameAr": "لوكس",
           "detail": "120 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-RB-001-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2049.0
         }
       ],
@@ -977,9 +977,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 349.0,
+          "add": 350.0,
           "sku": "MB-RB-002-LUX",
-          "price": 558.0,
+          "price": 559.0,
           "compareAtPrice": 1119.0
         }
       ],
@@ -1044,10 +1044,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-RB-003-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 3099.0
+          "price": 1389.0,
+          "compareAtPrice": 3089.0
         },
         {
           "id": "luxe",
@@ -1055,10 +1055,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-RB-003-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 4649.0
+          "price": 2089.0,
+          "compareAtPrice": 4639.0
         }
       ],
       "line": "A Bouquet of 100 red roses in black wrapping tied with a black ribbon",
@@ -1111,9 +1111,9 @@
           "nameAr": "غراند",
           "detail": "80 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-RB-004-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1679.0
         },
         {
@@ -1122,9 +1122,9 @@
           "nameAr": "لوكس",
           "detail": "120 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-RB-004-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2519.0
         }
       ],
@@ -1181,10 +1181,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 854.0,
+          "add": 850.0,
           "sku": "MB-RB-005-GRD",
-          "price": 1783.0,
-          "compareAtPrice": 3019.0
+          "price": 1779.0,
+          "compareAtPrice": 3009.0
         },
         {
           "id": "luxe",
@@ -1192,10 +1192,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1753.0,
+          "add": 1750.0,
           "sku": "MB-RB-005-LUX",
-          "price": 2682.0,
-          "compareAtPrice": 4549.0
+          "price": 2679.0,
+          "compareAtPrice": 4539.0
         }
       ],
       "line": "A 100-pink rose bouquet wrapped in black paper and tied with a white r",
@@ -1260,10 +1260,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 829.0,
+          "add": 824.0,
           "sku": "MB-RB-006-LUX",
-          "price": 1284.0,
-          "compareAtPrice": 2179.0
+          "price": 1279.0,
+          "compareAtPrice": 2169.0
         }
       ],
       "line": "15 pink roses, pink wrapping paper with a pink ribbon",
@@ -1324,10 +1324,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-RB-008-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1439.0
+          "price": 659.0,
+          "compareAtPrice": 1429.0
         },
         {
           "id": "luxe",
@@ -1400,10 +1400,10 @@
           "nameAr": "غراند",
           "detail": "40 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-RB-009-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1159.0
+          "price": 569.0,
+          "compareAtPrice": 1169.0
         },
         {
           "id": "luxe",
@@ -1411,9 +1411,9 @@
           "nameAr": "لوكس",
           "detail": "60 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-RB-009-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1719.0
         }
       ],
@@ -1474,9 +1474,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 252.0,
+          "add": 254.0,
           "sku": "MB-RB-010-GRD",
-          "price": 547.0,
+          "price": 549.0,
           "compareAtPrice": 1159.0
         },
         {
@@ -1485,10 +1485,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 517.0,
+          "add": 514.0,
           "sku": "MB-RB-010-LUX",
-          "price": 812.0,
-          "compareAtPrice": 1729.0
+          "price": 809.0,
+          "compareAtPrice": 1719.0
         }
       ],
       "line": "12 Red Roses, paper packing",
@@ -1529,7 +1529,7 @@
       "name": "Seraphine — Pastel Rose Bouquet",
       "nameAr": "سيرافين — باقة ورد بألوان الباستيل",
       "room": "roses",
-      "price": 330.0,
+      "price": 329.0,
       "sizes": [
         {
           "id": "signature",
@@ -1539,7 +1539,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-RB-012-SIG",
-          "price": 330.0,
+          "price": 329.0,
           "compareAtPrice": 749.0
         },
         {
@@ -1548,7 +1548,7 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 285.0,
+          "add": 286.0,
           "sku": "MB-RB-012-GRD",
           "price": 615.0,
           "compareAtPrice": 1399.0
@@ -1559,7 +1559,7 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 585.0,
+          "add": 586.0,
           "sku": "MB-RB-012-LUX",
           "price": 915.0,
           "compareAtPrice": 2079.0
@@ -1637,10 +1637,10 @@
           "nameAr": "لوكس",
           "detail": "60 pink & red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 439.0,
+          "add": 434.0,
           "sku": "MB-RB-013-LUX",
-          "price": 694.0,
-          "compareAtPrice": 1689.0
+          "price": 689.0,
+          "compareAtPrice": 1679.0
         }
       ],
       "line": "20 pink & red roses, premium black wrapping paper",
@@ -1698,10 +1698,10 @@
           "nameAr": "غراند",
           "detail": "50 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-RB-014-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1329.0
+          "price": 609.0,
+          "compareAtPrice": 1319.0
         },
         {
           "id": "luxe",
@@ -1709,10 +1709,10 @@
           "nameAr": "لوكس",
           "detail": "75 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-RB-014-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1979.0
+          "price": 909.0,
+          "compareAtPrice": 1969.0
         }
       ],
       "line": "25 red roses, paper packing with ribbon",
@@ -1769,10 +1769,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-RB-015-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1159.0
+          "price": 609.0,
+          "compareAtPrice": 1149.0
         },
         {
           "id": "luxe",
@@ -1780,10 +1780,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-RB-015-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1719.0
+          "price": 909.0,
+          "compareAtPrice": 1709.0
         }
       ],
       "line": "20 Pink & White Roses, nice wrapping",
@@ -1844,10 +1844,10 @@
           "nameAr": "غراند",
           "detail": "50 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-RB-016-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1259.0
+          "price": 569.0,
+          "compareAtPrice": 1269.0
         },
         {
           "id": "luxe",
@@ -1855,9 +1855,9 @@
           "nameAr": "لوكس",
           "detail": "75 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-RB-016-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1869.0
         }
       ],
@@ -1929,10 +1929,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 439.0,
+          "add": 434.0,
           "sku": "MB-RB-017-LUX",
-          "price": 694.0,
-          "compareAtPrice": 1649.0
+          "price": 689.0,
+          "compareAtPrice": 1639.0
         }
       ],
       "line": "10 Red Roses, red paper packing with black ribbon",
@@ -1994,10 +1994,10 @@
           "nameAr": "غراند",
           "detail": "80 pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-RB-018-GRD",
-          "price": 906.0,
-          "compareAtPrice": 1779.0
+          "price": 909.0,
+          "compareAtPrice": 1789.0
         },
         {
           "id": "luxe",
@@ -2066,9 +2066,9 @@
           "nameAr": "غراند",
           "detail": "48 red & pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 322.0,
+          "add": 320.0,
           "sku": "MB-RB-019-GRD",
-          "price": 691.0,
+          "price": 689.0,
           "compareAtPrice": 1499.0
         },
         {
@@ -2077,9 +2077,9 @@
           "nameAr": "لوكس",
           "detail": "72 red & pink roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 661.0,
+          "add": 660.0,
           "sku": "MB-RB-019-LUX",
-          "price": 1030.0,
+          "price": 1029.0,
           "compareAtPrice": 2239.0
         }
       ],
@@ -2150,10 +2150,10 @@
           "nameAr": "لوكس",
           "detail": "60 purple & pink roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 439.0,
+          "add": 434.0,
           "sku": "MB-RB-020-LUX",
-          "price": 694.0,
-          "compareAtPrice": 1239.0
+          "price": 689.0,
+          "compareAtPrice": 1229.0
         }
       ],
       "line": "20 purple & pink roses, premium white wrapping paper",
@@ -2191,7 +2191,7 @@
       "name": "Rosette — 40 Pink Rose Bouquet",
       "nameAr": "روزيت — باقة من 40 وردة وردية",
       "room": "roses",
-      "price": 330.0,
+      "price": 329.0,
       "sizes": [
         {
           "id": "signature",
@@ -2201,7 +2201,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-RB-060-SIG",
-          "price": 330.0,
+          "price": 329.0,
           "compareAtPrice": 649.0
         },
         {
@@ -2210,7 +2210,7 @@
           "nameAr": "غراند",
           "detail": "80 pink roses",
           "detailAr": "ضعف الزهور",
-          "add": 285.0,
+          "add": 286.0,
           "sku": "MB-RB-060-GRD",
           "price": 615.0,
           "compareAtPrice": 1209.0
@@ -2221,7 +2221,7 @@
           "nameAr": "لوكس",
           "detail": "120 pink roses",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 585.0,
+          "add": 586.0,
           "sku": "MB-RB-060-LUX",
           "price": 915.0,
           "compareAtPrice": 1789.0
@@ -2282,9 +2282,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 356.0,
+          "add": 354.0,
           "sku": "MB-RB-022-GRD",
-          "price": 761.0,
+          "price": 759.0,
           "compareAtPrice": 1859.0
         },
         {
@@ -2293,10 +2293,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 731.0,
+          "add": 734.0,
           "sku": "MB-RB-022-LUX",
-          "price": 1136.0,
-          "compareAtPrice": 2769.0
+          "price": 1139.0,
+          "compareAtPrice": 2779.0
         }
       ],
       "line": "15 Pink Roses, nice wrapping",
@@ -2366,10 +2366,10 @@
           "nameAr": "لوكس",
           "detail": "60 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 525.0,
+          "add": 520.0,
           "sku": "MB-RB-023-LUX",
-          "price": 824.0,
-          "compareAtPrice": 1529.0
+          "price": 819.0,
+          "compareAtPrice": 1519.0
         }
       ],
       "line": "20 red roses, black paper wrapping",
@@ -2428,10 +2428,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-RB-024-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1329.0
+          "price": 659.0,
+          "compareAtPrice": 1319.0
         },
         {
           "id": "luxe",
@@ -2500,10 +2500,10 @@
           "nameAr": "غراند",
           "detail": "62 pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-RB-026-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1329.0
+          "price": 659.0,
+          "compareAtPrice": 1319.0
         },
         {
           "id": "luxe",
@@ -2571,9 +2571,9 @@
           "nameAr": "غراند",
           "detail": "80 yellow roses",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-RB-027-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1719.0
         },
         {
@@ -2582,9 +2582,9 @@
           "nameAr": "لوكس",
           "detail": "120 yellow roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-RB-027-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2569.0
         }
       ],
@@ -2646,9 +2646,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-RB-028-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1649.0
         },
         {
@@ -2657,9 +2657,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-RB-028-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 2469.0
         }
       ],
@@ -2717,10 +2717,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 275.0,
+          "add": 270.0,
           "sku": "MB-RB-029-GRD",
-          "price": 594.0,
-          "compareAtPrice": 1189.0
+          "price": 589.0,
+          "compareAtPrice": 1179.0
         },
         {
           "id": "luxe",
@@ -2728,10 +2728,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 564.0,
+          "add": 560.0,
           "sku": "MB-RB-029-LUX",
-          "price": 883.0,
-          "compareAtPrice": 1769.0
+          "price": 879.0,
+          "compareAtPrice": 1759.0
         }
       ],
       "line": "10 Pink Roses, hand-tied with ribbons",
@@ -2788,9 +2788,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 949.0,
+          "add": 950.0,
           "sku": "MB-RB-030-GRD",
-          "price": 1978.0,
+          "price": 1979.0,
           "compareAtPrice": 3409.0
         },
         {
@@ -2799,9 +2799,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1948.0,
+          "add": 1950.0,
           "sku": "MB-RB-030-LUX",
-          "price": 2977.0,
+          "price": 2979.0,
           "compareAtPrice": 5129.0
         }
       ],
@@ -2862,9 +2862,9 @@
           "nameAr": "غراند",
           "detail": "double the flowers",
           "detailAr": "ضعف الزهور",
-          "add": 356.0,
+          "add": 354.0,
           "sku": "MB-RB-063-GRD",
-          "price": 761.0,
+          "price": 759.0,
           "compareAtPrice": 1289.0
         },
         {
@@ -2873,10 +2873,10 @@
           "nameAr": "لوكس",
           "detail": "triple the flowers",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 731.0,
+          "add": 734.0,
           "sku": "MB-RB-063-LUX",
-          "price": 1136.0,
-          "compareAtPrice": 1929.0
+          "price": 1139.0,
+          "compareAtPrice": 1939.0
         }
       ],
       "line": "10 red roses, red wrapping with a black ribbon",
@@ -2942,10 +2942,10 @@
           "nameAr": "غراند",
           "detail": "40 red roses",
           "detailAr": "ضعف الزهور",
-          "add": 275.0,
+          "add": 270.0,
           "sku": "MB-RB-061-GRD",
-          "price": 594.0,
-          "compareAtPrice": 1419.0
+          "price": 589.0,
+          "compareAtPrice": 1409.0
         },
         {
           "id": "luxe",
@@ -2953,10 +2953,10 @@
           "nameAr": "لوكس",
           "detail": "60 red roses",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 564.0,
+          "add": 560.0,
           "sku": "MB-RB-061-LUX",
-          "price": 883.0,
-          "compareAtPrice": 2099.0
+          "price": 879.0,
+          "compareAtPrice": 2089.0
         }
       ],
       "line": "20 red roses, paper wrapping with a 'happy anniversary' card",
@@ -3024,10 +3024,10 @@
           "nameAr": "لوكس",
           "detail": "60 pink & white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 439.0,
+          "add": 434.0,
           "sku": "MB-RB-033-LUX",
-          "price": 694.0,
-          "compareAtPrice": 1419.0
+          "price": 689.0,
+          "compareAtPrice": 1409.0
         }
       ],
       "line": "20 pink & white roses, premium white wrapping paper",
@@ -3085,10 +3085,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-RB-037-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1229.0
+          "price": 609.0,
+          "compareAtPrice": 1219.0
         },
         {
           "id": "luxe",
@@ -3096,10 +3096,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-RB-037-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1829.0
+          "price": 909.0,
+          "compareAtPrice": 1819.0
         }
       ],
       "line": "15 Pink and White Roses, hand-tied with ribbons",
@@ -3159,10 +3159,10 @@
           "nameAr": "غراند",
           "detail": "40 fresh roses (red & white)",
           "detailAr": "40 وردة",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-RB-038-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1419.0
+          "price": 569.0,
+          "compareAtPrice": 1429.0
         },
         {
           "id": "luxe",
@@ -3170,9 +3170,9 @@
           "nameAr": "لوكس",
           "detail": "60 fresh roses (red & white)",
           "detailAr": "60 وردة",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-RB-038-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 2099.0
         }
       ],
@@ -3230,10 +3230,10 @@
           "nameAr": "غراند",
           "detail": "62 blue roses",
           "detailAr": "ضعف الكمية",
-          "add": 347.0,
+          "add": 344.0,
           "sku": "MB-RB-039-GRD",
-          "price": 742.0,
-          "compareAtPrice": 1239.0
+          "price": 739.0,
+          "compareAtPrice": 1229.0
         },
         {
           "id": "luxe",
@@ -3241,9 +3241,9 @@
           "nameAr": "لوكس",
           "detail": "93 blue roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 712.0,
+          "add": 714.0,
           "sku": "MB-RB-039-LUX",
-          "price": 1107.0,
+          "price": 1109.0,
           "compareAtPrice": 1849.0
         }
       ],
@@ -3300,10 +3300,10 @@
           "nameAr": "غراند",
           "detail": "double the flowers",
           "detailAr": "ضعف الزهور",
-          "add": 275.0,
+          "add": 270.0,
           "sku": "MB-RB-062-GRD",
-          "price": 594.0,
-          "compareAtPrice": 989.0
+          "price": 589.0,
+          "compareAtPrice": 979.0
         },
         {
           "id": "luxe",
@@ -3311,10 +3311,10 @@
           "nameAr": "لوكس",
           "detail": "triple the flowers",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 564.0,
+          "add": 560.0,
           "sku": "MB-RB-062-LUX",
-          "price": 883.0,
-          "compareAtPrice": 1469.0
+          "price": 879.0,
+          "compareAtPrice": 1459.0
         }
       ],
       "line": "10 red roses, paper wrapping with a pink ribbon",
@@ -3374,10 +3374,10 @@
           "nameAr": "غراند",
           "detail": "100 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 503.0,
+          "add": 500.0,
           "sku": "MB-RB-042-GRD",
-          "price": 1062.0,
-          "compareAtPrice": 2359.0
+          "price": 1059.0,
+          "compareAtPrice": 2349.0
         },
         {
           "id": "luxe",
@@ -3385,9 +3385,9 @@
           "nameAr": "لوكس",
           "detail": "150 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1032.0,
+          "add": 1030.0,
           "sku": "MB-RB-042-LUX",
-          "price": 1591.0,
+          "price": 1589.0,
           "compareAtPrice": 3539.0
         }
       ],
@@ -3447,10 +3447,10 @@
           "nameAr": "غراند",
           "detail": "202 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-RB-043-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2529.0
+          "price": 1389.0,
+          "compareAtPrice": 2519.0
         },
         {
           "id": "luxe",
@@ -3458,10 +3458,10 @@
           "nameAr": "لوكس",
           "detail": "303 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-RB-043-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 3799.0
+          "price": 2089.0,
+          "compareAtPrice": 3789.0
         }
       ],
       "line": "101 white roses, white ribbon tie",
@@ -3530,9 +3530,9 @@
           "nameAr": "لوكس",
           "detail": "93 roses (red, white, and pink)",
           "detailAr": "93 وردة",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-RB-044-LUX",
-          "price": 1178.0,
+          "price": 1179.0,
           "compareAtPrice": 2359.0
         }
       ],
@@ -3589,10 +3589,10 @@
           "nameAr": "غراند",
           "detail": "40 blue roses (white roses finished in blue)",
           "detailAr": "ضعف الكمية",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-RB-045-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1159.0
+          "price": 569.0,
+          "compareAtPrice": 1169.0
         },
         {
           "id": "luxe",
@@ -3600,9 +3600,9 @@
           "nameAr": "لوكس",
           "detail": "60 blue roses (white roses finished in blue)",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-RB-045-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1719.0
         }
       ],
@@ -3659,9 +3659,9 @@
           "nameAr": "غراند",
           "detail": "40 purple roses",
           "detailAr": "ضعف الكمية",
-          "add": 218.0,
+          "add": 220.0,
           "sku": "MB-RB-046-GRD",
-          "price": 477.0,
+          "price": 479.0,
           "compareAtPrice": 989.0
         },
         {
@@ -3670,10 +3670,10 @@
           "nameAr": "لوكس",
           "detail": "60 purple roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 447.0,
+          "add": 450.0,
           "sku": "MB-RB-046-LUX",
-          "price": 706.0,
-          "compareAtPrice": 1469.0
+          "price": 709.0,
+          "compareAtPrice": 1479.0
         }
       ],
       "line": "20 purple roses, hand-tied with ribbons",
@@ -3750,9 +3750,9 @@
           "nameAr": "501 roses",
           "detail": "501 roses",
           "detailAr": "501 roses",
-          "price": 2480.0,
+          "price": 2479.0,
           "compareAtPrice": 4509.0,
-          "add": 2155.0
+          "add": 2154.0
         }
       ],
       "line": "Red roses, your letter in white roses",
@@ -3793,7 +3793,7 @@
       "name": "Coeur — Heart-Shaped Red Rose Bouquet",
       "nameAr": "كور — باقة ورد أحمر على شكل قلب",
       "room": "roses",
-      "price": 570.0,
+      "price": 569.0,
       "sizes": [
         {
           "id": "signature",
@@ -3803,7 +3803,7 @@
           "detailAr": "75 وردة",
           "add": 0.0,
           "sku": "MB-RB-050-SIG",
-          "price": 570.0,
+          "price": 569.0,
           "compareAtPrice": 979.0
         },
         {
@@ -3812,7 +3812,7 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 295.0,
+          "add": 296.0,
           "sku": "MB-RB-050-GRD",
           "price": 865.0,
           "compareAtPrice": 1489.0
@@ -3823,7 +3823,7 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 955.0,
+          "add": 956.0,
           "sku": "MB-RB-050-LUX",
           "price": 1525.0,
           "compareAtPrice": 2629.0
@@ -3890,9 +3890,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 735.0,
+          "add": 734.0,
           "sku": "MB-RB-053-LUX",
-          "price": 1230.0,
+          "price": 1229.0,
           "compareAtPrice": 2049.0
         }
       ],
@@ -3946,9 +3946,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 231.0,
+          "add": 230.0,
           "sku": "MB-RB-054-GRD",
-          "price": 500.0,
+          "price": 499.0,
           "compareAtPrice": 1219.0
         },
         {
@@ -3957,9 +3957,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 701.0,
+          "add": 700.0,
           "sku": "MB-RB-054-LUX",
-          "price": 970.0,
+          "price": 969.0,
           "compareAtPrice": 2369.0
         }
       ],
@@ -4065,7 +4065,7 @@
       "name": "Ardente — 100 Red Rose Heart",
       "nameAr": "أردنت — قلب من 100 وردة حمراء",
       "room": "roses",
-      "price": 880.0,
+      "price": 879.0,
       "sizes": [
         {
           "id": "signature",
@@ -4075,7 +4075,7 @@
           "detailAr": "100 وردة",
           "add": 0.0,
           "sku": "MB-RB-056-SIG",
-          "price": 880.0,
+          "price": 879.0,
           "compareAtPrice": 1909.0
         },
         {
@@ -4084,7 +4084,7 @@
           "nameAr": "غراند",
           "detail": "200 roses",
           "detailAr": "200 وردة",
-          "add": 745.0,
+          "add": 746.0,
           "sku": "MB-RB-056-GRD",
           "price": 1625.0,
           "compareAtPrice": 3529.0
@@ -4122,7 +4122,7 @@
       "name": "Adoré — Luxury Pink Spray Rose Bouquet",
       "nameAr": "أدوريه — باقة ورد سبراي وردي فاخرة",
       "room": "roses",
-      "price": 520.0,
+      "price": 519.0,
       "sizes": [
         {
           "id": "signature",
@@ -4132,7 +4132,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-RB-057-SIG",
-          "price": 520.0,
+          "price": 519.0,
           "compareAtPrice": 1269.0
         },
         {
@@ -4143,7 +4143,7 @@
           "detailAr": "",
           "add": 250.0,
           "sku": "MB-RB-057-GRD",
-          "price": 770.0,
+          "price": 769.0,
           "compareAtPrice": 1879.0
         }
       ],
@@ -4248,9 +4248,9 @@
           "nameAr": "غراند",
           "detail": "41 stems",
           "detailAr": "41 stems ساق",
-          "add": 285.0,
+          "add": 284.0,
           "sku": "MB-RB-059-GRD",
-          "price": 600.0,
+          "price": 599.0,
           "compareAtPrice": 1399.0
         }
       ],
@@ -4305,9 +4305,9 @@
           "nameAr": "غراند",
           "detail": "40 champagne lisianthus",
           "detailAr": "ضعف الكمية",
-          "add": 565.0,
+          "add": 564.0,
           "sku": "MB-GM-001-GRD",
-          "price": 1190.0,
+          "price": 1189.0,
           "compareAtPrice": 2649.0
         },
         {
@@ -4377,10 +4377,10 @@
           "nameAr": "غراند",
           "detail": "80 red carnations",
           "detailAr": "ضعف الكمية",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-GM-002-GRD",
-          "price": 906.0,
-          "compareAtPrice": 1539.0
+          "price": 909.0,
+          "compareAtPrice": 1549.0
         },
         {
           "id": "luxe",
@@ -4453,9 +4453,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 546.0,
+          "add": 544.0,
           "sku": "MB-GM-004-GRD",
-          "price": 1151.0,
+          "price": 1149.0,
           "compareAtPrice": 2499.0
         },
         {
@@ -4464,10 +4464,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1121.0,
+          "add": 1124.0,
           "sku": "MB-GM-004-LUX",
-          "price": 1726.0,
-          "compareAtPrice": 3749.0
+          "price": 1729.0,
+          "compareAtPrice": 3759.0
         }
       ],
       "line": "20 Peach Roses",
@@ -4635,10 +4635,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-GM-007-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1159.0
+          "price": 609.0,
+          "compareAtPrice": 1149.0
         },
         {
           "id": "luxe",
@@ -4646,10 +4646,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-GM-007-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1719.0
+          "price": 909.0,
+          "compareAtPrice": 1709.0
         }
       ],
       "line": "Tanacetum bouquet with a black ribbon",
@@ -4706,10 +4706,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 1424.0,
+          "add": 1420.0,
           "sku": "MB-GM-008-GRD",
-          "price": 2953.0,
-          "compareAtPrice": 6149.0
+          "price": 2949.0,
+          "compareAtPrice": 6139.0
         },
         {
           "id": "luxe",
@@ -4717,10 +4717,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 2923.0,
+          "add": 2920.0,
           "sku": "MB-GM-008-LUX",
-          "price": 4452.0,
-          "compareAtPrice": 9279.0
+          "price": 4449.0,
+          "compareAtPrice": 9269.0
         }
       ],
       "line": "10 Purple Matthiola",
@@ -4834,9 +4834,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1738.0,
+          "add": 1740.0,
           "sku": "MB-GM-010-GRD",
-          "price": 3597.0,
+          "price": 3599.0,
           "compareAtPrice": 5999.0
         },
         {
@@ -4845,9 +4845,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 3567.0,
+          "add": 3570.0,
           "sku": "MB-GM-010-LUX",
-          "price": 5426.0,
+          "price": 5429.0,
           "compareAtPrice": 9039.0
         }
       ],
@@ -4901,10 +4901,10 @@
           "nameAr": "غراند",
           "detail": "4 stems of pompon flowers",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-GM-011-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1759.0
+          "price": 999.0,
+          "compareAtPrice": 1749.0
         },
         {
           "id": "luxe",
@@ -4912,10 +4912,10 @@
           "nameAr": "لوكس",
           "detail": "6 stems of pompon flowers",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-GM-011-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2639.0
+          "price": 1499.0,
+          "compareAtPrice": 2629.0
         }
       ],
       "line": "2 stems of pompon flowers",
@@ -4972,10 +4972,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 1424.0,
+          "add": 1420.0,
           "sku": "MB-GM-012-GRD",
-          "price": 2953.0,
-          "compareAtPrice": 5789.0
+          "price": 2949.0,
+          "compareAtPrice": 5779.0
         },
         {
           "id": "luxe",
@@ -4983,10 +4983,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 2923.0,
+          "add": 2920.0,
           "sku": "MB-GM-012-LUX",
-          "price": 4452.0,
-          "compareAtPrice": 8729.0
+          "price": 4449.0,
+          "compareAtPrice": 8719.0
         }
       ],
       "line": "10 Purple Matthiola",
@@ -5119,10 +5119,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 175.0,
+          "add": 170.0,
           "sku": "MB-GM-014-GRD",
-          "price": 504.0,
-          "compareAtPrice": 849.0
+          "price": 499.0,
+          "compareAtPrice": 839.0
         },
         {
           "id": "luxe",
@@ -5130,9 +5130,9 @@
           "nameAr": "لوكس",
           "detail": "201 roses",
           "detailAr": "201 وردة",
-          "add": 579.0,
+          "add": 580.0,
           "sku": "MB-GM-014-LUX",
-          "price": 908.0,
+          "price": 909.0,
           "compareAtPrice": 1539.0
         }
       ],
@@ -5358,7 +5358,7 @@
       "name": "Cherie — Cherry Red Bouquet",
       "nameAr": "شيري — باقة بالأحمر الكرزي",
       "room": "bouquets",
-      "price": 280.0,
+      "price": 279.0,
       "sizes": [
         {
           "id": "signature",
@@ -5368,7 +5368,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-GM-019-STD",
-          "price": 280.0,
+          "price": 279.0,
           "compareAtPrice": 549.0
         }
       ],
@@ -5768,9 +5768,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 369.0,
+          "add": 370.0,
           "sku": "MB-NB-001-LUX",
-          "price": 588.0,
+          "price": 589.0,
           "compareAtPrice": 1199.0
         }
       ],
@@ -5833,10 +5833,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 328.0,
+          "add": 324.0,
           "sku": "MB-NB-002-GRD",
-          "price": 703.0,
-          "compareAtPrice": 1559.0
+          "price": 699.0,
+          "compareAtPrice": 1549.0
         },
         {
           "id": "luxe",
@@ -5844,9 +5844,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 673.0,
+          "add": 674.0,
           "sku": "MB-NB-002-LUX",
-          "price": 1048.0,
+          "price": 1049.0,
           "compareAtPrice": 2329.0
         }
       ],
@@ -5905,10 +5905,10 @@
           "nameAr": "غراند",
           "detail": "40 purple orchids",
           "detailAr": "ضعف الزهور",
-          "add": 265.0,
+          "add": 260.0,
           "sku": "MB-NB-050-GRD",
-          "price": 574.0,
-          "compareAtPrice": 1249.0
+          "price": 569.0,
+          "compareAtPrice": 1239.0
         },
         {
           "id": "luxe",
@@ -5916,10 +5916,10 @@
           "nameAr": "لوكس",
           "detail": "60 purple orchids",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 544.0,
+          "add": 540.0,
           "sku": "MB-NB-050-LUX",
-          "price": 853.0,
-          "compareAtPrice": 1859.0
+          "price": 849.0,
+          "compareAtPrice": 1849.0
         }
       ],
       "line": "20 purple orchids, soft paper wrapping with a ribbon",
@@ -5976,9 +5976,9 @@
           "nameAr": "غراند",
           "detail": "40 pink tulips",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-NB-004-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1249.0
         },
         {
@@ -5987,9 +5987,9 @@
           "nameAr": "لوكس",
           "detail": "60 pink tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-NB-004-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1859.0
         }
       ],
@@ -6047,9 +6047,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-NB-005-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2029.0
         },
         {
@@ -6058,9 +6058,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-NB-005-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 3049.0
         }
       ],
@@ -6119,10 +6119,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-NB-006-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1759.0
+          "price": 999.0,
+          "compareAtPrice": 1749.0
         },
         {
           "id": "luxe",
@@ -6130,10 +6130,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-NB-006-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2639.0
+          "price": 1499.0,
+          "compareAtPrice": 2629.0
         }
       ],
       "line": "2 white hydrangeas",
@@ -6195,10 +6195,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 303.0,
+          "add": 300.0,
           "sku": "MB-NB-007-GRD",
-          "price": 652.0,
-          "compareAtPrice": 1139.0
+          "price": 649.0,
+          "compareAtPrice": 1129.0
         },
         {
           "id": "luxe",
@@ -6206,9 +6206,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 622.0,
+          "add": 620.0,
           "sku": "MB-NB-007-LUX",
-          "price": 971.0,
+          "price": 969.0,
           "compareAtPrice": 1699.0
         }
       ],
@@ -6271,10 +6271,10 @@
           "nameAr": "غراند",
           "detail": "50 fresh sunflowers",
           "detailAr": "ضعف الكمية",
-          "add": 617.0,
+          "add": 620.0,
           "sku": "MB-NB-008-GRD",
-          "price": 1296.0,
-          "compareAtPrice": 2449.0
+          "price": 1299.0,
+          "compareAtPrice": 2459.0
         },
         {
           "id": "luxe",
@@ -6349,10 +6349,10 @@
           "nameAr": "غراند",
           "detail": "40 pink tulips",
           "detailAr": "ضعف الزهور",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-NB-051-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1329.0
+          "price": 659.0,
+          "compareAtPrice": 1319.0
         },
         {
           "id": "luxe",
@@ -6422,9 +6422,9 @@
           "nameAr": "غراند",
           "detail": "60 pink tulips",
           "detailAr": "ضعف الكمية",
-          "add": 512.0,
+          "add": 510.0,
           "sku": "MB-NB-010-GRD",
-          "price": 1081.0,
+          "price": 1079.0,
           "compareAtPrice": 2039.0
         },
         {
@@ -6433,9 +6433,9 @@
           "nameAr": "لوكس",
           "detail": "90 pink tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1051.0,
+          "add": 1050.0,
           "sku": "MB-NB-010-LUX",
-          "price": 1620.0,
+          "price": 1619.0,
           "compareAtPrice": 3059.0
         }
       ],
@@ -6495,10 +6495,10 @@
           "nameAr": "غراند",
           "detail": "30 pink tulips",
           "detailAr": "ضعف الكمية",
-          "add": 227.0,
+          "add": 230.0,
           "sku": "MB-NB-011-GRD",
-          "price": 496.0,
-          "compareAtPrice": 1239.0
+          "price": 499.0,
+          "compareAtPrice": 1249.0
         },
         {
           "id": "luxe",
@@ -6569,10 +6569,10 @@
           "nameAr": "غراند",
           "detail": "double the flowers",
           "detailAr": "ضعف الزهور",
-          "add": 237.0,
+          "add": 240.0,
           "sku": "MB-NB-049-GRD",
-          "price": 516.0,
-          "compareAtPrice": 959.0
+          "price": 519.0,
+          "compareAtPrice": 969.0
         },
         {
           "id": "luxe",
@@ -6645,10 +6645,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 237.0,
+          "add": 240.0,
           "sku": "MB-NB-013-GRD",
-          "price": 516.0,
-          "compareAtPrice": 959.0
+          "price": 519.0,
+          "compareAtPrice": 969.0
         },
         {
           "id": "luxe",
@@ -6719,10 +6719,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 303.0,
+          "add": 300.0,
           "sku": "MB-NB-014-GRD",
-          "price": 652.0,
-          "compareAtPrice": 1589.0
+          "price": 649.0,
+          "compareAtPrice": 1579.0
         },
         {
           "id": "luxe",
@@ -6730,9 +6730,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 622.0,
+          "add": 620.0,
           "sku": "MB-NB-014-LUX",
-          "price": 971.0,
+          "price": 969.0,
           "compareAtPrice": 2369.0
         }
       ],
@@ -6796,10 +6796,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 1278.0,
+          "add": 1274.0,
           "sku": "MB-NB-015-GRD",
-          "price": 2653.0,
-          "compareAtPrice": 5309.0
+          "price": 2649.0,
+          "compareAtPrice": 5299.0
         },
         {
           "id": "luxe",
@@ -6807,9 +6807,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 2623.0,
+          "add": 2624.0,
           "sku": "MB-NB-015-LUX",
-          "price": 3998.0,
+          "price": 3999.0,
           "compareAtPrice": 7999.0
         }
       ],
@@ -6871,10 +6871,10 @@
           "nameAr": "غراند",
           "detail": "40 purple orchids",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-NB-016-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1199.0
+          "price": 609.0,
+          "compareAtPrice": 1189.0
         },
         {
           "id": "luxe",
@@ -6882,10 +6882,10 @@
           "nameAr": "لوكس",
           "detail": "60 purple orchids",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-NB-016-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1789.0
+          "price": 909.0,
+          "compareAtPrice": 1779.0
         }
       ],
       "line": "20 purple orchids, pink wrapping paper",
@@ -6944,10 +6944,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-NB-017-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1429.0
+          "price": 609.0,
+          "compareAtPrice": 1419.0
         },
         {
           "id": "luxe",
@@ -6955,10 +6955,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-NB-017-LUX",
-          "price": 912.0,
-          "compareAtPrice": 2119.0
+          "price": 909.0,
+          "compareAtPrice": 2109.0
         }
       ],
       "line": "2 White Lilies",
@@ -7024,10 +7024,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-NB-018-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 2009.0
+          "price": 999.0,
+          "compareAtPrice": 1999.0
         },
         {
           "id": "luxe",
@@ -7035,10 +7035,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-NB-018-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 3009.0
+          "price": 1499.0,
+          "compareAtPrice": 2999.0
         }
       ],
       "line": "3 white hydrangeas, pink and white wrapping paper, pink ribbon",
@@ -7106,9 +7106,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-NB-019-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 719.0
         },
         {
@@ -7117,9 +7117,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-NB-019-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1059.0
         }
       ],
@@ -7182,10 +7182,10 @@
           "nameAr": "غراند",
           "detail": "6 bright sunflowers",
           "detailAr": "ضعف الكمية",
-          "add": 123.0,
+          "add": 120.0,
           "sku": "MB-NB-020-GRD",
-          "price": 282.0,
-          "compareAtPrice": 579.0
+          "price": 279.0,
+          "compareAtPrice": 569.0
         },
         {
           "id": "luxe",
@@ -7193,9 +7193,9 @@
           "nameAr": "لوكس",
           "detail": "9 bright sunflowers",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 252.0,
+          "add": 250.0,
           "sku": "MB-NB-020-LUX",
-          "price": 411.0,
+          "price": 409.0,
           "compareAtPrice": 839.0
         }
       ],
@@ -7327,10 +7327,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-NB-022-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1119.0
+          "price": 609.0,
+          "compareAtPrice": 1109.0
         },
         {
           "id": "luxe",
@@ -7338,10 +7338,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-NB-022-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1659.0
+          "price": 909.0,
+          "compareAtPrice": 1649.0
         }
       ],
       "line": "3 pink lilies, paper wrap and ribbon",
@@ -7407,9 +7407,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-NB-023-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1349.0
         },
         {
@@ -7418,9 +7418,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-NB-023-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2009.0
         }
       ],
@@ -7480,10 +7480,10 @@
           "nameAr": "غراند",
           "detail": "60 purple orchids",
           "detailAr": "ضعف الكمية",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-NB-024-GRD",
-          "price": 906.0,
-          "compareAtPrice": 2109.0
+          "price": 909.0,
+          "compareAtPrice": 2119.0
         },
         {
           "id": "luxe",
@@ -7555,9 +7555,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-NB-025-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2099.0
         },
         {
@@ -7566,9 +7566,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-NB-025-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 3149.0
         }
       ],
@@ -7634,9 +7634,9 @@
           "nameAr": "غراند",
           "detail": "20 deep purple dendrobium orchids",
           "detailAr": "ضعف الكمية",
-          "add": 151.0,
+          "add": 150.0,
           "sku": "MB-NB-026-GRD",
-          "price": 340.0,
+          "price": 339.0,
           "compareAtPrice": 669.0
         },
         {
@@ -7705,9 +7705,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-NB-027-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1339.0
         },
         {
@@ -7716,9 +7716,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-NB-027-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1999.0
         }
       ],
@@ -7782,10 +7782,10 @@
           "nameAr": "غراند",
           "detail": "6 pink lilies",
           "detailAr": "ضعف الكمية",
-          "add": 123.0,
+          "add": 120.0,
           "sku": "MB-NB-028-GRD",
-          "price": 282.0,
-          "compareAtPrice": 529.0
+          "price": 279.0,
+          "compareAtPrice": 519.0
         },
         {
           "id": "luxe",
@@ -7793,9 +7793,9 @@
           "nameAr": "لوكس",
           "detail": "9 pink lilies",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 252.0,
+          "add": 250.0,
           "sku": "MB-NB-028-LUX",
-          "price": 411.0,
+          "price": 409.0,
           "compareAtPrice": 779.0
         }
       ],
@@ -7832,7 +7832,7 @@
       "name": "Dahlia — Pink Flower Bouquet",
       "nameAr": "داليا — باقة زهور وردية",
       "room": "bouquets",
-      "price": 311.0,
+      "price": 309.0,
       "sizes": [
         {
           "id": "signature",
@@ -7842,7 +7842,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-NB-029-SIG",
-          "price": 311.0,
+          "price": 309.0,
           "compareAtPrice": 569.0
         },
         {
@@ -7851,9 +7851,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 267.0,
+          "add": 270.0,
           "sku": "MB-NB-029-GRD",
-          "price": 578.0,
+          "price": 579.0,
           "compareAtPrice": 1049.0
         },
         {
@@ -7862,7 +7862,7 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 548.0,
+          "add": 550.0,
           "sku": "MB-NB-029-LUX",
           "price": 859.0,
           "compareAtPrice": 1559.0
@@ -7926,9 +7926,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-NB-030-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1339.0
         },
         {
@@ -7937,9 +7937,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-NB-030-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1999.0
         }
       ],
@@ -8002,10 +8002,10 @@
           "nameAr": "غراند",
           "detail": "80 purple tulips",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-NB-031-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2319.0
+          "price": 1389.0,
+          "compareAtPrice": 2309.0
         },
         {
           "id": "luxe",
@@ -8013,10 +8013,10 @@
           "nameAr": "لوكس",
           "detail": "120 purple tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-NB-031-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 3489.0
+          "price": 2089.0,
+          "compareAtPrice": 3479.0
         }
       ],
       "line": "40 purple tulips",
@@ -8070,10 +8070,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-NB-032-GRD",
-          "price": 566.0,
-          "compareAtPrice": 989.0
+          "price": 569.0,
+          "compareAtPrice": 999.0
         },
         {
           "id": "luxe",
@@ -8081,9 +8081,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-NB-032-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1479.0
         }
       ],
@@ -8147,9 +8147,9 @@
           "nameAr": "غراند",
           "detail": "10 stems of pink lilies",
           "detailAr": "ضعف الكمية",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-NB-033-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 779.0
         },
         {
@@ -8158,9 +8158,9 @@
           "nameAr": "لوكس",
           "detail": "15 stems of pink lilies",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-NB-033-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1139.0
         }
       ],
@@ -8216,9 +8216,9 @@
           "nameAr": "غراند",
           "detail": "40 yellow tulips",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-NB-034-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1269.0
         },
         {
@@ -8227,9 +8227,9 @@
           "nameAr": "لوكس",
           "detail": "60 yellow tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-NB-034-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1889.0
         }
       ],
@@ -8287,9 +8287,9 @@
           "nameAr": "غراند",
           "detail": "160 purple orchids",
           "detailAr": "ضعف الكمية",
-          "add": 949.0,
+          "add": 950.0,
           "sku": "MB-NB-035-GRD",
-          "price": 1978.0,
+          "price": 1979.0,
           "compareAtPrice": 3959.0
         },
         {
@@ -8298,9 +8298,9 @@
           "nameAr": "لوكس",
           "detail": "240 purple orchids",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1948.0,
+          "add": 1950.0,
           "sku": "MB-NB-035-LUX",
-          "price": 2977.0,
+          "price": 2979.0,
           "compareAtPrice": 5949.0
         }
       ],
@@ -8358,10 +8358,10 @@
           "nameAr": "غراند",
           "detail": "40 blue orchids",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-NB-036-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1059.0
+          "price": 609.0,
+          "compareAtPrice": 1049.0
         },
         {
           "id": "luxe",
@@ -8369,10 +8369,10 @@
           "nameAr": "لوكس",
           "detail": "60 blue orchids",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-NB-036-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1569.0
+          "price": 909.0,
+          "compareAtPrice": 1559.0
         }
       ],
       "line": "20 blue orchids",
@@ -8431,10 +8431,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-NB-037-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2399.0
+          "price": 1389.0,
+          "compareAtPrice": 2389.0
         },
         {
           "id": "luxe",
@@ -8442,10 +8442,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-NB-037-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 3609.0
+          "price": 2089.0,
+          "compareAtPrice": 3599.0
         }
       ],
       "line": "10 Pink Lilies",
@@ -8504,9 +8504,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 712.0,
+          "add": 710.0,
           "sku": "MB-NB-038-GRD",
-          "price": 1491.0,
+          "price": 1489.0,
           "compareAtPrice": 3309.0
         },
         {
@@ -8515,9 +8515,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1461.0,
+          "add": 1460.0,
           "sku": "MB-NB-038-LUX",
-          "price": 2240.0,
+          "price": 2239.0,
           "compareAtPrice": 4979.0
         }
       ],
@@ -8582,9 +8582,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 522.0,
+          "add": 520.0,
           "sku": "MB-NB-039-GRD",
-          "price": 1101.0,
+          "price": 1099.0,
           "compareAtPrice": 2159.0
         },
         {
@@ -8593,9 +8593,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1071.0,
+          "add": 1070.0,
           "sku": "MB-NB-039-LUX",
-          "price": 1650.0,
+          "price": 1649.0,
           "compareAtPrice": 3239.0
         }
       ],
@@ -8864,7 +8864,7 @@
       "name": "Apollo — Sunflower & White Hydrangea Bouquet",
       "nameAr": "أبولو — باقة دوار الشمس وهيدرانجيا بيضاء",
       "room": "bouquets",
-      "price": 780.0,
+      "price": 779.0,
       "sizes": [
         {
           "id": "signature",
@@ -8874,7 +8874,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-NB-044-V1",
-          "price": 780.0,
+          "price": 779.0,
           "compareAtPrice": 1729.0
         }
       ],
@@ -8924,7 +8924,7 @@
       "name": "Calla — White Calla Bridal Bouquet",
       "nameAr": "كالا — باقة عروس بالكالا البيضاء",
       "room": "bouquets",
-      "price": 1030.0,
+      "price": 1029.0,
       "sizes": [
         {
           "id": "signature",
@@ -8934,7 +8934,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-NB-046-STD",
-          "price": 1030.0,
+          "price": 1029.0,
           "compareAtPrice": 2399.0
         }
       ],
@@ -9038,9 +9038,9 @@
           "nameAr": "غراند",
           "detail": "60 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-VA-001-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1529.0
         },
         {
@@ -9049,9 +9049,9 @@
           "nameAr": "لوكس",
           "detail": "90 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-VA-001-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2279.0
         }
       ],
@@ -9109,9 +9109,9 @@
           "nameAr": "غراند",
           "detail": "20 pink lilies",
           "detailAr": "ضعف الكمية",
-          "add": 341.0,
+          "add": 340.0,
           "sku": "MB-VA-002-GRD",
-          "price": 730.0,
+          "price": 729.0,
           "compareAtPrice": 1619.0
         },
         {
@@ -9191,9 +9191,9 @@
           "nameAr": "لوكس",
           "detail": "120 white orchids",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1355.0,
+          "add": 1354.0,
           "sku": "MB-VA-003-LUX",
-          "price": 2080.0,
+          "price": 2079.0,
           "compareAtPrice": 3589.0
         }
       ],
@@ -9251,10 +9251,10 @@
           "nameAr": "غراند",
           "detail": "30 white lilies",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-VA-004-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1669.0
+          "price": 999.0,
+          "compareAtPrice": 1659.0
         },
         {
           "id": "luxe",
@@ -9262,9 +9262,9 @@
           "nameAr": "لوكس",
           "detail": "45 white lilies",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-VA-004-LUX",
-          "price": 1502.0,
+          "price": 1499.0,
           "compareAtPrice": 2499.0
         }
       ],
@@ -9324,9 +9324,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-VA-005-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1919.0
         },
         {
@@ -9335,9 +9335,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-VA-005-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2869.0
         }
       ],
@@ -9403,9 +9403,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 356.0,
+          "add": 354.0,
           "sku": "MB-VA-007-GRD",
-          "price": 761.0,
+          "price": 759.0,
           "compareAtPrice": 1729.0
         },
         {
@@ -9414,10 +9414,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 731.0,
+          "add": 734.0,
           "sku": "MB-VA-007-LUX",
-          "price": 1136.0,
-          "compareAtPrice": 2579.0
+          "price": 1139.0,
+          "compareAtPrice": 2589.0
         }
       ],
       "line": "10 Pink Tulips, arranged in a glass vase",
@@ -9480,10 +9480,10 @@
           "nameAr": "غراند",
           "detail": "40 pink and white tulips",
           "detailAr": "ضعف الكمية",
-          "add": 318.0,
+          "add": 314.0,
           "sku": "MB-VA-008-GRD",
-          "price": 683.0,
-          "compareAtPrice": 1669.0
+          "price": 679.0,
+          "compareAtPrice": 1659.0
         },
         {
           "id": "luxe",
@@ -9491,9 +9491,9 @@
           "nameAr": "لوكس",
           "detail": "60 pink and white tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 653.0,
+          "add": 654.0,
           "sku": "MB-VA-008-LUX",
-          "price": 1018.0,
+          "price": 1019.0,
           "compareAtPrice": 2479.0
         }
       ],
@@ -9555,9 +9555,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 356.0,
+          "add": 354.0,
           "sku": "MB-VA-009-GRD",
-          "price": 761.0,
+          "price": 759.0,
           "compareAtPrice": 1409.0
         },
         {
@@ -9566,10 +9566,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 731.0,
+          "add": 734.0,
           "sku": "MB-VA-009-LUX",
-          "price": 1136.0,
-          "compareAtPrice": 2099.0
+          "price": 1139.0,
+          "compareAtPrice": 2109.0
         }
       ],
       "line": "12 pink roses, chic vase",
@@ -9628,10 +9628,10 @@
           "nameAr": "غراند",
           "detail": "60 white tulips",
           "detailAr": "ضعف الكمية",
-          "add": 518.0,
+          "add": 514.0,
           "sku": "MB-VA-010-GRD",
-          "price": 1093.0,
-          "compareAtPrice": 2429.0
+          "price": 1089.0,
+          "compareAtPrice": 2419.0
         },
         {
           "id": "luxe",
@@ -9639,9 +9639,9 @@
           "nameAr": "لوكس",
           "detail": "90 white tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1063.0,
+          "add": 1064.0,
           "sku": "MB-VA-010-LUX",
-          "price": 1638.0,
+          "price": 1639.0,
           "compareAtPrice": 3639.0
         }
       ],
@@ -9698,10 +9698,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 499.0,
+          "add": 494.0,
           "sku": "MB-VA-011-GRD",
-          "price": 1054.0,
-          "compareAtPrice": 1789.0
+          "price": 1049.0,
+          "compareAtPrice": 1779.0
         },
         {
           "id": "luxe",
@@ -9778,9 +9778,9 @@
           "nameAr": "غراند",
           "detail": "200 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-VA-012-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 3309.0
         },
         {
@@ -9789,9 +9789,9 @@
           "nameAr": "لوكس",
           "detail": "300 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-VA-012-LUX",
-          "price": 2387.0,
+          "price": 2389.0,
           "compareAtPrice": 4969.0
         }
       ],
@@ -9849,10 +9849,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-VA-013-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1329.0
+          "price": 609.0,
+          "compareAtPrice": 1319.0
         },
         {
           "id": "luxe",
@@ -9860,10 +9860,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-VA-013-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1979.0
+          "price": 909.0,
+          "compareAtPrice": 1969.0
         }
       ],
       "line": "4 White Lilies, glass vase",
@@ -9925,9 +9925,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-VA-014-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 3379.0
         },
         {
@@ -9936,9 +9936,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-VA-014-LUX",
-          "price": 2387.0,
+          "price": 2389.0,
           "compareAtPrice": 5079.0
         }
       ],
@@ -10009,10 +10009,10 @@
           "nameAr": "غراند",
           "detail": "60 pink tulips",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-VA-015-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1859.0
+          "price": 999.0,
+          "compareAtPrice": 1849.0
         },
         {
           "id": "luxe",
@@ -10020,10 +10020,10 @@
           "nameAr": "لوكس",
           "detail": "90 pink tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-VA-015-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2779.0
+          "price": 1499.0,
+          "compareAtPrice": 2769.0
         }
       ],
       "line": "30 pink tulips, arranged in a glass vase",
@@ -10082,9 +10082,9 @@
           "nameAr": "غراند",
           "detail": "40 white tulips",
           "detailAr": "ضعف الكمية",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-VA-016-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1799.0
         },
         {
@@ -10093,9 +10093,9 @@
           "nameAr": "لوكس",
           "detail": "60 white tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-VA-016-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2679.0
         }
       ],
@@ -10152,10 +10152,10 @@
           "nameAr": "غراند",
           "detail": "60 purple tulips",
           "detailAr": "ضعف الكمية",
-          "add": 518.0,
+          "add": 514.0,
           "sku": "MB-VA-017-GRD",
-          "price": 1093.0,
-          "compareAtPrice": 2189.0
+          "price": 1089.0,
+          "compareAtPrice": 2179.0
         },
         {
           "id": "luxe",
@@ -10163,9 +10163,9 @@
           "nameAr": "لوكس",
           "detail": "90 purple tulips",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1063.0,
+          "add": 1064.0,
           "sku": "MB-VA-017-LUX",
-          "price": 1638.0,
+          "price": 1639.0,
           "compareAtPrice": 3279.0
         }
       ],
@@ -10224,10 +10224,10 @@
           "nameAr": "غراند",
           "detail": "100 pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-VA-018-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 2329.0
+          "price": 999.0,
+          "compareAtPrice": 2319.0
         },
         {
           "id": "luxe",
@@ -10235,10 +10235,10 @@
           "nameAr": "لوكس",
           "detail": "150 pink roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-VA-018-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 3489.0
+          "price": 1499.0,
+          "compareAtPrice": 3479.0
         }
       ],
       "line": "50 pink roses, glass vase",
@@ -10276,7 +10276,7 @@
       "name": "Lagoon — Blue Orchids in a Vase",
       "nameAr": "لاغون — أوركيد أزرق في مزهرية",
       "room": "vases",
-      "price": 420.0,
+      "price": 419.0,
       "sizes": [
         {
           "id": "signature",
@@ -10286,7 +10286,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-VA-019-SIG",
-          "price": 420.0,
+          "price": 419.0,
           "compareAtPrice": 759.0
         },
         {
@@ -10295,9 +10295,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 371.0,
+          "add": 370.0,
           "sku": "MB-VA-019-GRD",
-          "price": 791.0,
+          "price": 789.0,
           "compareAtPrice": 1439.0
         },
         {
@@ -10306,9 +10306,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 761.0,
+          "add": 760.0,
           "sku": "MB-VA-019-LUX",
-          "price": 1181.0,
+          "price": 1179.0,
           "compareAtPrice": 2149.0
         }
       ],
@@ -10364,9 +10364,9 @@
           "nameAr": "غراند",
           "detail": "20 sunflowers",
           "detailAr": "ضعف الكمية",
-          "add": 233.0,
+          "add": 234.0,
           "sku": "MB-VA-020-GRD",
-          "price": 508.0,
+          "price": 509.0,
           "compareAtPrice": 1059.0
         },
         {
@@ -10375,10 +10375,10 @@
           "nameAr": "لوكس",
           "detail": "30 sunflowers",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 478.0,
+          "add": 474.0,
           "sku": "MB-VA-020-LUX",
-          "price": 753.0,
-          "compareAtPrice": 1569.0
+          "price": 749.0,
+          "compareAtPrice": 1559.0
         }
       ],
       "line": "10 sunflowers, clear glass vase",
@@ -10438,9 +10438,9 @@
           "nameAr": "غراند",
           "detail": "80 red spray roses",
           "detailAr": "ضعف الكمية",
-          "add": 546.0,
+          "add": 544.0,
           "sku": "MB-VA-021-GRD",
-          "price": 1151.0,
+          "price": 1149.0,
           "compareAtPrice": 1989.0
         },
         {
@@ -10449,10 +10449,10 @@
           "nameAr": "لوكس",
           "detail": "120 red spray roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1121.0,
+          "add": 1124.0,
           "sku": "MB-VA-021-LUX",
-          "price": 1726.0,
-          "compareAtPrice": 2979.0
+          "price": 1729.0,
+          "compareAtPrice": 2989.0
         }
       ],
       "line": "40 red spray roses, stylish glass vase",
@@ -10509,10 +10509,10 @@
           "nameAr": "غراند",
           "detail": "36 yellow roses",
           "detailAr": "ضعف الكمية",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-VA-022-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1009.0
+          "price": 569.0,
+          "compareAtPrice": 1019.0
         },
         {
           "id": "luxe",
@@ -10520,9 +10520,9 @@
           "nameAr": "لوكس",
           "detail": "54 yellow roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-VA-022-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1499.0
         }
       ],
@@ -10582,9 +10582,9 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 295.0,
+          "add": 294.0,
           "sku": "MB-VA-023-GRD",
-          "price": 620.0,
+          "price": 619.0,
           "compareAtPrice": 1549.0
         }
       ],
@@ -10619,7 +10619,7 @@
       "name": "Chalet — 40 White Tulip Vase",
       "nameAr": "شاليه — 40 توليب أبيض في مزهرية",
       "room": "vases",
-      "price": 690.0,
+      "price": 689.0,
       "sizes": [
         {
           "id": "signature",
@@ -10629,7 +10629,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-VA-024-STD",
-          "price": 690.0,
+          "price": 689.0,
           "compareAtPrice": 1499.0
         }
       ],
@@ -10729,7 +10729,7 @@
       "name": "Autumna — Autumn Flower Vase",
       "nameAr": "أوتومنا — مزهرية زهور الخريف",
       "room": "vases",
-      "price": 580.0,
+      "price": 579.0,
       "sizes": [
         {
           "id": "signature",
@@ -10739,7 +10739,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-VA-026-STD",
-          "price": 580.0,
+          "price": 579.0,
           "compareAtPrice": 1379.0
         }
       ],
@@ -10853,10 +10853,10 @@
           "nameAr": "غراند",
           "detail": "40 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 265.0,
+          "add": 260.0,
           "sku": "MB-BX-002-GRD",
-          "price": 574.0,
-          "compareAtPrice": 1149.0
+          "price": 569.0,
+          "compareAtPrice": 1139.0
         },
         {
           "id": "luxe",
@@ -10864,10 +10864,10 @@
           "nameAr": "لوكس",
           "detail": "60 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 544.0,
+          "add": 540.0,
           "sku": "MB-BX-002-LUX",
-          "price": 853.0,
-          "compareAtPrice": 1709.0
+          "price": 849.0,
+          "compareAtPrice": 1699.0
         }
       ],
       "line": "20 red roses, arranged in a black cube box with a red ribbon",
@@ -10924,10 +10924,10 @@
           "nameAr": "غراند",
           "detail": "80 white roses",
           "detailAr": "ضعف الكمية",
-          "add": 461.0,
+          "add": 464.0,
           "sku": "MB-BX-003-GRD",
-          "price": 976.0,
-          "compareAtPrice": 1779.0
+          "price": 979.0,
+          "compareAtPrice": 1789.0
         },
         {
           "id": "luxe",
@@ -10935,9 +10935,9 @@
           "nameAr": "لوكس",
           "detail": "120 white roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 946.0,
+          "add": 944.0,
           "sku": "MB-BX-003-LUX",
-          "price": 1461.0,
+          "price": 1459.0,
           "compareAtPrice": 2659.0
         }
       ],
@@ -10996,10 +10996,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 854.0,
+          "add": 850.0,
           "sku": "MB-BX-004-GRD",
-          "price": 1783.0,
-          "compareAtPrice": 4149.0
+          "price": 1779.0,
+          "compareAtPrice": 4139.0
         },
         {
           "id": "luxe",
@@ -11007,10 +11007,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1753.0,
+          "add": 1750.0,
           "sku": "MB-BX-004-LUX",
-          "price": 2682.0,
-          "compareAtPrice": 6239.0
+          "price": 2679.0,
+          "compareAtPrice": 6229.0
         }
       ],
       "line": "Half-round arrangement of 40 orange roses, 30 pink carnations, & green",
@@ -11063,9 +11063,9 @@
           "nameAr": "غراند",
           "detail": "200 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-BX-005-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 2999.0
         },
         {
@@ -11074,9 +11074,9 @@
           "nameAr": "لوكس",
           "detail": "300 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-BX-005-LUX",
-          "price": 2387.0,
+          "price": 2389.0,
           "compareAtPrice": 4499.0
         }
       ],
@@ -11135,10 +11135,10 @@
           "nameAr": "غراند",
           "detail": "60 pink roses",
           "detailAr": "ضعف الزهور",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-BX-039-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1279.0
+          "price": 659.0,
+          "compareAtPrice": 1269.0
         },
         {
           "id": "luxe",
@@ -11206,9 +11206,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 598.0,
+          "add": 600.0,
           "sku": "MB-BX-007-GRD",
-          "price": 1257.0,
+          "price": 1259.0,
           "compareAtPrice": 3139.0
         },
         {
@@ -11217,10 +11217,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1227.0,
+          "add": 1230.0,
           "sku": "MB-BX-007-LUX",
-          "price": 1886.0,
-          "compareAtPrice": 4719.0
+          "price": 1889.0,
+          "compareAtPrice": 4729.0
         }
       ],
       "line": "15 Stems Pink Spray Roses",
@@ -11286,10 +11286,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 275.0,
+          "add": 270.0,
           "sku": "MB-BX-008-GRD",
-          "price": 594.0,
-          "compareAtPrice": 1239.0
+          "price": 589.0,
+          "compareAtPrice": 1229.0
         },
         {
           "id": "luxe",
@@ -11297,10 +11297,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 564.0,
+          "add": 560.0,
           "sku": "MB-BX-008-LUX",
-          "price": 883.0,
-          "compareAtPrice": 1839.0
+          "price": 879.0,
+          "compareAtPrice": 1829.0
         }
       ],
       "line": "10 pink roses, arranged in a round box (box colour may vary)",
@@ -11361,9 +11361,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 341.0,
+          "add": 340.0,
           "sku": "MB-BX-009-GRD",
-          "price": 730.0,
+          "price": 729.0,
           "compareAtPrice": 1829.0
         },
         {
@@ -11437,9 +11437,9 @@
           "nameAr": "غراند",
           "detail": "10 pink lilies",
           "detailAr": "ضعف الكمية",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-BX-010-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 929.0
         },
         {
@@ -11448,9 +11448,9 @@
           "nameAr": "لوكس",
           "detail": "15 pink lilies",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-BX-010-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1369.0
         }
       ],
@@ -11510,10 +11510,10 @@
           "nameAr": "غراند",
           "detail": "10 white lilies",
           "detailAr": "ضعف الكمية",
-          "add": 227.0,
+          "add": 230.0,
           "sku": "MB-BX-011-GRD",
-          "price": 496.0,
-          "compareAtPrice": 899.0
+          "price": 499.0,
+          "compareAtPrice": 909.0
         },
         {
           "id": "luxe",
@@ -11583,10 +11583,10 @@
           "nameAr": "غراند",
           "detail": "40 mixed color roses",
           "detailAr": "ضعف الكمية",
-          "add": 237.0,
+          "add": 240.0,
           "sku": "MB-BX-012-GRD",
-          "price": 516.0,
-          "compareAtPrice": 919.0
+          "price": 519.0,
+          "compareAtPrice": 929.0
         },
         {
           "id": "luxe",
@@ -11655,10 +11655,10 @@
           "nameAr": "غراند",
           "detail": "60 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 318.0,
+          "add": 314.0,
           "sku": "MB-BX-013-GRD",
-          "price": 683.0,
-          "compareAtPrice": 1549.0
+          "price": 679.0,
+          "compareAtPrice": 1539.0
         },
         {
           "id": "luxe",
@@ -11666,9 +11666,9 @@
           "nameAr": "لوكس",
           "detail": "90 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 653.0,
+          "add": 654.0,
           "sku": "MB-BX-013-LUX",
-          "price": 1018.0,
+          "price": 1019.0,
           "compareAtPrice": 2309.0
         }
       ],
@@ -11726,10 +11726,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 451.0,
+          "add": 454.0,
           "sku": "MB-BX-014-GRD",
-          "price": 956.0,
-          "compareAtPrice": 1649.0
+          "price": 959.0,
+          "compareAtPrice": 1659.0
         },
         {
           "id": "luxe",
@@ -11737,9 +11737,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 926.0,
+          "add": 924.0,
           "sku": "MB-BX-014-LUX",
-          "price": 1431.0,
+          "price": 1429.0,
           "compareAtPrice": 2469.0
         }
       ],
@@ -11797,9 +11797,9 @@
           "nameAr": "غراند",
           "detail": "60 pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-BX-015-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1229.0
         },
         {
@@ -11808,9 +11808,9 @@
           "nameAr": "لوكس",
           "detail": "90 pink roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-BX-015-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1829.0
         }
       ],
@@ -11868,10 +11868,10 @@
           "nameAr": "غراند",
           "detail": "120 pink roses",
           "detailAr": "ضعف الكمية",
-          "add": 617.0,
+          "add": 620.0,
           "sku": "MB-BX-016-GRD",
-          "price": 1296.0,
-          "compareAtPrice": 3009.0
+          "price": 1299.0,
+          "compareAtPrice": 3019.0
         },
         {
           "id": "luxe",
@@ -11939,10 +11939,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-BX-017-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1359.0
+          "price": 659.0,
+          "compareAtPrice": 1349.0
         },
         {
           "id": "luxe",
@@ -12013,10 +12013,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-BX-018-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1859.0
+          "price": 999.0,
+          "compareAtPrice": 1849.0
         },
         {
           "id": "luxe",
@@ -12024,10 +12024,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-BX-018-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2779.0
+          "price": 1499.0,
+          "compareAtPrice": 2769.0
         }
       ],
       "line": "22 Red Roses, round basket",
@@ -12087,10 +12087,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 854.0,
+          "add": 850.0,
           "sku": "MB-BX-019-GRD",
-          "price": 1783.0,
-          "compareAtPrice": 3429.0
+          "price": 1779.0,
+          "compareAtPrice": 3419.0
         },
         {
           "id": "luxe",
@@ -12098,10 +12098,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1753.0,
+          "add": 1750.0,
           "sku": "MB-BX-019-LUX",
-          "price": 2682.0,
-          "compareAtPrice": 5159.0
+          "price": 2679.0,
+          "compareAtPrice": 5149.0
         }
       ],
       "line": "10 Sunflowers, black round box",
@@ -12164,9 +12164,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-BX-020-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2849.0
         },
         {
@@ -12175,9 +12175,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-BX-020-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 4279.0
         }
       ],
@@ -12232,10 +12232,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-BX-021-GRD",
-          "price": 906.0,
-          "compareAtPrice": 1809.0
+          "price": 909.0,
+          "compareAtPrice": 1819.0
         },
         {
           "id": "luxe",
@@ -12309,10 +12309,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 309.0,
+          "add": 304.0,
           "sku": "MB-BX-022-GRD",
-          "price": 664.0,
-          "compareAtPrice": 1299.0
+          "price": 659.0,
+          "compareAtPrice": 1289.0
         },
         {
           "id": "luxe",
@@ -12383,10 +12383,10 @@
           "nameAr": "غراند",
           "detail": "50 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-BX-023-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1529.0
+          "price": 609.0,
+          "compareAtPrice": 1519.0
         },
         {
           "id": "luxe",
@@ -12394,10 +12394,10 @@
           "nameAr": "لوكس",
           "detail": "75 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-BX-023-LUX",
-          "price": 912.0,
-          "compareAtPrice": 2279.0
+          "price": 909.0,
+          "compareAtPrice": 2269.0
         }
       ],
       "line": "25 red roses, square box arrangement",
@@ -12452,10 +12452,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 299.0,
+          "add": 294.0,
           "sku": "MB-BX-024-GRD",
-          "price": 644.0,
-          "compareAtPrice": 1429.0
+          "price": 639.0,
+          "compareAtPrice": 1419.0
         },
         {
           "id": "luxe",
@@ -12519,9 +12519,9 @@
           "nameAr": "غراند",
           "detail": "120 red roses",
           "detailAr": "ضعف الكمية",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-BX-025-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2919.0
         },
         {
@@ -12530,9 +12530,9 @@
           "nameAr": "لوكس",
           "detail": "180 red roses",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-BX-025-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 4379.0
         }
       ],
@@ -12590,9 +12590,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 613.0,
+          "add": 614.0,
           "sku": "MB-BX-026-GRD",
-          "price": 1288.0,
+          "price": 1289.0,
           "compareAtPrice": 2739.0
         },
         {
@@ -12601,10 +12601,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1258.0,
+          "add": 1254.0,
           "sku": "MB-BX-026-LUX",
-          "price": 1933.0,
-          "compareAtPrice": 4109.0
+          "price": 1929.0,
+          "compareAtPrice": 4099.0
         }
       ],
       "line": "35 stems of red roses with fillers and 1 stems of white Phalaenopsis o",
@@ -12661,10 +12661,10 @@
           "nameAr": "غراند",
           "detail": "120 pink roses",
           "detailAr": "ضعف الزهور",
-          "add": 708.0,
+          "add": 704.0,
           "sku": "MB-BX-040-GRD",
-          "price": 1483.0,
-          "compareAtPrice": 3529.0
+          "price": 1479.0,
+          "compareAtPrice": 3519.0
         },
         {
           "id": "luxe",
@@ -12672,9 +12672,9 @@
           "nameAr": "لوكس",
           "detail": "180 pink roses",
           "detailAr": "ثلاثة أضعاف الزهور",
-          "add": 1453.0,
+          "add": 1454.0,
           "sku": "MB-BX-040-LUX",
-          "price": 2228.0,
+          "price": 2229.0,
           "compareAtPrice": 5309.0
         }
       ],
@@ -12730,9 +12730,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1202.0,
+          "add": 1204.0,
           "sku": "MB-BX-028-GRD",
-          "price": 2497.0,
+          "price": 2499.0,
           "compareAtPrice": 4709.0
         },
         {
@@ -12741,10 +12741,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 2467.0,
+          "add": 2464.0,
           "sku": "MB-BX-028-LUX",
-          "price": 3762.0,
-          "compareAtPrice": 7099.0
+          "price": 3759.0,
+          "compareAtPrice": 7089.0
         }
       ],
       "line": "50 Light Pink Roses in the first box, 25 whitish pink roses in the sec",
@@ -12871,9 +12871,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 949.0,
+          "add": 950.0,
           "sku": "MB-BX-030-GRD",
-          "price": 1978.0,
+          "price": 1979.0,
           "compareAtPrice": 3349.0
         },
         {
@@ -12882,9 +12882,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1948.0,
+          "add": 1950.0,
           "sku": "MB-BX-030-LUX",
-          "price": 2977.0,
+          "price": 2979.0,
           "compareAtPrice": 5049.0
         }
       ],
@@ -12945,9 +12945,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-BX-031-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2139.0
         },
         {
@@ -12956,9 +12956,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-BX-031-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 3209.0
         }
       ],
@@ -13028,10 +13028,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 261.0,
+          "add": 264.0,
           "sku": "MB-BX-032-GRD",
-          "price": 566.0,
-          "compareAtPrice": 1089.0
+          "price": 569.0,
+          "compareAtPrice": 1099.0
         },
         {
           "id": "luxe",
@@ -13039,9 +13039,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 536.0,
+          "add": 534.0,
           "sku": "MB-BX-032-LUX",
-          "price": 841.0,
+          "price": 839.0,
           "compareAtPrice": 1619.0
         }
       ],
@@ -13203,7 +13203,7 @@
       "name": "Aphrodite — Red Rose Basket",
       "nameAr": "أفروديت — سلة ورد أحمر",
       "room": "vases",
-      "price": 380.0,
+      "price": 379.0,
       "sizes": [
         {
           "id": "signature",
@@ -13213,7 +13213,7 @@
           "detailAr": "51 وردة",
           "add": 0.0,
           "sku": "MB-BX-035-SIG",
-          "price": 380.0,
+          "price": 379.0,
           "compareAtPrice": 639.0
         },
         {
@@ -13222,10 +13222,10 @@
           "nameAr": "غراند",
           "detail": "101 roses",
           "detailAr": "101 وردة",
-          "add": 233.0,
+          "add": 230.0,
           "sku": "MB-BX-035-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1039.0
+          "price": 609.0,
+          "compareAtPrice": 1029.0
         }
       ],
       "line": "51 roses, white wicker basket with its own water source",
@@ -13437,9 +13437,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1899.0,
+          "add": 1900.0,
           "sku": "MB-GG-001-GRD",
-          "price": 3928.0,
+          "price": 3929.0,
           "compareAtPrice": 6659.0
         },
         {
@@ -13448,9 +13448,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 3898.0,
+          "add": 3900.0,
           "sku": "MB-GG-001-LUX",
-          "price": 5927.0,
+          "price": 5929.0,
           "compareAtPrice": 10049.0
         }
       ],
@@ -13504,10 +13504,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 655.0,
+          "add": 650.0,
           "sku": "MB-GG-002-GRD",
-          "price": 1474.0,
-          "compareAtPrice": 3009.0
+          "price": 1469.0,
+          "compareAtPrice": 2999.0
         },
         {
           "id": "luxe",
@@ -13515,10 +13515,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1344.0,
+          "add": 1340.0,
           "sku": "MB-GG-002-LUX",
-          "price": 2163.0,
-          "compareAtPrice": 4419.0
+          "price": 2159.0,
+          "compareAtPrice": 4409.0
         }
       ],
       "line": "Tower Arrangement of 60 Stems of Blue Orchids",
@@ -13573,9 +13573,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-GG-003-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 3969.0
         },
         {
@@ -13584,10 +13584,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-GG-003-LUX",
-          "price": 2387.0,
-          "compareAtPrice": 5969.0
+          "price": 2389.0,
+          "compareAtPrice": 5979.0
         }
       ],
       "line": "Experience the refined beauty of 15 white lilies, 20 light pink carnat",
@@ -13645,9 +13645,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-GG-004-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1369.0
         },
         {
@@ -13656,9 +13656,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-GG-004-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2049.0
         }
       ],
@@ -13764,9 +13764,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 1899.0,
+          "add": 1900.0,
           "sku": "MB-GG-006-GRD",
-          "price": 3928.0,
+          "price": 3929.0,
           "compareAtPrice": 7019.0
         },
         {
@@ -13775,9 +13775,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 3898.0,
+          "add": 3900.0,
           "sku": "MB-GG-006-LUX",
-          "price": 5927.0,
+          "price": 5929.0,
           "compareAtPrice": 10579.0
         }
       ],
@@ -13838,9 +13838,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1899.0,
+          "add": 1900.0,
           "sku": "MB-GG-007-GRD",
-          "price": 3928.0,
+          "price": 3929.0,
           "compareAtPrice": 7859.0
         },
         {
@@ -13849,9 +13849,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 3898.0,
+          "add": 3900.0,
           "sku": "MB-GG-007-LUX",
-          "price": 5927.0,
+          "price": 5929.0,
           "compareAtPrice": 11849.0
         }
       ],
@@ -13905,10 +13905,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-GG-008-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2359.0
+          "price": 1389.0,
+          "compareAtPrice": 2349.0
         },
         {
           "id": "luxe",
@@ -13916,10 +13916,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-GG-008-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 3549.0
+          "price": 2089.0,
+          "compareAtPrice": 3539.0
         }
       ],
       "line": "Discover the allure of 50 blue orchids, beautifully arranged on a stan",
@@ -13974,10 +13974,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 1804.0,
+          "add": 1800.0,
           "sku": "MB-GG-009-GRD",
-          "price": 3733.0,
-          "compareAtPrice": 6219.0
+          "price": 3729.0,
+          "compareAtPrice": 6209.0
         },
         {
           "id": "luxe",
@@ -13985,10 +13985,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 3703.0,
+          "add": 3700.0,
           "sku": "MB-GG-009-LUX",
-          "price": 5632.0,
-          "compareAtPrice": 9389.0
+          "price": 5629.0,
+          "compareAtPrice": 9379.0
         }
       ],
       "line": "30 pink roses, white round box",
@@ -14063,10 +14063,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 2865.0,
+          "add": 2860.0,
           "sku": "MB-GG-010-LUX",
-          "price": 4364.0,
-          "compareAtPrice": 8909.0
+          "price": 4359.0,
+          "compareAtPrice": 8899.0
         }
       ],
       "line": "8 white lilies",
@@ -14137,9 +14137,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 2118.0,
+          "add": 2120.0,
           "sku": "MB-GG-011-GRD",
-          "price": 4377.0,
+          "price": 4379.0,
           "compareAtPrice": 7299.0
         },
         {
@@ -14148,9 +14148,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 4347.0,
+          "add": 4350.0,
           "sku": "MB-GG-011-LUX",
-          "price": 6606.0,
+          "price": 6609.0,
           "compareAtPrice": 11009.0
         }
       ],
@@ -14205,9 +14205,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1899.0,
+          "add": 1900.0,
           "sku": "MB-GG-012-GRD",
-          "price": 3928.0,
+          "price": 3929.0,
           "compareAtPrice": 9579.0
         },
         {
@@ -14216,9 +14216,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 3898.0,
+          "add": 3900.0,
           "sku": "MB-GG-012-LUX",
-          "price": 5927.0,
+          "price": 5929.0,
           "compareAtPrice": 14459.0
         }
       ],
@@ -14256,7 +14256,7 @@
       "name": "Zenith — 401 Rose Bouquet",
       "nameAr": "زينيث — باقة من 401 وردة",
       "room": "grand",
-      "price": 2830.0,
+      "price": 2829.0,
       "sizes": [
         {
           "id": "signature",
@@ -14266,7 +14266,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-GG-013-STD",
-          "price": 2830.0,
+          "price": 2829.0,
           "compareAtPrice": 4969.0
         }
       ],
@@ -14441,10 +14441,10 @@
           "nameAr": "غراند",
           "detail": "8 dark pink phalaenopsis orchid",
           "detailAr": "ضعف الكمية",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-PP-002-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 2729.0
+          "price": 1389.0,
+          "compareAtPrice": 2719.0
         },
         {
           "id": "luxe",
@@ -14452,10 +14452,10 @@
           "nameAr": "لوكس",
           "detail": "12 dark pink phalaenopsis orchid",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-PP-002-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 4099.0
+          "price": 2089.0,
+          "compareAtPrice": 4089.0
         }
       ],
       "line": "4 dark pink phalaenopsis orchid",
@@ -14585,9 +14585,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 341.0,
+          "add": 340.0,
           "sku": "MB-PP-004-GRD",
-          "price": 730.0,
+          "price": 729.0,
           "compareAtPrice": 1259.0
         },
         {
@@ -14655,9 +14655,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-PP-005-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 969.0
         },
         {
@@ -14666,9 +14666,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-PP-005-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1439.0
         }
       ],
@@ -14724,9 +14724,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-PP-006-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 3779.0
         },
         {
@@ -14735,9 +14735,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-PP-006-LUX",
-          "price": 2387.0,
+          "price": 2389.0,
           "compareAtPrice": 5679.0
         }
       ],
@@ -14800,9 +14800,9 @@
           "nameAr": "غراند",
           "detail": "2 stem purple phalaenopsis orchid plant",
           "detailAr": "ضعف الكمية",
-          "add": 208.0,
+          "add": 210.0,
           "sku": "MB-PP-007-GRD",
-          "price": 457.0,
+          "price": 459.0,
           "compareAtPrice": 1089.0
         },
         {
@@ -14811,10 +14811,10 @@
           "nameAr": "لوكس",
           "detail": "3 stem purple phalaenopsis orchid plant",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-PP-007-LUX",
-          "price": 676.0,
-          "compareAtPrice": 1609.0
+          "price": 679.0,
+          "compareAtPrice": 1619.0
         }
       ],
       "line": "1 stem purple phalaenopsis orchid plant",
@@ -14869,9 +14869,9 @@
           "nameAr": "غراند",
           "detail": "2 stem of dark pink phalaenopsis orchid plant",
           "detailAr": "ضعف الكمية",
-          "add": 218.0,
+          "add": 220.0,
           "sku": "MB-PP-008-GRD",
-          "price": 477.0,
+          "price": 479.0,
           "compareAtPrice": 809.0
         },
         {
@@ -14880,10 +14880,10 @@
           "nameAr": "لوكس",
           "detail": "3 stem of dark pink phalaenopsis orchid plant",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 447.0,
+          "add": 450.0,
           "sku": "MB-PP-008-LUX",
-          "price": 706.0,
-          "compareAtPrice": 1199.0
+          "price": 709.0,
+          "compareAtPrice": 1209.0
         }
       ],
       "line": "1 stem of dark pink phalaenopsis orchid plant",
@@ -14941,9 +14941,9 @@
           "nameAr": "غراند",
           "detail": "12 stems of white phalaenopsis orchid plant",
           "detailAr": "ضعف الكمية",
-          "add": 759.0,
+          "add": 760.0,
           "sku": "MB-PP-009-GRD",
-          "price": 1588.0,
+          "price": 1589.0,
           "compareAtPrice": 3239.0
         },
         {
@@ -14952,9 +14952,9 @@
           "nameAr": "لوكس",
           "detail": "18 stems of white phalaenopsis orchid plant",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 1558.0,
+          "add": 1560.0,
           "sku": "MB-PP-009-LUX",
-          "price": 2387.0,
+          "price": 2389.0,
           "compareAtPrice": 4869.0
         }
       ],
@@ -15014,9 +15014,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف الكمية",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-GM-027-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 929.0
         },
         {
@@ -15025,9 +15025,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف الكمية",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-GM-027-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1369.0
         }
       ],
@@ -15238,10 +15238,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-FB-001-GRD",
-          "price": 906.0,
-          "compareAtPrice": 1739.0
+          "price": 909.0,
+          "compareAtPrice": 1749.0
         },
         {
           "id": "luxe",
@@ -15314,10 +15314,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-FB-002-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 3319.0
+          "price": 1389.0,
+          "compareAtPrice": 3309.0
         },
         {
           "id": "luxe",
@@ -15325,10 +15325,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-FB-002-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 4979.0
+          "price": 2089.0,
+          "compareAtPrice": 4969.0
         }
       ],
       "line": "50 red roses, 24 pieces of Ferrero Rocher chocolates",
@@ -15385,9 +15385,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-FB-003-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1469.0
         },
         {
@@ -15396,9 +15396,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-FB-003-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2199.0
         }
       ],
@@ -15460,10 +15460,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-FB-004-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1059.0
+          "price": 609.0,
+          "compareAtPrice": 1049.0
         },
         {
           "id": "luxe",
@@ -15471,10 +15471,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-FB-004-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1569.0
+          "price": 909.0,
+          "compareAtPrice": 1559.0
         }
       ],
       "line": "10 Purple Orchids, paper packing with ribbon",
@@ -15586,10 +15586,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-FB-006-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1389.0
+          "price": 609.0,
+          "compareAtPrice": 1379.0
         },
         {
           "id": "luxe",
@@ -15597,10 +15597,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-FB-006-LUX",
-          "price": 912.0,
-          "compareAtPrice": 2069.0
+          "price": 909.0,
+          "compareAtPrice": 2059.0
         }
       ],
       "line": "3 fresh sunflowers, teddy bear",
@@ -15688,9 +15688,9 @@
           "nameAr": "Grand – 50 roses / Pink",
           "detail": "Grand – 50 roses / Pink",
           "detailAr": "Grand – 50 roses / Pink",
-          "add": 238.0,
+          "add": 240.0,
           "sku": "MB-FB-009-GRD-PIN",
-          "price": 917.0,
+          "price": 919.0,
           "compareAtPrice": 1669.0
         },
         {
@@ -15699,9 +15699,9 @@
           "nameAr": "Grand – 50 roses / White",
           "detail": "Grand – 50 roses / White",
           "detailAr": "Grand – 50 roses / White",
-          "add": 238.0,
+          "add": 240.0,
           "sku": "MB-FB-009-GRD-WHI",
-          "price": 917.0,
+          "price": 919.0,
           "compareAtPrice": 1669.0
         },
         {
@@ -15710,9 +15710,9 @@
           "nameAr": "Grand – 50 roses / Gold",
           "detail": "Grand – 50 roses / Gold",
           "detailAr": "Grand – 50 roses / Gold",
-          "add": 238.0,
+          "add": 240.0,
           "sku": "MB-FB-009-GRD-GOL",
-          "price": 917.0,
+          "price": 919.0,
           "compareAtPrice": 1669.0
         },
         {
@@ -15721,10 +15721,10 @@
           "nameAr": "Luxe – 70 roses / Pink",
           "detail": "Luxe – 70 roses / Pink",
           "detailAr": "Luxe – 70 roses / Pink",
-          "add": 553.0,
+          "add": 550.0,
           "sku": "MB-FB-009-LUX-PIN",
-          "price": 1232.0,
-          "compareAtPrice": 2239.0
+          "price": 1229.0,
+          "compareAtPrice": 2229.0
         },
         {
           "id": "mb-fb-009-lux-whi",
@@ -15732,10 +15732,10 @@
           "nameAr": "Luxe – 70 roses / White",
           "detail": "Luxe – 70 roses / White",
           "detailAr": "Luxe – 70 roses / White",
-          "add": 553.0,
+          "add": 550.0,
           "sku": "MB-FB-009-LUX-WHI",
-          "price": 1232.0,
-          "compareAtPrice": 2239.0
+          "price": 1229.0,
+          "compareAtPrice": 2229.0
         },
         {
           "id": "mb-fb-009-lux-gol",
@@ -15743,10 +15743,10 @@
           "nameAr": "Luxe – 70 roses / Gold",
           "detail": "Luxe – 70 roses / Gold",
           "detailAr": "Luxe – 70 roses / Gold",
-          "add": 553.0,
+          "add": 550.0,
           "sku": "MB-FB-009-LUX-GOL",
-          "price": 1232.0,
-          "compareAtPrice": 2239.0
+          "price": 1229.0,
+          "compareAtPrice": 2229.0
         }
       ],
       "line": "35 roses, helium balloons",
@@ -15853,10 +15853,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 475.0,
+          "add": 470.0,
           "sku": "MB-CG-001-GRD",
-          "price": 1004.0,
-          "compareAtPrice": 1829.0
+          "price": 999.0,
+          "compareAtPrice": 1819.0
         },
         {
           "id": "luxe",
@@ -15864,10 +15864,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 974.0,
+          "add": 970.0,
           "sku": "MB-CG-001-LUX",
-          "price": 1503.0,
-          "compareAtPrice": 2729.0
+          "price": 1499.0,
+          "compareAtPrice": 2719.0
         }
       ],
       "line": "32 Ferrero Rocher chocolates arranged as a bouquet, 18-inch (medium) t",
@@ -15903,7 +15903,7 @@
       "name": "Cocoa — Chocolate Bouquet with Small Teddy",
       "nameAr": "كوكو — باقة شوكولاتة مع دبدوب صغير",
       "room": "gifts",
-      "price": 273.0,
+      "price": 269.0,
       "sizes": [
         {
           "id": "signature",
@@ -15913,8 +15913,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-CG-002-SIG",
-          "price": 273.0,
-          "compareAtPrice": 569.0
+          "price": 269.0,
+          "compareAtPrice": 559.0
         },
         {
           "id": "grand",
@@ -15922,7 +15922,7 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 232.0,
+          "add": 236.0,
           "sku": "MB-CG-002-GRD",
           "price": 505.0,
           "compareAtPrice": 1049.0
@@ -15933,9 +15933,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 475.0,
+          "add": 480.0,
           "sku": "MB-CG-002-LUX",
-          "price": 748.0,
+          "price": 749.0,
           "compareAtPrice": 1559.0
         }
       ],
@@ -15960,7 +15960,7 @@
       "image": "/collection/cocoa-chocolate-bouquet-with-small-teddy-960.webp",
       "imageSmall": "/collection/cocoa-chocolate-bouquet-with-small-teddy-480.webp",
       "alt": "Cocoa — Chocolate Bouquet with Small Teddy - Surprise your loved one with a cuddly 12-inch Teddy Bear paired with a lavish bouquet of 32 Ferrero Rocher chocolates, by Maison Botanique",
-      "compareAtPrice": 569.0
+      "compareAtPrice": 559.0
     },
     {
       "id": "truffle-chocolate-bouquet-and-teddy",
@@ -15968,7 +15968,7 @@
       "name": "Truffle — Chocolate Bouquet & Teddy",
       "nameAr": "تروفل — باقة شوكولاتة ودبدوب",
       "room": "gifts",
-      "price": 273.0,
+      "price": 269.0,
       "sizes": [
         {
           "id": "signature",
@@ -15978,8 +15978,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-CG-003-SIG",
-          "price": 273.0,
-          "compareAtPrice": 499.0
+          "price": 269.0,
+          "compareAtPrice": 489.0
         },
         {
           "id": "grand",
@@ -15987,7 +15987,7 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 232.0,
+          "add": 236.0,
           "sku": "MB-CG-003-GRD",
           "price": 505.0,
           "compareAtPrice": 919.0
@@ -15998,9 +15998,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 475.0,
+          "add": 480.0,
           "sku": "MB-CG-003-LUX",
-          "price": 748.0,
+          "price": 749.0,
           "compareAtPrice": 1359.0
         }
       ],
@@ -16025,7 +16025,7 @@
       "image": "/collection/truffle-chocolate-bouquet-and-teddy-960.webp",
       "imageSmall": "/collection/truffle-chocolate-bouquet-and-teddy-480.webp",
       "alt": "Truffle — Chocolate Bouquet & Teddy - A delightful combo: a 12-inch Blue Teddy paired with a stunning bouquet of 32 Ferrero Rocher chocolates, by Maison Botanique",
-      "compareAtPrice": 499.0
+      "compareAtPrice": 489.0
     },
     {
       "id": "gilded-box-of-6-ferrero-rocher",
@@ -16052,10 +16052,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 451.0,
+          "add": 454.0,
           "sku": "MB-CG-004-GRD",
-          "price": 956.0,
-          "compareAtPrice": 1649.0
+          "price": 959.0,
+          "compareAtPrice": 1659.0
         },
         {
           "id": "luxe",
@@ -16063,9 +16063,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 926.0,
+          "add": 924.0,
           "sku": "MB-CG-004-LUX",
-          "price": 1431.0,
+          "price": 1429.0,
           "compareAtPrice": 2469.0
         }
       ],
@@ -16100,7 +16100,7 @@
       "name": "Cuddle — Lindt Assorted Box with Small Teddy",
       "nameAr": "كادل — علبة ليندت مشكّلة مع دبدوب صغير",
       "room": "gifts",
-      "price": 223.0,
+      "price": 219.0,
       "sizes": [
         {
           "id": "signature",
@@ -16110,8 +16110,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-CG-005-SIG",
-          "price": 223.0,
-          "compareAtPrice": 389.0
+          "price": 219.0,
+          "compareAtPrice": 379.0
         },
         {
           "id": "grand",
@@ -16119,9 +16119,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 184.0,
+          "add": 190.0,
           "sku": "MB-CG-005-GRD",
-          "price": 407.0,
+          "price": 409.0,
           "compareAtPrice": 709.0
         },
         {
@@ -16130,9 +16130,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 377.0,
+          "add": 380.0,
           "sku": "MB-CG-005-LUX",
-          "price": 600.0,
+          "price": 599.0,
           "compareAtPrice": 1049.0
         }
       ],
@@ -16161,7 +16161,7 @@
       "image": "/collection/cuddle-lindt-assorted-box-with-small-teddy-960.webp",
       "imageSmall": "/collection/cuddle-lindt-assorted-box-with-small-teddy-480.webp",
       "alt": "Cuddle — Lindt Assorted Box with Small Teddy - 12-inch teddy bear, by Maison Botanique",
-      "compareAtPrice": 389.0
+      "compareAtPrice": 379.0
     },
     {
       "id": "hazel-ferrero-rocher-bouquet",
@@ -16188,10 +16188,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 94.0,
+          "add": 90.0,
           "sku": "MB-CG-006-GRD",
-          "price": 223.0,
-          "compareAtPrice": 469.0
+          "price": 219.0,
+          "compareAtPrice": 459.0
         },
         {
           "id": "luxe",
@@ -16199,10 +16199,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 193.0,
+          "add": 190.0,
           "sku": "MB-CG-006-LUX",
-          "price": 322.0,
-          "compareAtPrice": 669.0
+          "price": 319.0,
+          "compareAtPrice": 659.0
         }
       ],
       "line": "16 Pcs Ferrero Rocher Chocolates, tied with ribbons",
@@ -16255,10 +16255,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 85.0,
+          "add": 80.0,
           "sku": "MB-CG-007-GRD",
-          "price": 204.0,
-          "compareAtPrice": 489.0
+          "price": 199.0,
+          "compareAtPrice": 479.0
         },
         {
           "id": "luxe",
@@ -16266,10 +16266,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 174.0,
+          "add": 170.0,
           "sku": "MB-CG-007-LUX",
-          "price": 293.0,
-          "compareAtPrice": 699.0
+          "price": 289.0,
+          "compareAtPrice": 689.0
         }
       ],
       "line": "Ferrero Rocher 24s Chocolate Box",
@@ -16371,9 +16371,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 531.0,
+          "add": 530.0,
           "sku": "MB-CG-009-GRD",
-          "price": 1120.0,
+          "price": 1119.0,
           "compareAtPrice": 2799.0
         },
         {
@@ -16443,9 +16443,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 351.0,
+          "add": 350.0,
           "sku": "MB-CG-010-GRD",
-          "price": 750.0,
+          "price": 749.0,
           "compareAtPrice": 1879.0
         },
         {
@@ -16518,9 +16518,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-CG-011-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1369.0
         },
         {
@@ -16529,9 +16529,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-CG-011-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 2039.0
         }
       ],
@@ -16589,9 +16589,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-CG-012-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1509.0
         },
         {
@@ -16600,9 +16600,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-CG-012-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 2259.0
         }
       ],
@@ -16665,9 +16665,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 949.0,
+          "add": 950.0,
           "sku": "MB-CG-013-GRD",
-          "price": 1978.0,
+          "price": 1979.0,
           "compareAtPrice": 4299.0
         },
         {
@@ -16676,9 +16676,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1948.0,
+          "add": 1950.0,
           "sku": "MB-CG-013-LUX",
-          "price": 2977.0,
+          "price": 2979.0,
           "compareAtPrice": 6469.0
         }
       ],
@@ -16749,10 +16749,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 895.0,
+          "add": 890.0,
           "sku": "MB-CG-014-LUX",
-          "price": 1384.0,
-          "compareAtPrice": 2469.0
+          "price": 1379.0,
+          "compareAtPrice": 2459.0
         }
       ],
       "line": "20 pink and white tulips in glass vase with teddy bear and Pistache 16",
@@ -16807,10 +16807,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 337.0,
+          "add": 334.0,
           "sku": "MB-CG-015-GRD",
-          "price": 722.0,
-          "compareAtPrice": 1339.0
+          "price": 719.0,
+          "compareAtPrice": 1329.0
         },
         {
           "id": "luxe",
@@ -16818,9 +16818,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 692.0,
+          "add": 694.0,
           "sku": "MB-CG-015-LUX",
-          "price": 1077.0,
+          "price": 1079.0,
           "compareAtPrice": 1999.0
         }
       ],
@@ -16928,10 +16928,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 493.0,
+          "add": 490.0,
           "sku": "MB-CG-017-GRD",
-          "price": 1042.0,
-          "compareAtPrice": 2609.0
+          "price": 1039.0,
+          "compareAtPrice": 2599.0
         },
         {
           "id": "luxe",
@@ -16939,9 +16939,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1012.0,
+          "add": 1010.0,
           "sku": "MB-CG-017-LUX",
-          "price": 1561.0,
+          "price": 1559.0,
           "compareAtPrice": 3899.0
         }
       ],
@@ -16996,10 +16996,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-CG-018-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1389.0
+          "price": 609.0,
+          "compareAtPrice": 1379.0
         },
         {
           "id": "luxe",
@@ -17007,10 +17007,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-CG-018-LUX",
-          "price": 912.0,
-          "compareAtPrice": 2069.0
+          "price": 909.0,
+          "compareAtPrice": 2059.0
         }
       ],
       "line": "5 Stems of Fresh Blue Delphinium, white teddy bear with cute t-shirt",
@@ -17048,7 +17048,7 @@
       "name": "Honeybear — Teddy with 16 Ferrero Rocher",
       "nameAr": "هانيبير — دبدوب مع 16 قطعة فيريرو روشيه",
       "room": "gifts",
-      "price": 173.0,
+      "price": 169.0,
       "sizes": [
         {
           "id": "mb-cg-019-std-sig",
@@ -17058,8 +17058,8 @@
           "detailAr": "Standard / Signature",
           "add": 0.0,
           "sku": "MB-CG-019-STD-SIG",
-          "price": 173.0,
-          "compareAtPrice": 319.0
+          "price": 169.0,
+          "compareAtPrice": 309.0
         },
         {
           "id": "mb-cg-019-std-grd",
@@ -17067,7 +17067,7 @@
           "nameAr": "Standard / Grand",
           "detail": "Standard / Grand",
           "detailAr": "Standard / Grand",
-          "add": 136.0,
+          "add": 140.0,
           "sku": "MB-CG-019-STD-GRD",
           "price": 309.0,
           "compareAtPrice": 559.0
@@ -17078,10 +17078,10 @@
           "nameAr": "Standard / Luxe",
           "detail": "Standard / Luxe",
           "detailAr": "Standard / Luxe",
-          "add": 279.0,
+          "add": 280.0,
           "sku": "MB-CG-019-STD-LUX",
-          "price": 452.0,
-          "compareAtPrice": 819.0
+          "price": 449.0,
+          "compareAtPrice": 809.0
         },
         {
           "id": "mb-cg-019-pnk-sig",
@@ -17091,8 +17091,8 @@
           "detailAr": "Pink / Signature",
           "add": 0.0,
           "sku": "MB-CG-019-PNK-SIG",
-          "price": 173.0,
-          "compareAtPrice": 319.0
+          "price": 169.0,
+          "compareAtPrice": 309.0
         },
         {
           "id": "mb-cg-019-pnk-grd",
@@ -17100,7 +17100,7 @@
           "nameAr": "Pink / Grand",
           "detail": "Pink / Grand",
           "detailAr": "Pink / Grand",
-          "add": 136.0,
+          "add": 140.0,
           "sku": "MB-CG-019-PNK-GRD",
           "price": 309.0,
           "compareAtPrice": 559.0
@@ -17111,10 +17111,10 @@
           "nameAr": "Pink / Luxe",
           "detail": "Pink / Luxe",
           "detailAr": "Pink / Luxe",
-          "add": 279.0,
+          "add": 280.0,
           "sku": "MB-CG-019-PNK-LUX",
-          "price": 452.0,
-          "compareAtPrice": 819.0
+          "price": 449.0,
+          "compareAtPrice": 809.0
         }
       ],
       "line": "12-inch teddy bear (Standard or Pink), box of 16 Ferrero Rocher chocol",
@@ -17140,7 +17140,7 @@
       "image": "/collection/honeybear-teddy-with-16-ferrero-rocher-960.webp",
       "imageSmall": "/collection/honeybear-teddy-with-16-ferrero-rocher-480.webp",
       "alt": "Honeybear — Teddy with 16 Ferrero Rocher - 12-inch teddy bear (Standard or Pink), by Maison Botanique",
-      "compareAtPrice": 319.0
+      "compareAtPrice": 309.0
     },
     {
       "id": "pantry-fruit-biscuit-and-chocolate-basket",
@@ -17195,7 +17195,7 @@
       "name": "Celebration — Pink Teddy, Cake & Balloons",
       "nameAr": "سيليبريشن — دبدوب وردي مع كعكة وبالونات",
       "room": "gifts",
-      "price": 333.0,
+      "price": 329.0,
       "sizes": [
         {
           "id": "signature",
@@ -17205,8 +17205,8 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-CD-001-SIG",
-          "price": 333.0,
-          "compareAtPrice": 779.0
+          "price": 329.0,
+          "compareAtPrice": 769.0
         },
         {
           "id": "grand",
@@ -17214,9 +17214,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 288.0,
+          "add": 290.0,
           "sku": "MB-CD-001-GRD",
-          "price": 621.0,
+          "price": 619.0,
           "compareAtPrice": 1439.0
         },
         {
@@ -17225,10 +17225,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 591.0,
+          "add": 590.0,
           "sku": "MB-CD-001-LUX",
-          "price": 924.0,
-          "compareAtPrice": 2149.0
+          "price": 919.0,
+          "compareAtPrice": 2139.0
         }
       ],
       "line": "12-inch pink teddy, 1 kg chocolate cake",
@@ -17257,7 +17257,7 @@
       "image": "/collection/celebration-pink-teddy-cake-and-balloons-960.webp",
       "imageSmall": "/collection/celebration-pink-teddy-cake-and-balloons-480.webp",
       "alt": "Celebration — Pink Teddy, Cake & Balloons - 12-inch pink teddy, by Maison Botanique",
-      "compareAtPrice": 779.0
+      "compareAtPrice": 769.0
     },
     {
       "id": "frosting-pink-teddy-cake-and-chocolate",
@@ -17265,7 +17265,7 @@
       "name": "Frosting — Pink Teddy, Cake & Chocolate",
       "nameAr": "فروستينغ — دبدوب وردي مع كعكة وشوكولاتة",
       "room": "gifts",
-      "price": 411.0,
+      "price": 409.0,
       "sizes": [
         {
           "id": "signature",
@@ -17275,7 +17275,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-CD-002-SIG",
-          "price": 411.0,
+          "price": 409.0,
           "compareAtPrice": 819.0
         },
         {
@@ -17284,10 +17284,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 362.0,
+          "add": 360.0,
           "sku": "MB-CD-002-GRD",
-          "price": 773.0,
-          "compareAtPrice": 1549.0
+          "price": 769.0,
+          "compareAtPrice": 1539.0
         },
         {
           "id": "luxe",
@@ -17295,10 +17295,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 743.0,
+          "add": 740.0,
           "sku": "MB-CD-002-LUX",
-          "price": 1154.0,
-          "compareAtPrice": 2309.0
+          "price": 1149.0,
+          "compareAtPrice": 2299.0
         }
       ],
       "line": "12-inch pink teddy, 24 Ferrero Rocher chocolates",
@@ -17354,9 +17354,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1139.0,
+          "add": 1140.0,
           "sku": "MB-FT-001-GRD",
-          "price": 2368.0,
+          "price": 2369.0,
           "compareAtPrice": 4639.0
         },
         {
@@ -17365,9 +17365,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 2338.0,
+          "add": 2340.0,
           "sku": "MB-FT-001-LUX",
-          "price": 3567.0,
+          "price": 3569.0,
           "compareAtPrice": 6989.0
         }
       ],
@@ -17438,10 +17438,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1609.0,
+          "add": 1604.0,
           "sku": "MB-FT-002-LUX",
-          "price": 2464.0,
-          "compareAtPrice": 4829.0
+          "price": 2459.0,
+          "compareAtPrice": 4819.0
         }
       ],
       "line": "30 Red Roses with Eucalyptus in a Glass Vase, 25 red roses in a black ",
@@ -17500,10 +17500,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 1177.0,
+          "add": 1180.0,
           "sku": "MB-FT-003-GRD",
-          "price": 2446.0,
-          "compareAtPrice": 5819.0
+          "price": 2449.0,
+          "compareAtPrice": 5829.0
         },
         {
           "id": "luxe",
@@ -17570,10 +17570,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 727.0,
+          "add": 724.0,
           "sku": "MB-FT-004-GRD",
-          "price": 1522.0,
-          "compareAtPrice": 2819.0
+          "price": 1519.0,
+          "compareAtPrice": 2809.0
         },
         {
           "id": "luxe",
@@ -17581,9 +17581,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1492.0,
+          "add": 1494.0,
           "sku": "MB-FT-004-LUX",
-          "price": 2287.0,
+          "price": 2289.0,
           "compareAtPrice": 4239.0
         }
       ],
@@ -17643,9 +17643,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 398.0,
+          "add": 400.0,
           "sku": "MB-FT-005-GRD",
-          "price": 847.0,
+          "price": 849.0,
           "compareAtPrice": 1689.0
         },
         {
@@ -17654,10 +17654,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 817.0,
+          "add": 820.0,
           "sku": "MB-FT-005-LUX",
-          "price": 1266.0,
-          "compareAtPrice": 2529.0
+          "price": 1269.0,
+          "compareAtPrice": 2539.0
         }
       ],
       "line": "5 Pink Lilies, premium wrapping",
@@ -17718,9 +17718,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 522.0,
+          "add": 520.0,
           "sku": "MB-FT-006-GRD",
-          "price": 1101.0,
+          "price": 1099.0,
           "compareAtPrice": 2749.0
         },
         {
@@ -17729,9 +17729,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1071.0,
+          "add": 1070.0,
           "sku": "MB-FT-006-LUX",
-          "price": 1650.0,
+          "price": 1649.0,
           "compareAtPrice": 4129.0
         }
       ],
@@ -17789,10 +17789,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 464.0,
+          "add": 460.0,
           "sku": "MB-FT-007-GRD",
-          "price": 983.0,
-          "compareAtPrice": 2189.0
+          "price": 979.0,
+          "compareAtPrice": 2179.0
         },
         {
           "id": "luxe",
@@ -17800,10 +17800,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 953.0,
+          "add": 950.0,
           "sku": "MB-FT-007-LUX",
-          "price": 1472.0,
-          "compareAtPrice": 3269.0
+          "price": 1469.0,
+          "compareAtPrice": 3259.0
         }
       ],
       "line": "7 stems of red carnations, 5 stems of white chrysanthemums, red cherri",
@@ -17856,10 +17856,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 347.0,
+          "add": 344.0,
           "sku": "MB-FT-009-GRD",
-          "price": 742.0,
-          "compareAtPrice": 1769.0
+          "price": 739.0,
+          "compareAtPrice": 1759.0
         },
         {
           "id": "luxe",
@@ -17867,9 +17867,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 712.0,
+          "add": 714.0,
           "sku": "MB-FT-009-LUX",
-          "price": 1107.0,
+          "price": 1109.0,
           "compareAtPrice": 2639.0
         }
       ],
@@ -17931,9 +17931,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 949.0,
+          "add": 950.0,
           "sku": "MB-FT-010-GRD",
-          "price": 1978.0,
+          "price": 1979.0,
           "compareAtPrice": 4499.0
         },
         {
@@ -17942,9 +17942,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1948.0,
+          "add": 1950.0,
           "sku": "MB-FT-010-LUX",
-          "price": 2977.0,
+          "price": 2979.0,
           "compareAtPrice": 6769.0
         }
       ],
@@ -18008,10 +18008,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 347.0,
+          "add": 344.0,
           "sku": "MB-FT-011-GRD",
-          "price": 742.0,
-          "compareAtPrice": 1459.0
+          "price": 739.0,
+          "compareAtPrice": 1449.0
         },
         {
           "id": "luxe",
@@ -18019,9 +18019,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 712.0,
+          "add": 714.0,
           "sku": "MB-FT-011-LUX",
-          "price": 1107.0,
+          "price": 1109.0,
           "compareAtPrice": 2169.0
         }
       ],
@@ -18082,10 +18082,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 854.0,
+          "add": 850.0,
           "sku": "MB-FT-012-GRD",
-          "price": 1783.0,
-          "compareAtPrice": 3719.0
+          "price": 1779.0,
+          "compareAtPrice": 3709.0
         },
         {
           "id": "luxe",
@@ -18093,10 +18093,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1753.0,
+          "add": 1750.0,
           "sku": "MB-FT-012-LUX",
-          "price": 2682.0,
-          "compareAtPrice": 5589.0
+          "price": 2679.0,
+          "compareAtPrice": 5579.0
         }
       ],
       "line": "100 Red Roses, 6 pcs pistache petite indulgence chocolate box",
@@ -18152,10 +18152,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-FT-013-GRD",
-          "price": 906.0,
-          "compareAtPrice": 1809.0
+          "price": 909.0,
+          "compareAtPrice": 1819.0
         },
         {
           "id": "luxe",
@@ -18228,9 +18228,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 432.0,
+          "add": 434.0,
           "sku": "MB-FT-014-GRD",
-          "price": 917.0,
+          "price": 919.0,
           "compareAtPrice": 2289.0
         },
         {
@@ -18239,10 +18239,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 887.0,
+          "add": 884.0,
           "sku": "MB-FT-014-LUX",
-          "price": 1372.0,
-          "compareAtPrice": 3429.0
+          "price": 1369.0,
+          "compareAtPrice": 3419.0
         }
       ],
       "line": "20 Red Roses, clear glass vase",
@@ -18312,9 +18312,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 739.0,
+          "add": 740.0,
           "sku": "MB-FT-015-LUX",
-          "price": 1148.0,
+          "price": 1149.0,
           "compareAtPrice": 2389.0
         }
       ],
@@ -18376,10 +18376,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-FT-016-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1819.0
+          "price": 999.0,
+          "compareAtPrice": 1809.0
         },
         {
           "id": "luxe",
@@ -18387,10 +18387,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-FT-016-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2729.0
+          "price": 1499.0,
+          "compareAtPrice": 2719.0
         }
       ],
       "line": "20 White Roses with Chocolate Mousse Cake and Balloons",
@@ -18496,9 +18496,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-FT-018-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 929.0
         },
         {
@@ -18507,9 +18507,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-FT-018-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1369.0
         }
       ],
@@ -18581,10 +18581,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 895.0,
+          "add": 890.0,
           "sku": "MB-FT-019-LUX",
-          "price": 1384.0,
-          "compareAtPrice": 2389.0
+          "price": 1379.0,
+          "compareAtPrice": 2379.0
         }
       ],
       "line": "1 blue hydrangea",
@@ -18645,9 +18645,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 398.0,
+          "add": 400.0,
           "sku": "MB-FT-020-GRD",
-          "price": 847.0,
+          "price": 849.0,
           "compareAtPrice": 2069.0
         },
         {
@@ -18656,10 +18656,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 817.0,
+          "add": 820.0,
           "sku": "MB-FT-020-LUX",
-          "price": 1266.0,
-          "compareAtPrice": 3089.0
+          "price": 1269.0,
+          "compareAtPrice": 3099.0
         }
       ],
       "line": "20 Fresh Red Roses",
@@ -18716,10 +18716,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-FT-021-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1789.0
+          "price": 999.0,
+          "compareAtPrice": 1779.0
         },
         {
           "id": "luxe",
@@ -18727,10 +18727,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-FT-021-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2679.0
+          "price": 1499.0,
+          "compareAtPrice": 2669.0
         }
       ],
       "line": "10 Sunflowers Bouquet, 25 pcs pistache signature temptation chocolate ",
@@ -18788,9 +18788,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-FT-022-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2999.0
         },
         {
@@ -18799,9 +18799,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-FT-022-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 4489.0
         }
       ],
@@ -18859,9 +18859,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 332.0,
+          "add": 330.0,
           "sku": "MB-FT-023-GRD",
-          "price": 711.0,
+          "price": 709.0,
           "compareAtPrice": 1269.0
         },
         {
@@ -18870,9 +18870,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 681.0,
+          "add": 680.0,
           "sku": "MB-FT-023-LUX",
-          "price": 1060.0,
+          "price": 1059.0,
           "compareAtPrice": 1889.0
         }
       ],
@@ -18931,10 +18931,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 275.0,
+          "add": 270.0,
           "sku": "MB-FT-024-GRD",
-          "price": 594.0,
-          "compareAtPrice": 1079.0
+          "price": 589.0,
+          "compareAtPrice": 1069.0
         },
         {
           "id": "luxe",
@@ -18942,10 +18942,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 564.0,
+          "add": 560.0,
           "sku": "MB-FT-024-LUX",
-          "price": 883.0,
-          "compareAtPrice": 1609.0
+          "price": 879.0,
+          "compareAtPrice": 1599.0
         }
       ],
       "line": "20 Premium Red Roses, dramatic black paper wrapping",
@@ -19006,10 +19006,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 503.0,
+          "add": 500.0,
           "sku": "MB-FT-025-GRD",
-          "price": 1062.0,
-          "compareAtPrice": 1829.0
+          "price": 1059.0,
+          "compareAtPrice": 1819.0
         },
         {
           "id": "luxe",
@@ -19017,9 +19017,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1032.0,
+          "add": 1030.0,
           "sku": "MB-FT-025-LUX",
-          "price": 1591.0,
+          "price": 1589.0,
           "compareAtPrice": 2739.0
         }
       ],
@@ -19085,10 +19085,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 417.0,
+          "add": 420.0,
           "sku": "MB-FT-026-GRD",
-          "price": 886.0,
-          "compareAtPrice": 1669.0
+          "price": 889.0,
+          "compareAtPrice": 1679.0
         },
         {
           "id": "luxe",
@@ -19162,9 +19162,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 379.0,
+          "add": 380.0,
           "sku": "MB-FT-027-GRD",
-          "price": 808.0,
+          "price": 809.0,
           "compareAtPrice": 1969.0
         },
         {
@@ -19173,9 +19173,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 778.0,
+          "add": 780.0,
           "sku": "MB-FT-027-LUX",
-          "price": 1207.0,
+          "price": 1209.0,
           "compareAtPrice": 2949.0
         }
       ],
@@ -19234,10 +19234,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 347.0,
+          "add": 344.0,
           "sku": "MB-FT-028-GRD",
-          "price": 742.0,
-          "compareAtPrice": 1809.0
+          "price": 739.0,
+          "compareAtPrice": 1799.0
         },
         {
           "id": "luxe",
@@ -19245,9 +19245,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 712.0,
+          "add": 714.0,
           "sku": "MB-FT-028-LUX",
-          "price": 1107.0,
+          "price": 1109.0,
           "compareAtPrice": 2699.0
         }
       ],
@@ -19303,10 +19303,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 499.0,
+          "add": 494.0,
           "sku": "MB-FT-029-GRD",
-          "price": 1054.0,
-          "compareAtPrice": 2029.0
+          "price": 1049.0,
+          "compareAtPrice": 2019.0
         },
         {
           "id": "luxe",
@@ -19375,10 +19375,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 465.0,
+          "add": 460.0,
           "sku": "MB-FT-030-GRD",
-          "price": 984.0,
-          "compareAtPrice": 1789.0
+          "price": 979.0,
+          "compareAtPrice": 1779.0
         },
         {
           "id": "luxe",
@@ -19386,10 +19386,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 954.0,
+          "add": 950.0,
           "sku": "MB-FT-030-LUX",
-          "price": 1473.0,
-          "compareAtPrice": 2679.0
+          "price": 1469.0,
+          "compareAtPrice": 2669.0
         }
       ],
       "line": "20 Pink Tulips",
@@ -19448,10 +19448,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-FT-031-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1199.0
+          "price": 609.0,
+          "compareAtPrice": 1189.0
         },
         {
           "id": "luxe",
@@ -19459,10 +19459,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-FT-031-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1789.0
+          "price": 909.0,
+          "compareAtPrice": 1779.0
         }
       ],
       "line": "20 White Roses with Ferrero Rocher 24 Pcs",
@@ -19516,10 +19516,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-FT-032-GRD",
-          "price": 906.0,
-          "compareAtPrice": 2059.0
+          "price": 909.0,
+          "compareAtPrice": 2069.0
         },
         {
           "id": "luxe",
@@ -19588,10 +19588,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 547.0,
+          "add": 544.0,
           "sku": "MB-FT-033-GRD",
-          "price": 1152.0,
-          "compareAtPrice": 2679.0
+          "price": 1149.0,
+          "compareAtPrice": 2669.0
         },
         {
           "id": "luxe",
@@ -19599,9 +19599,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1122.0,
+          "add": 1124.0,
           "sku": "MB-FT-033-LUX",
-          "price": 1727.0,
+          "price": 1729.0,
           "compareAtPrice": 4019.0
         }
       ],
@@ -19666,10 +19666,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-FT-034-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1359.0
+          "price": 609.0,
+          "compareAtPrice": 1349.0
         },
         {
           "id": "luxe",
@@ -19677,10 +19677,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-FT-034-LUX",
-          "price": 912.0,
-          "compareAtPrice": 2029.0
+          "price": 909.0,
+          "compareAtPrice": 2019.0
         }
       ],
       "line": "Blue Delphinium with Pistache 16 Pcs Chocolate Box",
@@ -19741,10 +19741,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 505.0,
+          "add": 500.0,
           "sku": "MB-FT-035-LUX",
-          "price": 794.0,
-          "compareAtPrice": 1659.0
+          "price": 789.0,
+          "compareAtPrice": 1649.0
         }
       ],
       "line": "Bouquet of 1 Blue Hydrangea & 12 Pink & White Roses in a nice wrapping",
@@ -19801,10 +19801,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 617.0,
+          "add": 620.0,
           "sku": "MB-HF-001-GRD",
-          "price": 1296.0,
-          "compareAtPrice": 2819.0
+          "price": 1299.0,
+          "compareAtPrice": 2829.0
         },
         {
           "id": "luxe",
@@ -20062,7 +20062,7 @@
       "name": "Palmyra — 550g Premium Dates Box",
       "nameAr": "بالميرا — علبة تمر فاخر 550 غرام",
       "room": "hampers",
-      "price": 260.0,
+      "price": 259.0,
       "sizes": [
         {
           "id": "signature",
@@ -20072,7 +20072,7 @@
           "detailAr": "كما في الصورة",
           "add": 0.0,
           "sku": "MB-HF-008-STD",
-          "price": 260.0,
+          "price": 259.0,
           "compareAtPrice": 479.0
         }
       ],
@@ -20457,9 +20457,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 569.0,
+          "add": 570.0,
           "sku": "MB-TC-002-GRD",
-          "price": 1198.0,
+          "price": 1199.0,
           "compareAtPrice": 2259.0
         },
         {
@@ -20468,9 +20468,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1168.0,
+          "add": 1170.0,
           "sku": "MB-TC-002-LUX",
-          "price": 1797.0,
+          "price": 1799.0,
           "compareAtPrice": 3389.0
         }
       ],
@@ -20531,9 +20531,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 189.0,
+          "add": 190.0,
           "sku": "MB-TC-003-GRD",
-          "price": 418.0,
+          "price": 419.0,
           "compareAtPrice": 729.0
         },
         {
@@ -20542,9 +20542,9 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 388.0,
+          "add": 390.0,
           "sku": "MB-TC-003-LUX",
-          "price": 617.0,
+          "price": 619.0,
           "compareAtPrice": 1079.0
         }
       ],
@@ -20608,9 +20608,9 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 208.0,
+          "add": 210.0,
           "sku": "MB-TC-004-GRD",
-          "price": 457.0,
+          "price": 459.0,
           "compareAtPrice": 849.0
         },
         {
@@ -20619,10 +20619,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 427.0,
+          "add": 430.0,
           "sku": "MB-TC-004-LUX",
-          "price": 676.0,
-          "compareAtPrice": 1249.0
+          "price": 679.0,
+          "compareAtPrice": 1259.0
         }
       ],
       "line": "3 fresh sunflowers, teddy bear",
@@ -20685,10 +20685,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 664.0,
+          "add": 660.0,
           "sku": "MB-TC-005-GRD",
-          "price": 1393.0,
-          "compareAtPrice": 3399.0
+          "price": 1389.0,
+          "compareAtPrice": 3389.0
         },
         {
           "id": "luxe",
@@ -20696,10 +20696,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 1363.0,
+          "add": 1360.0,
           "sku": "MB-TC-005-LUX",
-          "price": 2092.0,
-          "compareAtPrice": 5099.0
+          "price": 2089.0,
+          "compareAtPrice": 5089.0
         }
       ],
       "line": "20 White & Pink Tulips, white jumbo teddy bear",
@@ -20757,10 +20757,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 284.0,
+          "add": 280.0,
           "sku": "MB-TC-006-GRD",
-          "price": 613.0,
-          "compareAtPrice": 1299.0
+          "price": 609.0,
+          "compareAtPrice": 1289.0
         },
         {
           "id": "luxe",
@@ -20768,10 +20768,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 583.0,
+          "add": 580.0,
           "sku": "MB-TC-006-LUX",
-          "price": 912.0,
-          "compareAtPrice": 1939.0
+          "price": 909.0,
+          "compareAtPrice": 1929.0
         }
       ],
       "line": "8 white and peach roses, teddy bear",
@@ -20836,10 +20836,10 @@
           "nameAr": "غراند",
           "detail": "double the quantity",
           "detailAr": "ضعف كمية طقم سيغنتشر",
-          "add": 474.0,
+          "add": 470.0,
           "sku": "MB-TC-007-GRD",
-          "price": 1003.0,
-          "compareAtPrice": 1889.0
+          "price": 999.0,
+          "compareAtPrice": 1879.0
         },
         {
           "id": "luxe",
@@ -20847,10 +20847,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 973.0,
+          "add": 970.0,
           "sku": "MB-TC-007-LUX",
-          "price": 1502.0,
-          "compareAtPrice": 2829.0
+          "price": 1499.0,
+          "compareAtPrice": 2819.0
         }
       ],
       "line": "5 pink lilies, clear glass vase",
@@ -20979,10 +20979,10 @@
           "nameAr": "لوكس",
           "detail": "triple the quantity",
           "detailAr": "ثلاثة أضعاف كمية طقم سيغنتشر",
-          "add": 525.0,
+          "add": 520.0,
           "sku": "MB-TC-009-LUX",
-          "price": 824.0,
-          "compareAtPrice": 1399.0
+          "price": 819.0,
+          "compareAtPrice": 1389.0
         }
       ],
       "line": "White and peach roses, teddy bear",

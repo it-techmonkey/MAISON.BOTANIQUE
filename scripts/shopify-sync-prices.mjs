@@ -2,7 +2,7 @@
 /**
  * Makes the LIVE Shopify selling and struck-through ("compare at") prices equal the price ledger,
  * catalog/shopify-export/variant-prices.csv, and changes nothing else. Variants are matched by SKU; a variant
- * that is not in the ledger (the Ferrero add-on, seasonal pieces, hamper parts) is never touched, nor is an archived product.
+ * that is in neither the ledger nor the seasonal file (the Ferrero add-on, hamper parts) is never touched, nor is an archived product.
  *
  *   npm run shopify:prices                 # dry run: reads Shopify, writes nothing
  *   npm run shopify:prices -- --apply      # updates the variants that differ
@@ -66,6 +66,14 @@ const ledger = new Map(lines.map((line) => {
   if (!row.sku || !Number.isFinite(price) || !Number.isFinite(compareAt)) throw new Error(`Bad ledger row: ${line}`);
   return [row.sku, { price, compareAt }];
 }));
+// The seasonal pieces keep their own prices in src/data/seasonal-products.json (check_prices.py compares them the same way).
+const seasonal = JSON.parse(await readFile(path.join(ROOT, 'src', 'data', 'seasonal-products.json'), 'utf8'));
+for (const product of seasonal.products) {
+  for (const size of product.sizes) {
+    if (!size.sku || ledger.has(size.sku)) continue;
+    ledger.set(size.sku, { price: Number(size.price), compareAt: Number(size.compareAtPrice) });
+  }
+}
 
 const changes = new Map(); // product id -> { handle, variants: [{ id, sku, price, compareAtPrice, from }] }
 const seen = new Set();

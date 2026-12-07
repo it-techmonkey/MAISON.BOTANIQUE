@@ -87,12 +87,6 @@ test('during the sale the bag offers the welcome sign-up, and an old code is ign
   expect(offerCalls).toEqual([]);
 });
 
-test('Alam boxes can be delivered until Sunday 6 December', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-12-05T10:00:00+04:00'));
-  await openProduct(page, 'alam-heart-uae-flag-roses');
-  await expect(page.locator('.dl-picker-product')).toContainText('Sun 6 Dec');
-});
-
 test('after 31 December the usual hero and welcome offer return', async ({ page }) => {
   await page.clock.setFixedTime(after);
   await page.goto('/');

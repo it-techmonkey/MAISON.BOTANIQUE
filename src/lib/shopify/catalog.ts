@@ -13,7 +13,8 @@ import giftsForHer from '@/data/gifts-for-her.json';
 import { previewAddonProduct } from '@/lib/addon-products';
 import { slugify } from '@/lib/format';
 import { roomOf } from '@/lib/catalog-groups';
-import { withSeasonalPreview } from '@/lib/seasonal';
+import { withSeasonalPreview, withoutEndedSeasonal } from '@/lib/seasonal';
+import { dubaiNow } from '@/lib/delivery';
 import type { Catalog, Collection, Product, ProductCustomField, ProductFormat, ProductRoom, ProductSize } from '@/lib/types';
 import { isShopifyConfigured, shopifyConfig, shopifyConfigError } from './config';
 import { storefrontFetch } from './storefront';
@@ -384,7 +385,7 @@ async function exportCatalog(): Promise<Catalog> {
       answerSummary: '', answerSummaryAr: '', faq: [],
     };
   });
-  return { source: 'sample', products: [...withSeasonalPreview(inDisplayOrder(products)), previewAddonProduct()], collections: [] };
+  return { source: 'sample', products: [...withoutEndedSeasonal(withSeasonalPreview(inDisplayOrder(products)), dubaiNow().date), previewAddonProduct()], collections: [] };
 }
 
 // ---------------------------------------------------------------------------
@@ -416,5 +417,5 @@ export async function getCatalog(): Promise<Catalog> {
     .map((collection) => mapShopifyCollection(collection, arabicCollectionById.get(collection.id), known))
     .filter((collection) => collection.productIds.length > 0);
 
-  return { source: 'shopify', products: withSeasonalPreview(products), collections };
+  return { source: 'shopify', products: withoutEndedSeasonal(withSeasonalPreview(products), dubaiNow().date), collections };
 }

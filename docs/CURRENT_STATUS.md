@@ -25,8 +25,9 @@ This cleanup preserves that newer application baseline.
   The box is also sold as an add-on for AED 25 from the bag (`src/lib/addon-products.ts`; a Shopify product tagged `addon`, off the shop,
   search and sitemap). Struck prices still carry a calculated "NN% off" tag and the desktop side tab reads "Free Ferrero + up to 65% off".
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
-  The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual. Alam boxes are delivered until 6 December.
+  The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual.
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.
+- Prices end in 9 (5 where they already did), 7 December 2026; marigold pieces rose AED 30 too. The Halloween pieces and the Alam flag boxes are hidden once their delivery window ends (Shopify Draft, redirect to `/shop`); `/flag-day` redirects to the sale page.
 - Prices show the new UAE Dirham sign instead of the letters AED (PR #6).
 - Product names and URLs changed on 20 October 2026: every product has a brand-style name ("Eloise — Pink & White Rose Bouquet"), an
   Arabic name and a matching handle (`catalog/shopify-export/product-renames.json`). Old `/shop/<handle>` URLs redirect (next.config.ts).
