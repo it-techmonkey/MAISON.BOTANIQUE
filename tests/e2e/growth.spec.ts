@@ -10,7 +10,7 @@ test('selling pages are real routes with products, questions, language alternate
   await page.getByText('Can I choose a delivery time?', { exact: true }).click();
   await expect(page.getByText(/Same-day windows close one hour before they end/)).toBeVisible();
   await page.getByText('How much is delivery?', { exact: true }).click();
-  await expect(page.getByText(/We offer same-day delivery across the UAE/)).toBeVisible();
+  await expect(page.getByText(/Delivery is free in Dubai and AED 35 elsewhere/)).toBeVisible();
   await page.locator('.mbc-piece').first().getByRole('button', { name: /Add to bag:/ }).click();
   await expect(page.locator('.qa-add')).toBeVisible();
   await page.locator('.qa-add').click();

@@ -19,6 +19,7 @@ import PumpkinMark from './PumpkinMark';
 import { whatsappLink, whatsappMessage } from '@/lib/whatsapp';
 import type { Product, ProductSize } from '@/lib/types';
 import { PROMISES } from './HeroPromises';
+import FreeDeliveryNote from './FreeDeliveryNote';
 import SaleTag from './SaleTag';
 import { useStore } from './StoreProvider';
 import { WhatsAppIcon } from './WhatsAppButton';
@@ -312,6 +313,7 @@ export function PurchaseOptions({ product, onAdd, related = [], onOpen, onQuickA
           </div>}
         </fieldset>
 
+        {!compact && <FreeDeliveryNote className="qa-free-delivery" />}
         <ProductDelivery t={t} value={delivery} onChange={chooseDelivery} askLink={askLink} range={range} />
 
         <section className="qa-section" aria-labelledby={`qa-card-title-${product.id}`}>
@@ -780,8 +782,8 @@ function Bag() {
               ? <><s className="ll-cart-was"><Money amount={subtotal.amount} ar={ar} whole /></s> <Money amount={afterDiscount.amount} ar={ar} whole /></>
               : <Money amount={subtotal.amount} ar={ar} whole />}</strong></div>
             <p className="ll-cart-fee-note">{ar
-              ? <>التوصيل: <Money amount={DELIVERY_FEES.dubai} ar={ar} whole /> في دبي · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> للإمارات الأخرى</>
-              : <>Delivery: <Money amount={DELIVERY_FEES.dubai} ar={ar} whole /> in Dubai · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> other emirates</>}</p>
+              ? <><strong>توصيل مجاني في دبي</strong> · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> للإمارات الأخرى</>
+              : <><strong>Free delivery in Dubai</strong> · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> other emirates</>}</p>
             {summary && <div><span>{t.deliveryLine}</span><span data-ph-mask>{summary}</span></div>}
           </div>
           {blocked && !needsTime && blocked !== 'range_conflict' && blocked !== 'range_closed' && <p className="ll-cart-date-alert" role="status">{t[blocked]}</p>}

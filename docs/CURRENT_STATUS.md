@@ -34,7 +34,7 @@ This cleanup preserves that newer application baseline.
   813 compare-at prices; live check passes). Re-run it only after changing `product-renames.json` or the ledger. Image alt text on Shopify
   still quotes the old names.
 - Same-day delivery wording is as on main on 20 October 2026 (UAE-wide). JVC free delivery was decided on 23 October and removed on 4 November 2026 (owner): no area is free.
-  AED 35 in Dubai, AED 65 elsewhere in the UAE (UAE fee revised to AED 65 on 29 October 2026; Shopify shipping rate must match). Four daily delivery windows,
+  free in Dubai, AED 35 elsewhere in the UAE (owner, 7 December 2026; replaced AED 35 / AED 65; the Shopify shipping rates must match, see docs/SHOPIFY_SETUP.md section 18). Four daily delivery windows,
   one-hour lead (shortened from three hours on 23 October 2026), 60-day horizon.
 - Keep real gift brands and seasonal products. Do not publish competitor florist material.
 - Money bouquet cash principal is separate; only the arrangement fee is paid/discounted online.

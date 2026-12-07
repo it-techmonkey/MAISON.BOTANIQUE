@@ -6,6 +6,7 @@ import { trackProductViewed } from '@/lib/analytics/track';
 import { occasionPath, findOccasion } from '@/lib/site';
 import { contentHref } from '@/lib/content-locale';
 import type { Product } from '@/lib/types';
+import FreeDeliveryNote from './FreeDeliveryNote';
 import SaleTag from './SaleTag';
 import { PurchaseOptions, formatAED } from './ShopSheets';
 import { useStore } from './StoreProvider';
@@ -44,6 +45,7 @@ function Purchase({ product }: { product: Product }) {
         {product.compareAtPrice && <s aria-label={`${t('was', 'كان')} ${formatAED(product.compareAtPrice, ar)}`}><Money amount={product.compareAtPrice} ar={ar} whole /></s>}
         <SaleTag price={product.price} compareAtPrice={product.compareAtPrice} />
       </p>
+      <FreeDeliveryNote />
       {(ar ? product.lineAr : product.line) && <p className="purchase__line">{ar ? product.lineAr : product.line}</p>}
       {composition.length > 0
         ? <ul className="purchase__composition">{composition.map((item) => <li key={item}>{item}</li>)}</ul>
