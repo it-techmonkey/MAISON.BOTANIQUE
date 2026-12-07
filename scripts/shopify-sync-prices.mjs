@@ -41,13 +41,30 @@ async function admin(query, variables = {}, attempt = 0) {
   return json.data;
 }
 
-// The ledger has no quoted fields, so a plain split is enough.
+// Minimal CSV reader: option names can be quoted and contain commas.
+function parseCsvLine(line) {
+  const cells = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i];
+    if (quoted) {
+      if (char === '"' && line[i + 1] === '"') { cell += '"'; i += 1; } else if (char === '"') quoted = false; else cell += char;
+    } else if (char === '"') quoted = true;
+    else if (char === ',') { cells.push(cell); cell = ''; } else cell += char;
+  }
+  cells.push(cell);
+  return cells;
+}
 const [header, ...lines] = (await readFile(LEDGER, 'utf8')).trim().split(/\r?\n/);
-const columns = header.split(',');
+const columns = parseCsvLine(header);
 const ledger = new Map(lines.map((line) => {
-  const cells = line.split(',');
+  const cells = parseCsvLine(line);
   const row = Object.fromEntries(columns.map((name, index) => [name, cells[index]]));
-  return [row.sku, { price: Number(row.price), compareAt: Number(row.compare_at_price) }];
+  const price = Number(row.price);
+  const compareAt = Number(row.compare_at_price);
+  if (!row.sku || !Number.isFinite(price) || !Number.isFinite(compareAt)) throw new Error(`Bad ledger row: ${line}`);
+  return [row.sku, { price, compareAt }];
 }));
 
 const changes = new Map(); // product id -> { handle, variants: [{ id, sku, price, compareAtPrice, from }] }
