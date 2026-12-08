@@ -39,7 +39,7 @@ test('the sale page overlays the offer on the floral cover and shows every produ
   await expect(page).toHaveTitle(/Year End Sale/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/year-end-sale$/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Up to 65% off selected flowers and gifts/);
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/assets\/dark-editorial-concept.jpg$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/assets\/year-end-sale-cover.jpg$/);
   await expect(page.locator('.sale-grid')).toHaveCount(1);
   const hero = page.getByRole('region', { name: 'Year End Sale' });
   await expect(hero.getByText('Up to 65% off', { exact: true })).toBeVisible();

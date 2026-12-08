@@ -6,28 +6,33 @@
 .sale-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 22px; padding: 0 24px; background: #F5F2EB; color: #151513; font: 600 12px/1.2 var(--font-body); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
 .sale .sale-cta:hover { background: #fff; }
 .sale.sale--page { display: block; margin-top: 0; }
+/* The header is fixed, so the page only needs to clear it, with a small breath before the banner. */
+.section--top.sale-route { padding-top: calc(var(--chrome) + 14px); }
 .sale.sale--page .fd-copy { max-width: 720px; }
 .sale.sale--page h1 { max-width: none; }
 .sale.sale--page .fd-tagline { max-width: none; }
 .sale.sale-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-  min-height: clamp(510px, 44vw, 620px);
+  align-items: center;
+  min-height: clamp(340px, 30vw, 400px);
+  margin-top: 0;
+  padding-block: clamp(32px, 3.4vw, 48px);
   border-top: 0;
 }
 .fd.sale-hero::before { top: auto; bottom: 0; z-index: 1; }
 .sale-hero-media, .sale-hero-media::after { position: absolute; inset: 0; }
-.sale-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 82% 40%; }
+.sale-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
 .sale-hero-media::after {
   content: '';
   background:
-    linear-gradient(var(--sale-hero-fade, to right), rgb(21 21 19 / 94%), rgb(21 21 19 / 81%) 36%, rgb(21 21 19 / 58%) 51%, transparent 82%),
-    linear-gradient(to top, rgb(21 21 19 / 46%), transparent 65%);
+    linear-gradient(var(--sale-hero-fade, to right), rgb(21 21 19 / 96%), rgb(21 21 19 / 90%) 33%, rgb(21 21 19 / 40%) 45%, transparent 60%);
 }
 [dir='rtl'] .sale-hero { --sale-hero-fade: to left; }
 [dir='rtl'] .sale-hero-media img { transform: scaleX(-1); }
 .sale-hero .fd-copy { position: relative; width: min(31rem, 58%); }
+.sale-hero h1 { font-size: clamp(36px, 4vw, 56px); }
+.sale-hero .fd-tagline { font-size: clamp(20px, 2vw, 26px); }
 .sale-hero h1 { text-wrap: balance; }
 .sale-all { width: min(calc(100% - 2 * var(--gutter)), 1320px); margin: clamp(28px, 3.6vw, 48px) auto clamp(48px, 6vw, 88px); }
 .sale-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 36px) clamp(12px, 1.8vw, 24px); }
@@ -49,10 +54,19 @@
   .sale-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .sale.sale-hero { --sale-photo-space: clamp(148px, 49vw, 300px); min-height: 0; padding-block-start: var(--sale-photo-space); }
-  .sale-hero-media { bottom: auto; height: calc(var(--sale-photo-space) + 80px); }
-  .sale-hero-media::after { background: linear-gradient(to bottom, transparent 22%, rgb(21 21 19 / 25%) 44%, rgb(21 21 19 / 88%) 72%, #151513 98%); }
+  .section--top.sale-route { padding-top: calc(var(--chrome) + 10px); }
+  .sale.sale-hero { --sale-photo-space: clamp(104px, 33vw, 190px); min-height: 0; margin-top: 0; padding-block: var(--sale-photo-space) 20px; padding-inline: 18px; }
+  .sale-hero-media { bottom: auto; height: calc(var(--sale-photo-space) + 56px); overflow: hidden; }
+  /* The cover is a dark text panel (a third) plus two product photos. On a phone the text sits below, so
+     widen the image by half and pin it to the photo side: only the two products show, edge to edge. */
+  .sale-hero-media img { width: 150% !important; max-width: none; inset: 0 0 0 auto !important; object-position: 50% 30%; }
+  [dir='rtl'] .sale-hero-media img { inset: 0 auto 0 0 !important; }
+  .sale-hero-media::after { background: linear-gradient(to bottom, transparent 30%, rgb(21 21 19 / 30%) 52%, rgb(21 21 19 / 90%) 80%, #151513 98%); }
   .sale-hero .fd-copy { width: 100%; }
+  .sale-hero h1 { margin-top: 0; font-size: clamp(30px, 8.4vw, 38px); max-width: none; }
+  .sale-hero .fd-tagline { margin-top: 6px; font-size: 20px; }
+  .sale-hero .fd-line { margin-top: 8px; font-size: 14px; line-height: 1.4; }
+  .sale-hero .sale-cta { min-height: 44px; margin-top: 14px; }
   .sale .fd-grid { display: flex; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; }
   .sale .fd-grid::-webkit-scrollbar { display: none; }
   .sale .fd-grid .mbc-piece { flex: 0 0 62%; scroll-snap-align: start; }
