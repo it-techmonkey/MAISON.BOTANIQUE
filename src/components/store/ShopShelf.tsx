@@ -10,13 +10,14 @@ import { useStore } from './StoreProvider';
 
 /** The ways in shown on the first screen, in order. Groups the catalogue cannot fill yet are skipped. */
 const SHELF_GROUPS = ['roses', 'bouquets', 'boxes', 'gifts', 'plants', 'vases', 'under-300'];
-/** Occasion chips that close the row, so the first screen also answers "what is it for?". */
+/** Occasion chips that open the row, so the first screen also answers "what is it for?". */
 const SHELF_OCCASIONS = ['birthday', 'love'];
 
 /**
  * A row of round category photographs directly under the hero, so the first
  * screen shows there is a whole shop here, and visitors who never scroll can
- * tap straight into it. The row runs off the screen's edge on phones.
+ * tap straight into it. The row runs off the screen's edge on phones. Order: occasions, then
+ * the groups, then Conscious Curations last.
  */
 export default function ShopShelf() {
   const { ar, t, products } = useStore();
@@ -45,19 +46,14 @@ export default function ShopShelf() {
       const pick = occasion && pickFrom(eligible.filter((product) => product.occasions.includes(id)));
       return occasion && pick ? [{ id: `occasion-${id}`, hash: `occasion/${id}`, label: ar ? occasion.ar : occasion.en, photo: pick.imageSmall }] : [];
     });
-    return [...groupChips, ...occasionChips];
+    // Photos were picked groups-first above, so moving the occasions to the front keeps every photo as it was.
+    return [...occasionChips, ...groupChips];
   }, [ar, products]);
 
   if (!chips.length) return null;
   return (
     <nav className="shelf" aria-label={t('Shop by category', 'تسوّق حسب الفئة')} data-track-section="home_shelf" data-track-location="home_shelf">
       <ul>
-        <li>
-          <Link href="/conscious-curations">
-            <span className="shelf__img"><img src="/hamper/presets/thumb/festive.webp" alt="" loading="lazy" width="96" height="96" /></span>
-            <span>{t('Conscious Curations', 'Conscious Curations')}</span>
-          </Link>
-        </li>
         {chips.map((chip) => (
           <li key={chip.id}>
             <CollectionLink hash={chip.hash}>
@@ -66,6 +62,12 @@ export default function ShopShelf() {
             </CollectionLink>
           </li>
         ))}
+        <li>
+          <Link href="/conscious-curations">
+            <span className="shelf__img"><img src="/hamper/presets/thumb/festive.webp" alt="" loading="lazy" width="96" height="96" /></span>
+            <span>{t('Conscious Curations', 'Conscious Curations')}</span>
+          </Link>
+        </li>
       </ul>
     </nav>
   );
