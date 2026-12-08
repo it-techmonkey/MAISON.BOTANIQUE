@@ -67,7 +67,7 @@ export default function YearEndSalePage() {
       <section className="fd sale sale--page sale-hero" aria-labelledby="sale-title" data-track-section="national_day_page" data-track-location="national_day_page">
         <div className="sale-hero-media">
           <Image src={YEAR_END_SALE_COVER} fill sizes="(max-width: 1360px) 100vw, 1320px" fetchPriority="high" loading="eager"
-            alt={t('Red and blush roses with white orchids in a glass vase', 'ورود حمراء ووردية مع أوركيد أبيض في مزهرية زجاجية')} />
+            alt={t('A red rose bouquet and a hat box of red roses with white orchids', 'باقة ورد أحمر وصندوق دائري من الورد الأحمر مع أوركيد أبيض')} />
         </div>
         <EventCopy page />
       </section>

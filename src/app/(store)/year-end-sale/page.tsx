@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     alternateLocale: ['ar_AE'],
     title: `${YEAR_END_SALE_LABEL.en} | Maison Botanique`,
     description,
-    images: [{ url: YEAR_END_SALE_COVER, width: 1672, height: 941, type: 'image/jpeg', alt: 'Red and blush roses with white orchids in a glass vase' }],
+    images: [{ url: YEAR_END_SALE_COVER, width: 2400, height: 800, type: 'image/jpeg', alt: 'Red rose bouquet and a red rose and white orchid hat box' }],
   },
 };
 
 export default function YearEndSaleRoute() {
-  return <div className="section--top"><YearEndSalePage /></div>;
+  return <div className="section--top sale-route"><YearEndSalePage /></div>;
 }
