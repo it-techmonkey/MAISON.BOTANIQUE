@@ -7,7 +7,7 @@ export const YEAR_END_SALE_OFFER = {
   en: `Up to ${percentLabel(YEAR_END_SALE_MAX_DISCOUNT, false)} off`,
   ar: `خصم يصل إلى ${percentLabel(YEAR_END_SALE_MAX_DISCOUNT, true)}`,
 };
-export const YEAR_END_SALE_COVER = '/assets/dark-editorial-concept.jpg';
+export const YEAR_END_SALE_COVER = '/assets/year-end-sale-cover.jpg';
 
 /** First and last day, Dubai time, inclusive. */
 const SALE_DATES = { from: '2026-12-01', to: '2026-12-31' } as const;
