@@ -39,6 +39,25 @@ test('with the welcome code and the box ticked, the Ferrero is added to the bag 
   await expect(bag.locator('.bag-gift')).toHaveCount(0); // already in the bag, so not offered again
 });
 
+test('raising the free Ferrero quantity does not leave the bag stuck, and minus down to zero unticks the box', async ({ page }) => {
+  await page.addInitScript(WITH_CODE);
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  const line = bag.locator('.ll-cart-line', { hasText: 'Ferrero Rocher Moments' });
+  const qty = line.locator('.ll-quantity span');
+  await expect(line).toBeVisible();
+  await line.getByRole('button', { name: /\+/ }).click();
+  await expect(qty).toHaveText('2');
+  await expect(line.getByRole('button', { name: /\+/ })).toBeEnabled(); // not stuck in "Updating your bag"
+  await expect(bag.locator('.bag-welcome input[type="checkbox"]')).toBeChecked();
+  await line.getByRole('button', { name: /−/ }).click();
+  await expect(qty).toHaveText('1');
+  await line.getByRole('button', { name: /−/ }).click();
+  await expect(line).toHaveCount(0);
+  await expect(bag.locator('.bag-welcome input[type="checkbox"]')).not.toBeChecked();
+});
+
 test('taking the free Ferrero out unticks the box, and it is not put back; ticking again adds it', async ({ page }) => {
   await page.addInitScript(WITH_CODE);
   await openProduct(page);

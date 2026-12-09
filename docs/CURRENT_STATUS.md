@@ -28,6 +28,13 @@ This cleanup preserves that newer application baseline.
   automatically (once the bag has a flower or gift); taking it out unticks the box (remembered for the visit) and it is not put back;
   ticking again adds it. The code only works with a flower or gift AND the box in the bag, so it is applied only then. The box is
   an add-on and is never ordered alone: it leaves the bag with the last flower or gift, and a bag with only the box does not check out.
+  More than one box (9 December 2026): Shopify splits the gift into a free line and a paid line, so the bag shows ONE gift row with the
+  total quantity (the first box free, the rest AED 25 each); + and - act on the paid line, and - on the last box removes it and unticks
+  the box. The welcome code is re-applied only when the cart, the code or "gift in the bag" changes, never because Shopify gave the
+  lines new ids (that loop left the bag stuck on "Updating your bag").
+  Speed (9 December 2026): fewer sequential Shopify calls. The welcome code and buyer details go in one request, the delivery
+  attributes and note in one, a click on Checkout skips calls that change nothing and reuses the cart's checkout link, and rapid
+  taps on + / - are combined into one update.
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
   The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual.
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { attachCartToCustomer, clearAttachedCart, getAccountStatus, writeCartCookie } from '@/lib/account/client';
 import { isAddonProduct } from '@/lib/addon-products';
+import { OFFER_CODE } from '@/lib/site';
 import { deliveryRangeFor } from '@/lib/seasonal';
 import {
   DELIVERY_DATE_KEY, DELIVERY_TIME_KEY, checkSchedule, deliveryNote, dubaiNow, findSlot, scheduleAttributes, scheduleFromAttributes,
@@ -14,7 +15,7 @@ import { isShopifyConfigured } from '@/lib/shopify/config';
 import { useDubaiNow } from '@/lib/use-today';
 import {
   ANONYMOUS_ATTRIBUTE, CUSTOM_ATTRIBUTE, GIFT_NOTE_ATTRIBUTE, SIGNED_ATTRIBUTE,
-  addCartLines, createCart, fetchCart, getCheckoutUrl, removeCartLines, updateCartAttributes, updateCartLineAttributes,
+  addCartLines, createCart, fetchCart, getCheckoutUrl, removeCartLines, updateCartAttributes, updateCartAttributesAndNote, updateCartLineAttributes,
   updateCartLines, updateCartNote,
   type CartAttribute, type CartLineInput, type ShopifyCart,
 } from '@/lib/shopify/cart';
@@ -47,6 +48,8 @@ export interface CartLineView {
   custom: string;
   quantity: number;
   unitPrice: Money;
+  /** What the line costs after discounts (a free gift line is 0). Absent in the preview, where it is unit price x quantity. */
+  total?: Money;
 }
 
 export interface AddItemOptions {
@@ -184,11 +187,14 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
   const deliveryRef = useRef<DeliverySchedule | null>(null);
   const localeRef = useRef(locale);
   localeRef.current = locale;
+  // The language the cart in hand was last read in: its checkout link is only reused when checkout asks for the same one.
+  const committedLocale = useRef(locale);
   const analyticsStore = useMemo(() => createCartAnalyticsStore(), []);
 
   const commit = useCallback((next: ShopifyCart | null) => {
     const previousId = cartRef.current?.id ?? null;
     cartRef.current = next;
+    committedLocale.current = localeRef.current;
     setCart(next);
     writeCartId(next?.id ?? null);
     // A new cart for a signed-in customer is attached to their account.
@@ -284,6 +290,7 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
       custom: line.attributes[CUSTOM_ATTRIBUTE] ?? '',
       quantity: line.quantity,
       unitPrice: line.unitPrice,
+      total: line.total,
     };
   }), [cart, productByHandle]);
   linesRef.current = lines;
@@ -376,9 +383,14 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
     });
   }, [applyDelivery, commit, enqueue, verifyAddedLine]);
 
+  // Rapid taps on + or - are folded into one request: only the last wanted quantity of a line is sent.
+  const wantedQuantity = useRef(new Map<string, number>());
   const updateQuantity = useCallback((key: string, quantity: number) => {
     const nextQuantity = clampQuantity(quantity);
+    wantedQuantity.current.set(key, nextQuantity);
     void enqueue(nextQuantity ? 'update_quantity' : 'remove', async () => {
+      if (wantedQuantity.current.get(key) !== nextQuantity) return; // a later tap on this line supersedes this one
+      wantedQuantity.current.delete(key);
       const current = cartRef.current;
       if (!current) return;
       const before = linesRef.current.find((line) => line.key === key);
@@ -419,7 +431,7 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
       if (!code) return false;
       const response = await fetch('/api/offer-cart', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cartId: current.id, code, enabled, locale: localeRef.current }),
+        body: JSON.stringify({ cartId: current.id, code, enabled, locale: localeRef.current, codes: current.discountCodes.map((item) => item.code) }),
       });
       if (!response.ok) throw new Error('Welcome offer could not be applied');
       const result = await response.json();
@@ -438,7 +450,11 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
     const hasMain = bagLines.some((line) => !isAddonProduct(line.handle));
     const hasGift = bagLines.some((line) => isAddonProduct(line.handle));
     if (hasGift && !hasMain) throw new Error('The Ferrero Rocher box can only be ordered with a flower or gift');
-    await applyWelcomeOffer(withOffer && hasMain && hasGift);
+    // Every round trip to Shopify costs the shopper a moment, so only what is out of date is sent: the welcome code is
+    // touched only when the cart does not already hold the right answer.
+    const wantOffer = withOffer && hasMain && hasGift;
+    const onCart = cartRef.current?.discountCodes.find((item) => item.code.toUpperCase() === OFFER_CODE.toUpperCase());
+    if (wantOffer ? !onCart?.applicable : Boolean(onCart)) await applyWelcomeOffer(wantOffer);
     const current = cartRef.current;
     if (!current) return null;
     // No checkout URL is handed out without a delivery date and time that can
@@ -451,7 +467,23 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
     let latest = current;
     const updates = [...scheduleAttributes(schedule), ...analyticsCartAttributes()];
     const needsUpdate = updates.some(({ key, value }) => current.attributes[key] !== value);
-    if (needsUpdate) {
+    // The order note carries the same schedule in words. The attributes are the
+    // record, so a failed note never blocks checkout.
+    const note = deliveryNote(schedule);
+    let needsNote = latest.note !== note;
+    let attributesSaved = !needsUpdate;
+    // Both out of date (the usual first checkout): one request instead of two. If it fails, each is tried on its own below.
+    if (needsUpdate && needsNote) {
+      try {
+        latest = await updateCartAttributesAndNote(current.id, mergeAttributes(current.attributes, updates), note, checkoutLocale);
+        commit(latest);
+        attributesSaved = true;
+        needsNote = false;
+      } catch (cause) {
+        console.warn('[cart] checkout details in one request', cause);
+      }
+    }
+    if (!attributesSaved) {
       try {
         latest = await updateCartAttributes(current.id, mergeAttributes(current.attributes, updates), checkoutLocale);
         commit(latest);
@@ -461,12 +493,10 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
         console.warn('[cart] analytics attributes', cause);
       }
     }
-    // The order note carries the same schedule in words. The attributes are the
-    // record, so a failed note never blocks checkout.
-    const note = deliveryNote(schedule);
-    if (latest.note !== note) {
+    if (needsNote && latest.note !== note) {
       try {
-        commit(await updateCartNote(latest.id, note, checkoutLocale));
+        latest = await updateCartNote(latest.id, note, checkoutLocale);
+        commit(latest);
       } catch (cause) {
         console.warn('[cart] delivery note', cause);
       }
@@ -477,7 +507,12 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
     } catch (cause) {
       console.warn('[cart] line delivery', cause);
     }
-    const url = new URL(await getCheckoutUrl(current.id, checkoutLocale));
+    // The cart in hand already carries its checkout link; it is read again only when checkout is in another language
+    // than the one the cart was last read in.
+    let link = latest.checkoutUrl;
+    if (!link || committedLocale.current !== checkoutLocale) link = await getCheckoutUrl(current.id, checkoutLocale);
+    const url = new URL(link);
+    if (url.protocol !== 'https:') throw new Error('Shopify returned an invalid checkout URL');
     // Signed-in customers go straight to checkout with their details.
     if ((await getAccountStatus()).loggedIn) url.searchParams.set('logged_in', 'true');
     return url.toString();
