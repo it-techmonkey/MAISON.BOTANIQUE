@@ -12,7 +12,7 @@ import {
   type DeliverySchedule, type ScheduleProblem,
 } from '@/lib/delivery';
 import { useDubaiNow } from '@/lib/use-today';
-import { DELIVERY_FEES, MIN_ORDER_OTHER_EMIRATES, OFFER_CODE, SITE_URL } from '@/lib/site';
+import { DELIVERY_FEES, OFFER_CODE, SITE_URL } from '@/lib/site';
 import { WELCOME_GIFT_PATH, WELCOME_GIFT_TEXT, isAddonProduct } from '@/lib/addon-products';
 import { deliveryRangeFor, REAL_PUMPKIN_HANDLES } from '@/lib/seasonal';
 import PumpkinMark from './PumpkinMark';
@@ -853,9 +853,6 @@ function Bag() {
             <p className="ll-cart-fee-note">{ar
               ? <><strong>توصيل مجاني في دبي</strong> · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> للإمارات الأخرى</>
               : <><strong>Free delivery in Dubai</strong> · <Money amount={DELIVERY_FEES.otherEmirates} ar={ar} whole /> other emirates</>}</p>
-            {afterDiscount.amount < MIN_ORDER_OTHER_EMIRATES && <p className="ll-cart-min-note">{ar
-              ? <>خارج دبي: أضف <Money amount={MIN_ORDER_OTHER_EMIRATES - afterDiscount.amount} ar={ar} whole /> أخرى (الحد الأدنى <Money amount={MIN_ORDER_OTHER_EMIRATES} ar={ar} whole />)</>
-              : <>Outside Dubai: add <Money amount={MIN_ORDER_OTHER_EMIRATES - afterDiscount.amount} ar={ar} whole /> more (minimum <Money amount={MIN_ORDER_OTHER_EMIRATES} ar={ar} whole />)</>}</p>}
             {summary && <div><span>{t.deliveryLine}</span><span data-ph-mask>{summary}</span></div>}
           </div>
           {blocked && !needsTime && blocked !== 'range_conflict' && blocked !== 'range_closed' && <p className="ll-cart-date-alert" role="status">{t[blocked]}</p>}

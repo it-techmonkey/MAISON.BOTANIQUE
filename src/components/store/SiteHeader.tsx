@@ -40,8 +40,8 @@ export function CollectionLink({ hash, onClick, children, className, 'aria-label
 
 // The opening offer runs above the header; the whole ribbon opens the sign-up.
 const OFFER = {
-  en: ['Free same-day delivery in Dubai · AED 65 to the other emirates (from AED 250)', 'Welcome gift · A free Ferrero Rocher with your first order', 'Pre-book up to 60 days ahead'],
-  ar: ['توصيل مجاني في اليوم نفسه في دبي · ٦٥ درهماً لبقية الإمارات (من ٢٥٠ درهماً)', 'هدية الترحيب · علبة فيريرو روشيه مجانية مع طلبك الأول', 'احجز مسبقاً حتى ٦٠ يوماً'],
+  en: ['Free same-day delivery in Dubai · AED 65 to the other emirates', 'Welcome gift · A free Ferrero Rocher with your first order', 'Pre-book up to 60 days ahead'],
+  ar: ['توصيل مجاني في اليوم نفسه في دبي · ٦٥ درهماً لبقية الإمارات', 'هدية الترحيب · علبة فيريرو روشيه مجانية مع طلبك الأول', 'احجز مسبقاً حتى ٦٠ يوماً'],
 };
 
 /** UAE Flag Day (3 Nov 2026 only): the first message in the ribbon, opening the flag boxes instead of the sign-up. */
