@@ -58,7 +58,7 @@ export async function ResidencesPage() {
             <ul>
               {EMIRATES.map((emirate) => <li key={emirate.en}><Bi text={emirate} /></li>)}
             </ul>
-            <p><Bi text={{ en: 'Same-day delivery across the UAE. Free in Dubai, AED 35 elsewhere in the UAE.', ar: 'توصيل في اليوم نفسه داخل الإمارات. مجاني في دبي، و٣٥ درهماً في بقية الإمارات.' }} /></p>
+            <p><Bi text={{ en: 'Same-day delivery across the UAE. Free in Dubai, AED 65 elsewhere in the UAE (orders from AED 499).', ar: 'توصيل في اليوم نفسه داخل الإمارات. مجاني في دبي، و٦٥ درهماً في بقية الإمارات (للطلبات من ٤٩٩ درهماً).' }} /></p>
             {/* Home only: the collection is just above, so stay on the page. */}
             <a className="button" href="#shop"><span><Bi text={{ en: 'Shop now', ar: 'تسوّق الآن' }} /></span><span aria-hidden="true">↗</span></a>
           </aside>

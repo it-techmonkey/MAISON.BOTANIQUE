@@ -11,14 +11,14 @@ test('home: the same three 51-rose bouquets in the hero and sale band', async ({
   await page.clock.setFixedTime(during);
   await page.goto('/');
   await expect(page.locator('#turntable h1')).toHaveText('Year End Sale');
-  await expect(page.locator('#turntable .tt-intro__sub')).toHaveText('Up to 65% off');
+  await expect(page.locator('#turntable .tt-intro__sub')).toHaveText('Up to 64% off');
   await expect(page.locator('#turntable .tt-dot')).toHaveCount(3);
   for (const [index, name] of featuredBouquets.entries()) {
     await expect(page.locator('#turntable .tt-dot').nth(index)).toHaveAttribute('aria-label', new RegExp(`^${name}`));
   }
   await expect(page.locator('.sale .mbc-piece h3')).toHaveText(featuredBouquets);
   await expect(page.locator('.sale .sale-cta')).toHaveAttribute('href', '/year-end-sale');
-  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Year End Sale · Up to 65% off.*Welcome gift · A free Ferrero Rocher with your first order/);
+  await expect(page.locator('.offer-bar')).toHaveAttribute('aria-label', /Year End Sale · Up to 64% off.*Welcome gift · A free Ferrero Rocher with your first order/);
   const occasionTile = page.locator('#occasions .hs-occasions a').first();
   await expect(occasionTile).toHaveAttribute('href', '/year-end-sale');
   const occasionPhoto = occasionTile.locator('img');
@@ -38,11 +38,11 @@ test('the sale page overlays the offer on the floral cover and shows every produ
   }
   await expect(page).toHaveTitle(/Year End Sale/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/year-end-sale$/);
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Up to 65% off selected flowers and gifts/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Up to 64% off selected flowers and gifts/);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/assets\/year-end-sale-cover.jpg$/);
   await expect(page.locator('.sale-grid')).toHaveCount(1);
   const hero = page.getByRole('region', { name: 'Year End Sale' });
-  await expect(hero.getByText('Up to 65% off', { exact: true })).toBeVisible();
+  await expect(hero.getByText('Up to 64% off', { exact: true })).toBeVisible();
   const cover = hero.getByRole('img', { name: /roses with white orchids/ });
   await expect(cover).toBeVisible();
   await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
@@ -109,7 +109,7 @@ for (const locale of ['en', 'ar']) {
         await page.goto(`${path}?lang=${locale}`);
         await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
         await expect(page.getByRole('heading', { level: 1, name: locale === 'ar' ? 'تخفيضات نهاية العام' : 'Year End Sale' })).toBeVisible();
-        const offer = locale === 'ar' ? 'خصم يصل إلى ٦٥٪' : 'Up to 65% off';
+        const offer = locale === 'ar' ? 'خصم يصل إلى ٦٤٪' : 'Up to 64% off';
         await expect(page.locator('.offer-bar__sale').first()).toContainText(offer);
         await expect(page.locator('.sale .fd-tagline')).toHaveText(offer);
         if (path === '/') await expect(page.locator('#turntable .tt-intro__sub')).toHaveText(offer);

@@ -22,13 +22,13 @@ export default function DeliveryPage() {
         {
           title: { en: 'Free delivery in Dubai', ar: 'توصيل مجاني في دبي' },
           paragraphs: [
-            { en: 'Every order delivered in Dubai arrives free, whatever the size of the order, with a three-hour window you choose. Elsewhere in the UAE, delivery is a flat AED 35.', ar: 'كل طلب يُوصَّل داخل دبي بلا رسوم توصيل، مهما كان حجمه، وفي نافذة زمنية من ثلاث ساعات تختارها. وفي بقية الإمارات رسوم التوصيل ثابتة: ٣٥ درهماً.' },
+            { en: 'Every order delivered in Dubai arrives free, whatever the size of the order, with a three-hour window you choose. Elsewhere in the UAE, delivery is a flat AED 65, and orders outside Dubai start at AED 499 (counted after any discount).', ar: 'كل طلب يُوصَّل داخل دبي بلا رسوم توصيل، مهما كان حجمه، وفي نافذة زمنية من ثلاث ساعات تختارها. وفي بقية الإمارات رسوم التوصيل ثابتة: ٦٥ درهماً، والحد الأدنى للطلب خارج دبي ٤٩٩ درهماً (بعد الخصم).' },
           ],
         },
         {
           title: { en: 'Where we deliver', ar: 'أين نوصل' },
           paragraphs: [
-            { en: 'We offer same-day delivery across the UAE. Delivery is free in Dubai and AED 35 elsewhere in the UAE. Enter the full recipient address at checkout, including building or villa, apartment number and area.', ar: 'نوفر التوصيل في اليوم نفسه إلى جميع أنحاء الإمارات. التوصيل مجاني في دبي و٣٥ درهماً في بقية الإمارات. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى أو الفيلا ورقم الشقة والمنطقة.' },
+            { en: 'We offer same-day delivery across the UAE. Delivery is free in Dubai and AED 65 elsewhere in the UAE, for orders of AED 499 or more. Enter the full recipient address at checkout, including building or villa, apartment number and area.', ar: 'نوفر التوصيل في اليوم نفسه إلى جميع أنحاء الإمارات. التوصيل مجاني في دبي و٦٥ درهماً في بقية الإمارات، للطلبات من ٤٩٩ درهماً فأكثر. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى أو الفيلا ورقم الشقة والمنطقة.' },
           ],
         },
         {
