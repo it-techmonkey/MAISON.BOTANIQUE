@@ -37,7 +37,7 @@ export default function FaqPage() {
           },
           {
             title: { en: 'Where do you deliver?', ar: 'إلى أين توصلون؟' },
-            paragraphs: [{ en: 'We offer same-day delivery across the UAE. Delivery is free in Dubai and AED 35 elsewhere in the UAE. Enter the full recipient delivery address at checkout, including building, apartment and area.', ar: 'نوفر التوصيل في اليوم نفسه إلى جميع أنحاء الإمارات. التوصيل مجاني في دبي و٣٥ درهماً في بقية الإمارات. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى والشقة والمنطقة.' }],
+            paragraphs: [{ en: 'We offer same-day delivery across the UAE. Delivery is free in Dubai and AED 65 elsewhere in the UAE, for orders of AED 499 or more. Enter the full recipient delivery address at checkout, including building, apartment and area.', ar: 'نوفر التوصيل في اليوم نفسه إلى جميع أنحاء الإمارات. التوصيل مجاني في دبي و٦٥ درهماً في بقية الإمارات، للطلبات من ٤٩٩ درهماً فأكثر. أدخل عنوان المستلم كاملاً عند الدفع، بما فيه المبنى والشقة والمنطقة.' }],
           },
           {
             title: { en: 'Will my flowers look exactly like the photograph?', ar: 'هل ستبدو زهوري تماماً كما في الصورة؟' },

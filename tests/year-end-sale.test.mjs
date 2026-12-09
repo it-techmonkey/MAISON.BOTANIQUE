@@ -22,7 +22,7 @@ test('every sale product exists once, and the six 51-rose bouquets come first', 
   const { products } = JSON.parse(read('src/data/collection.json'));
   const known = new Set(products.map((product) => product.id));
   const roseBouquets = products.filter((product) =>
-    product.format === 'bouquet' && product.sizes[0]?.detail === '51 roses' && product.price === 269,
+    product.format === 'bouquet' && product.sizes[0]?.detail === '51 roses' && product.price === 279,
   ).map((product) => product.id);
   assert.deepEqual(SALE_HANDLES.filter((handle) => !known.has(handle)), []);
   assert.equal(new Set(SALE_HANDLES).size, SALE_HANDLES.length);
