@@ -90,7 +90,7 @@ test('only flowers have Signature/Grand/Luxe sizes (gifts, chocolates and teddie
   assert.deepEqual(stale, [], 'fixed or removed: take these off PENDING_TIER_EXCEPTIONS');
 });
 
-test('delivery fee wording matches the owner rule everywhere it appears (free in Dubai, AED 65 elsewhere from AED 499)', () => {
+test('delivery fee wording matches the owner rule everywhere it appears (free in Dubai, AED 65 elsewhere from AED 250)', () => {
   // Fees are charged by Shopify shipping rates, not by site code. This guards the copy.
   const files = [
     'src/components/store/SiteFooter.tsx', 'src/components/store/Residences.tsx',
@@ -100,24 +100,24 @@ test('delivery fee wording matches the owner rule everywhere it appears (free in
     const text = readFileSync(new URL(file, root), 'utf8');
     assert.match(text, /free in Dubai/i, `${file}: English Dubai fee`);
     assert.match(text, /AED 65 elsewhere in the UAE/, `${file}: English UAE fee`);
-    assert.match(text, /AED 499/, `${file}: English minimum order`);
+    assert.match(text, /AED 250/, `${file}: English minimum order`);
     assert.match(text, /مجاني في دبي/, `${file}: Arabic Dubai fee`);
     assert.match(text, /٦٥ درهماً في بقية الإمارات/, `${file}: Arabic UAE fee`);
-    assert.match(text, /٤٩٩ درهماً/, `${file}: Arabic minimum order`);
+    assert.match(text, /٢٥٠ درهماً/, `${file}: Arabic minimum order`);
   }
   // No page may promise another figure for delivery, and the retired AED 35 fee and AED 65-in-Dubai must be gone.
   const everywhere = ['src/lib/growth-content.ts', 'src/components/store/ShopSheets.tsx', 'src/components/store/SiteHeader.tsx', ...files]
     .map((file) => readFileSync(new URL(file, root), 'utf8')).join('\n');
-  const other = [...everywhere.matchAll(/AED (\d+)[^.\n]{0,40}(?:delivery|Dubai|UAE|emirates)/gi)].map((m) => m[1]).filter((n) => n !== '65' && n !== '499');
+  const other = [...everywhere.matchAll(/AED (\d+)[^.\n]{0,40}(?:delivery|Dubai|UAE|emirates)/gi)].map((m) => m[1]).filter((n) => n !== '65' && n !== '250');
   assert.deepEqual(other, []);
   assert.doesNotMatch(everywhere, /AED 35|35 درهم|٣٥ درهم|AED 65 in Dubai|٦٥ درهماً في دبي/);
 });
 
-test('one shared set of delivery fees: free in Dubai, AED 65 elsewhere from AED 499, worded from the same constants', async () => {
+test('one shared set of delivery fees: free in Dubai, AED 65 elsewhere from AED 250, worded from the same constants', async () => {
   const { DELIVERY_FEES, FREE_DELIVERY, MIN_ORDER_OTHER_EMIRATES } = await import('../src/lib/site.ts');
   assert.equal(DELIVERY_FEES.dubai, 0);
   assert.equal(DELIVERY_FEES.otherEmirates, 65);
-  assert.equal(MIN_ORDER_OTHER_EMIRATES, 499);
-  assert.match(FREE_DELIVERY.sentence.en, /free in Dubai and AED 65 elsewhere.*AED 499/);
-  assert.match(FREE_DELIVERY.withOthers.en, /AED 65.*AED 499/);
+  assert.equal(MIN_ORDER_OTHER_EMIRATES, 250);
+  assert.match(FREE_DELIVERY.sentence.en, /free in Dubai and AED 65 elsewhere.*AED 250/);
+  assert.match(FREE_DELIVERY.withOthers.en, /AED 65.*AED 250/);
 });

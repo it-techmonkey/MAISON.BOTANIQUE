@@ -21,19 +21,19 @@ export const OFFER_CODE = 'MAISONGIFT';
 
 /**
  * Delivery fees in AED, shown in the bag. Shopify shipping rates must match; change both together. Free in Dubai (no minimum),
- * AED 65 elsewhere with a minimum order of AED 499 counted after discounts (owner, 9 Dec 2026; it was AED 35, no minimum).
+ * AED 65 elsewhere with a minimum order of AED 250 counted after discounts (owner, 9 Dec 2026; it was AED 35, no minimum).
  */
 export const DELIVERY_FEES = { dubai: 0, otherEmirates: 65 } as const;
-export const MIN_ORDER_OTHER_EMIRATES = 499;
+export const MIN_ORDER_OTHER_EMIRATES = 250;
 
 /** How free delivery is worded on the site. Every message about delivery fees uses these, so they stay in step with DELIVERY_FEES. */
 export const FREE_DELIVERY = {
   /** Short: ribbon, hero, product page. */
   headline: { en: 'Free delivery in Dubai', ar: 'توصيل مجاني في دبي' },
   /** With the other emirates, for places that have room. */
-  withOthers: { en: 'Free delivery in Dubai · AED 65 to the other emirates (orders from AED 499)', ar: 'توصيل مجاني في دبي · ٦٥ درهماً لبقية الإمارات (للطلبات من ٤٩٩ درهماً)' },
+  withOthers: { en: 'Free delivery in Dubai · AED 65 to the other emirates (orders from AED 250)', ar: 'توصيل مجاني في دبي · ٦٥ درهماً لبقية الإمارات (للطلبات من ٢٥٠ درهماً)' },
   /** Full sentence for the delivery page, the FAQ and the footer. */
-  sentence: { en: 'Delivery is free in Dubai and AED 65 elsewhere in the UAE, for orders of AED 499 or more.', ar: 'التوصيل مجاني في دبي و٦٥ درهماً في بقية الإمارات، للطلبات من ٤٩٩ درهماً فأكثر.' },
+  sentence: { en: 'Delivery is free in Dubai and AED 65 elsewhere in the UAE, for orders of AED 250 or more.', ar: 'التوصيل مجاني في دبي و٦٥ درهماً في بقية الإمارات، للطلبات من ٢٥٠ درهماً فأكثر.' },
 } as const;
 const PUBLIC_PHONE = '+971545578803';
 
