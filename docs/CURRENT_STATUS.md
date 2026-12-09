@@ -24,6 +24,10 @@ This cleanup preserves that newer application baseline.
   one shared code `MAISONGIFT` (`src/lib/site.ts`), given only to customers who have not ordered. The old code `MAISON10` no longer works.
   The box is also sold as an add-on for AED 25 from the bag (`src/lib/addon-products.ts`; a Shopify product tagged `addon`, off the shop,
   search and sitemap). Struck prices still carry a calculated "NN% off" tag and the desktop side tab reads "Free Ferrero + up to 65% off".
+  Bag behaviour (9 December 2026): with the code and the "Use my welcome offer" box ticked the free Ferrero is added to the bag
+  automatically (once the bag has a flower or gift); taking it out unticks the box (remembered for the visit) and it is not put back;
+  ticking again adds it. The code only works with a flower or gift AND the box in the bag, so it is applied only then. The box is
+  an add-on and is never ordered alone: it leaves the bag with the last flower or gift, and a bag with only the box does not check out.
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
   The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual.
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.

@@ -50,6 +50,8 @@ const copy = {
     offerLine: 'Welcome gift: a free Ferrero Rocher with your first order, with your code at checkout.',
     giftKicker: 'Add to your order', giftKickerFree: 'Your welcome gift', giftAdd: 'Add', giftFree: 'Free',
     giftFreeLine: 'Free with your welcome offer', giftAdded: 'Added to your bag',
+    giftOnly: 'The Ferrero Rocher box is an add-on. Add a flower or gift to order it.',
+    giftNotApplied: 'The welcome offer could not be applied, so the gift was not added. You can continue without it.',
     included: "What's included", alsoLike: 'You may also like',
     previewCheckout: 'Preview checkout', secureCheckout: 'Continue to secure checkout', chooseTime: 'Choose delivery time',
     reviewTitle: 'Checkout preview', reviewIntro: 'Your selections are saved in this browser for up to 30 days. Checkout is not connected yet; no order or payment will be taken.',
@@ -89,6 +91,8 @@ const copy = {
     offerLine: 'هدية الترحيب: علبة فيريرو روشيه مجانية مع طلبك الأول برمزك عند الدفع.',
     giftKicker: 'أضف إلى طلبك', giftKickerFree: 'هديتك الترحيبية', giftAdd: 'أضف', giftFree: 'مجاناً',
     giftFreeLine: 'مجاناً مع عرض الترحيب', giftAdded: 'تمت الإضافة إلى حقيبتك',
+    giftOnly: 'علبة فيريرو روشيه إضافة للطلب. أضف زهوراً أو هدية لتتمكن من طلبها.',
+    giftNotApplied: 'تعذّر تطبيق عرض الترحيب، لذا لم تُضف الهدية. يمكنك المتابعة بدونه.',
     included: 'ما يتضمنه', alsoLike: 'قد يعجبك أيضاً',
     previewCheckout: 'معاينة الدفع', secureCheckout: 'متابعة الدفع الآمن', chooseTime: 'اختر وقت التوصيل',
     reviewTitle: 'معاينة الدفع', reviewIntro: 'اختياراتك محفوظة في هذا المتصفح لمدة تصل إلى ٣٠ يومًا. الدفع غير متصل بعد؛ لن يُنشأ طلب أو تُحصّل دفعة.',
@@ -611,8 +615,26 @@ function Bag() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [welcomeCode, setWelcomeCode] = useState('');
-  const [useWelcome, setUseWelcome] = useState(true);
+  // Ticked = the free Ferrero is in the bag with the welcome code. Unticking is remembered for this visit, so a gift the
+  // shopper took out is not put back the next time the bag opens.
+  const [useWelcome, setUseWelcomeState] = useState(() => {
+    try { return sessionStorage.getItem('mb-welcome-gift-off') !== '1'; } catch { return true; }
+  });
+  const setUseWelcome = (on: boolean) => {
+    setUseWelcomeState(on);
+    try { if (on) sessionStorage.removeItem('mb-welcome-gift-off'); else sessionStorage.setItem('mb-welcome-gift-off', '1'); } catch { /* Not remembered. */ }
+  };
   const welcomeAttempt = useRef('');
+  const autoAddGift = useRef(false);
+  const removedGiftFor = useRef('');
+  const giftLines = lines.filter((line) => isAddonProduct(line.handle));
+  const giftInBag = giftLines.length > 0;
+  const hasMain = lines.some((line) => !isAddonProduct(line.handle));
+  // The Ferrero is an add-on: a bag with only the box can not be ordered, and the box is taken out.
+  const onlyGift = giftInBag && !hasMain;
+  const giftKeys = giftLines.map((line) => line.key).join(',');
+  const bagNow = useRef({ cart, lines });
+  bagNow.current = { cart, lines };
   const [problem, setProblem] = useState<ScheduleProblem | null>(null);
   useEffect(() => {
     const sync = () => {
@@ -622,12 +644,49 @@ function Bag() {
     window.addEventListener('maison-offer-changed', sync);
     return () => window.removeEventListener('maison-offer-changed', sync);
   }, []);
+  // The welcome code only works with a flower or gift AND the Ferrero in the bag, so it is applied then and only then.
   useEffect(() => {
-    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}`;
-    if (!welcomeCode || !cart.shopifyCart || !cart.applyWelcomeOffer || welcomeAttempt.current === key) return;
+    if (!giftInBag) welcomeAttempt.current = '';
+    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}:${giftKeys}`;
+    if (!welcomeCode || !useWelcome || !giftInBag || !hasMain || !cart.shopifyCart || !cart.applyWelcomeOffer || welcomeAttempt.current === key) return;
     welcomeAttempt.current = key;
-    void cart.applyWelcomeOffer().catch(() => setError(ar ? 'تعذّر تطبيق العرض. يمكنك المتابعة بدونه.' : 'The welcome offer could not be applied. You can continue without it.'));
-  }, [welcomeCode, cart.shopifyCart?.id, cart.applyWelcomeOffer, ar]);
+    void cart.applyWelcomeOffer().catch(() => giftNotApplied());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [welcomeCode, useWelcome, giftInBag, hasMain, giftKeys, cart.shopifyCart?.id, cart.applyWelcomeOffer]);
+  // Ticked: the free Ferrero is added for the shopper. Once per tick; taking it out unticks the box, so it is not put back.
+  useEffect(() => {
+    if (!hasMain) { autoAddGift.current = false; return; }
+    if (!welcomeCode || !useWelcome || !addon || giftInBag || review || cart.busy || autoAddGift.current) return;
+    autoAddGift.current = true;
+    void bagNow.current.cart.addItem(addon, { source: 'bag_extra' });
+  }, [welcomeCode, useWelcome, addon, giftInBag, hasMain, review, cart.busy]);
+  // The last flower or gift was taken out: the Ferrero goes too (and comes back with the next one while the box is ticked).
+  useEffect(() => {
+    if (!onlyGift) { removedGiftFor.current = ''; return; }
+    if (cart.busy || removedGiftFor.current === giftKeys) return;
+    removedGiftFor.current = giftKeys;
+    giftLines.forEach((line) => bagNow.current.cart.removeItem(line.key));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onlyGift, giftKeys, cart.busy]);
+  function giftNotApplied() {
+    setUseWelcome(false);
+    bagNow.current.lines.filter((line) => isAddonProduct(line.handle)).forEach((line) => bagNow.current.cart.removeItem(line.key));
+    setError(t.giftNotApplied);
+  }
+  // The shopper took the free Ferrero out: the box is unticked and the code comes off the cart.
+  function giftDeclined() {
+    if (!welcomeCode || !useWelcome) return;
+    setUseWelcome(false);
+    void cart.applyWelcomeOffer?.(false).catch(() => setError(t.error));
+  }
+  const changeQuantity = (line: CartLineView, quantity: number) => {
+    if (quantity < 1 && isAddonProduct(line.handle)) giftDeclined();
+    cart.updateQuantity(line.key, quantity);
+  };
+  const removeLine = (line: CartLineView) => {
+    if (isAddonProduct(line.handle)) giftDeclined();
+    cart.removeItem(line.key);
+  };
 
   // The bag's own copy of the schedule while it is incomplete; complete
   // choices are saved to the cart straight away.
@@ -640,7 +699,7 @@ function Bag() {
   const needsTime = blocked === 'missing_date' || blocked === 'missing_slot';
   const summary = cart.delivery && !blocked ? deliverySummary(cart.delivery, ar) : '';
   // Seasonal orders need a valid schedule even when the shopper switches to WhatsApp.
-  const orderLink = lines.length && (!range || !blocked)
+  const orderLink = lines.length && !onlyGift && (!range || !blocked)
     ? whatsappLink(whatsappMessage.bag(ar, bagSummary(lines, ar), summary)) : null;
   const close = () => { cart.clearError(); setCartOpen(false); };
   // Orders sent on WhatsApp never reach Shopify checkout, so the tap is recorded with the bag it was sent from.
@@ -671,6 +730,7 @@ function Bag() {
   };
 
   async function handleCheckout() {
+    if (onlyGift) { setError(t.giftOnly); return; }
     const found = checkSchedule(schedule, now ?? undefined, range);
     if (found) {
       trackCheckoutFailed(found, cart.shopifyCart?.id ?? null, subtotal.amount);
@@ -703,18 +763,27 @@ function Bag() {
     }
   }
 
-  const giftInBag = lines.some((line) => isAddonProduct(line.handle));
-  // The gift is free for a shopper who has the welcome code and has not switched it off.
-  const giftFree = !!welcomeCode && useWelcome;
-  const showGiftAddon = !!addon && !review && !giftInBag && lines.some((line) => !isAddonProduct(line.handle));
+  // The gift is free for a shopper who has the welcome code, has not switched it off and has a flower or gift in the bag.
+  const giftFree = !!welcomeCode && useWelcome && hasMain;
+  const showGiftAddon = !!addon && !review && !giftInBag && hasMain;
   const welcomeApplied = !!cart.shopifyCart?.discountCodes.some((item) => item.applicable && item.code === welcomeCode);
   const afterDiscount = cart.shopifyCart?.total ?? subtotal;
   const discounted = welcomeApplied && afterDiscount.amount < subtotal.amount;
   const welcome = (
     <section className="bag-welcome">
       {welcomeCode ? <>
-        <p>{welcomeApplied ? (ar ? 'تم تطبيق هدية الترحيب' : 'Welcome gift applied') : giftInBag ? (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout') : addon ? (ar ? 'هدية الترحيب جاهزة: أضف فيريرو روشيه أدناه' : 'Your welcome gift is ready: add the Ferrero Rocher below') : (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')}</p>
-        <label><input type="checkbox" checked={useWelcome} onChange={(event) => { setUseWelcome(event.target.checked); void cart.applyWelcomeOffer?.(event.target.checked).catch(() => setError(t.error)); }} />{ar ? 'استخدم عرض الترحيب' : 'Use my welcome offer'}</label>
+        <p>{welcomeApplied ? (ar ? 'تم تطبيق هدية الترحيب' : 'Welcome gift applied')
+          : !useWelcome ? (ar ? 'ضع علامة في المربع لتحصل على علبة فيريرو روشيه مجانية' : 'Tick the box to get your free Ferrero Rocher')
+          : !hasMain ? (ar ? 'أضف زهوراً أو هدية وتُضاف علبة فيريرو روشيه المجانية تلقائياً' : 'Add a flower or gift and your free Ferrero Rocher is added for you')
+          : giftInBag || !addon ? (ar ? 'رمز الترحيب جاهز للدفع' : 'Welcome code ready for checkout')
+          : (ar ? 'جارٍ إضافة هدية الترحيب…' : 'Adding your welcome gift…')}</p>
+        <label><input type="checkbox" checked={useWelcome} disabled={!hasMain && !useWelcome} onChange={(event) => {
+          const on = event.target.checked;
+          setUseWelcome(on);
+          autoAddGift.current = false;
+          welcomeAttempt.current = '';
+          if (!on) void cart.applyWelcomeOffer?.(false).catch(() => setError(t.error));
+        }} />{ar ? 'استخدم عرض الترحيب' : 'Use my welcome offer'}</label>
       </> : <button type="button" className="button button--ghost" onClick={openOffer}>{ar ? 'احصل على علبة فيريرو روشيه مجانية مع طلبك الأول' : 'Get a free Ferrero Rocher with your first order'}</button>}
     </section>
   );
@@ -761,14 +830,14 @@ function Bag() {
               {!isAddonProduct(line.handle) && <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />}
               <div className="ll-cart-controls">
                 <div className="ll-quantity" role="group" aria-label={t.quantity}>
-                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
+                  <button type="button" onClick={() => changeQuantity(line, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
                   <span aria-live="polite">{line.quantity}</span>
                   <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
                 </div>
                 <strong className="ll-cart-line-total">{isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1
                   ? <><s className="ll-cart-was"><Money amount={line.unitPrice.amount} ar={ar} whole /></s> {t.giftFree}</>
                   : <Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole />}</strong>
-                <button className="ll-remove" type="button" onClick={() => cart.removeItem(line.key)} disabled={cart.busy}>{t.remove}</button>
+                <button className="ll-remove" type="button" onClick={() => removeLine(line)} disabled={cart.busy}>{t.remove}</button>
               </div>
             </article>
           ))}
