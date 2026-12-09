@@ -248,6 +248,25 @@ export function updateCartAttributes(cartId: string, attributes: CartAttribute[]
   return mutate(CART_ATTRIBUTES_UPDATE, 'cartAttributesUpdate', { cartId, attributes }, locale);
 }
 
+/**
+ * Sets the cart attributes and the order note in ONE request (Shopify runs the two mutations in order), instead of
+ * two round trips. Pass the full attribute set, as for updateCartAttributes.
+ */
+export async function updateCartAttributesAndNote(cartId: string, attributes: CartAttribute[], note: string, locale: Locale) {
+  const data = await storefrontFetch<Record<string, MutationResult>>(
+    `mutation CartAttributesAndNote($cartId: ID!, $attributes: [AttributeInput!]!, $note: String!, ${CONTEXT_VARS}) ${CONTEXT} {
+      attrs: cartAttributesUpdate(cartId: $cartId, attributes: $attributes) { cart { id } ${USER_ERRORS} }
+      note: cartNoteUpdate(cartId: $cartId, note: $note) { cart { ...CartFields } ${USER_ERRORS} }
+    } ${CART_FIELDS}`,
+    { cartId, attributes, note, ...contextVariables(locale) }, { cache: 'no-store' },
+  );
+  for (const result of [data.attrs, data.note]) {
+    if (result.userErrors.length) throw new StorefrontError(result.userErrors[0].message, 'user');
+  }
+  if (!data.note.cart) throw new StorefrontError('Shopify did not return a cart', 'graphql');
+  return normalizeCart(data.note.cart);
+}
+
 export function addCartLines(cartId: string, lines: CartLineInput[], locale: Locale) {
   return mutate(CART_LINES_ADD, 'cartLinesAdd', { cartId, lines }, locale);
 }
@@ -284,6 +303,29 @@ export function updateCartDiscountCodes(cartId: string, discountCodes: string[],
   return mutate(`mutation WelcomeCart($cartId: ID!, $codes: [String!]!, ${CONTEXT_VARS}) ${CONTEXT} {
     cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $codes) { cart { ...CartFields } ${USER_ERRORS} }
   } ${CART_FIELDS}`, 'cartDiscountCodesUpdate', { cartId, codes: discountCodes }, locale);
+}
+
+/**
+ * Sets the cart's discount codes (and, for a signed-up visitor, the buyer's email or phone first) in ONE request.
+ * The caller passes the codes the cart already holds, so no read of the cart is needed first.
+ */
+export async function updateCartDiscountCodesAndBuyer(
+  cartId: string, discountCodes: string[], contact: { email?: string; phone?: string } | null, locale: Locale,
+) {
+  const buyer = contact && (contact.email || contact.phone);
+  const data = await storefrontFetch<Record<string, MutationResult>>(
+    `mutation WelcomeCart($cartId: ID!, $codes: [String!]!, ${buyer ? '$buyer: CartBuyerIdentityInput!, ' : ''}${CONTEXT_VARS}) ${CONTEXT} {
+      ${buyer ? `who: cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyer) { cart { id } ${USER_ERRORS} }` : ''}
+      codes: cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $codes) { cart { ...CartFields } ${USER_ERRORS} }
+    } ${CART_FIELDS}`,
+    { cartId, codes: discountCodes, ...(buyer ? { buyer: { ...contact, countryCode: shopifyConfig.country } } : {}), ...contextVariables(locale) },
+    { cache: 'no-store' },
+  );
+  for (const result of [data.who, data.codes]) {
+    if (result?.userErrors.length) throw new StorefrontError(result.userErrors[0].message, 'user');
+  }
+  if (!data.codes.cart) throw new StorefrontError('Shopify did not return a cart', 'graphql');
+  return normalizeCart(data.codes.cart);
 }
 
 export function updateCartBuyerIdentity(cartId: string, contact: { email?: string; phone?: string }, locale: Locale) {

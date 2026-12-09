@@ -647,12 +647,12 @@ function Bag() {
   // The welcome code only works with a flower or gift AND the Ferrero in the bag, so it is applied then and only then.
   useEffect(() => {
     if (!giftInBag) welcomeAttempt.current = '';
-    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}:${giftKeys}`;
+    const key = `${cart.shopifyCart?.id || ''}:${welcomeCode}:${giftInBag}`;
     if (!welcomeCode || !useWelcome || !giftInBag || !hasMain || !cart.shopifyCart || !cart.applyWelcomeOffer || welcomeAttempt.current === key) return;
     welcomeAttempt.current = key;
     void cart.applyWelcomeOffer().catch(() => giftNotApplied());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [welcomeCode, useWelcome, giftInBag, hasMain, giftKeys, cart.shopifyCart?.id, cart.applyWelcomeOffer]);
+  }, [welcomeCode, useWelcome, giftInBag, hasMain, cart.shopifyCart?.id, cart.applyWelcomeOffer]);
   // Ticked: the free Ferrero is added for the shopper. Once per tick; taking it out unticks the box, so it is not put back.
   useEffect(() => {
     if (!hasMain) { autoAddGift.current = false; return; }
@@ -679,14 +679,24 @@ function Bag() {
     setUseWelcome(false);
     void cart.applyWelcomeOffer?.(false).catch(() => setError(t.error));
   }
-  const changeQuantity = (line: CartLineView, quantity: number) => {
-    if (quantity < 1 && isAddonProduct(line.handle)) giftDeclined();
-    cart.updateQuantity(line.key, quantity);
+  // Shopify splits the gift into a free line and a paid line once there is more than one box (and merges them again when
+  // there is one), so the bag shows ONE gift row and works out the lines behind it.
+  const giftQuantity = giftLines.reduce((sum, line) => sum + line.quantity, 0);
+  const giftTotal = giftLines.reduce((sum, line) => sum + (line.total?.amount ?? line.unitPrice.amount * line.quantity), 0);
+  const giftWas = giftLines.reduce((sum, line) => sum + line.unitPrice.amount * line.quantity, 0);
+  const giftHasFree = giftInBag && giftTotal < giftWas;
+  const paidGiftLine = giftLines.find((line) => (line.total?.amount ?? 1) > 0) ?? giftLines[giftLines.length - 1];
+  const removeGift = () => {
+    giftDeclined();
+    giftLines.forEach((line) => cart.removeItem(line.key));
   };
-  const removeLine = (line: CartLineView) => {
-    if (isAddonProduct(line.handle)) giftDeclined();
-    cart.removeItem(line.key);
+  const giftMinus = () => {
+    if (giftQuantity <= 1) { removeGift(); return; }
+    if (paidGiftLine.quantity > 1) cart.updateQuantity(paidGiftLine.key, paidGiftLine.quantity - 1);
+    else cart.removeItem(paidGiftLine.key);
   };
+  const giftPlus = () => cart.updateQuantity(paidGiftLine.key, paidGiftLine.quantity + 1);
+  const rows = lines.filter((line) => !isAddonProduct(line.handle) || line === giftLines[0]);
 
   // The bag's own copy of the schedule while it is incomplete; complete
   // choices are saved to the cart straight away.
@@ -818,29 +828,33 @@ function Bag() {
       ) : <>
         <div className="ll-cart-lines" aria-busy={cart.busy}>
           {welcome}
-          {lines.map((line) => (
-            <article className="ll-cart-line" key={line.key}>
+          {rows.map((line) => {
+            const gift = isAddonProduct(line.handle);
+            const quantity = gift ? giftQuantity : line.quantity;
+            return (
+            <article className="ll-cart-line" key={gift ? 'gift' : line.key}>
               <img src={line.image} alt="" />
               <div className="ll-cart-line-info">
                 <h3>{line.product ? <a href={`/shop/${line.product.id}`}>{ar ? line.nameAr : line.name}</a> : (ar ? line.nameAr : line.name)}</h3>
                 <p>{lineSizeLabel(line, ar)} · <Money amount={line.unitPrice.amount} ar={ar} whole /> {t.each}</p>
                 {line.custom && <p className="ll-cart-line-detail">{t.customLine}: {line.custom}</p>}
-                {isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1 && <p className="ll-cart-line-gift">{t.giftFreeLine}</p>}
+                {gift && giftFree && giftHasFree && <p className="ll-cart-line-gift">{t.giftFreeLine}</p>}
               </div>
-              {!isAddonProduct(line.handle) && <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />}
+              {!gift && <LineNote line={line} t={t} onSave={(note, card) => cart.updateNote(line.key, note, card)} />}
               <div className="ll-cart-controls">
                 <div className="ll-quantity" role="group" aria-label={t.quantity}>
-                  <button type="button" onClick={() => changeQuantity(line, line.quantity - 1)} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
-                  <span aria-live="polite">{line.quantity}</span>
-                  <button type="button" onClick={() => cart.updateQuantity(line.key, line.quantity + 1)} disabled={cart.busy || line.quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
+                  <button type="button" onClick={() => (gift ? giftMinus() : cart.updateQuantity(line.key, line.quantity - 1))} disabled={cart.busy} aria-label={`${t.quantity} −`}>−</button>
+                  <span aria-live="polite">{quantity}</span>
+                  <button type="button" onClick={() => (gift ? giftPlus() : cart.updateQuantity(line.key, line.quantity + 1))} disabled={cart.busy || quantity >= 99} aria-label={`${t.quantity} +`}>+</button>
                 </div>
-                <strong className="ll-cart-line-total">{isAddonProduct(line.handle) && giftFree && welcomeApplied && line.quantity === 1
-                  ? <><s className="ll-cart-was"><Money amount={line.unitPrice.amount} ar={ar} whole /></s> {t.giftFree}</>
-                  : <Money amount={line.unitPrice.amount * line.quantity} ar={ar} whole />}</strong>
-                <button className="ll-remove" type="button" onClick={() => removeLine(line)} disabled={cart.busy}>{t.remove}</button>
+                <strong className="ll-cart-line-total">{gift && giftFree && giftHasFree
+                  ? <><s className="ll-cart-was"><Money amount={giftWas} ar={ar} whole /></s> {giftTotal === 0 ? t.giftFree : <Money amount={giftTotal} ar={ar} whole />}</>
+                  : <Money amount={gift ? giftTotal : line.unitPrice.amount * line.quantity} ar={ar} whole />}</strong>
+                <button className="ll-remove" type="button" onClick={() => (gift ? removeGift() : cart.removeItem(line.key))} disabled={cart.busy}>{t.remove}</button>
               </div>
             </article>
-          ))}
+            );
+          })}
           {showGiftAddon && addon && <GiftAddon product={addon} free={giftFree} busy={cart.busy} t={t} ar={ar}
             onAdd={() => { void cart.addItem(addon, { source: 'bag_extra' }); }} />}
           <DeliveryPicker t={t} value={schedule} onChange={changeSchedule} problem={problem} range={range} />
