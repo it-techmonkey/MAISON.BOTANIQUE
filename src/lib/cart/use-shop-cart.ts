@@ -75,6 +75,8 @@ export interface ShopCart {
   addItem: (product: Product, options?: AddItemOptions) => Promise<void>;
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
+  /** Takes several lines out in one go (a row of the bag that Shopify keeps as more than one line). */
+  removeItems: (keys: string[]) => void;
   /** Sets (or clears) the handwritten gift note on one line of the bag. */
   /** Sets or clears the gift note. With `card`, the signature is replaced too. */
   updateNote: (key: string, note: string, card?: { signedAs: string; anonymous: boolean }) => void;
@@ -404,6 +406,21 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
 
   const removeItem = useCallback((key: string) => updateQuantity(key, 0), [updateQuantity]);
 
+  const removeItems = useCallback((keys: string[]) => {
+    if (keys.length === 1) { updateQuantity(keys[0], 0); return; }
+    void enqueue('remove', async () => {
+      const current = cartRef.current;
+      if (!current) return;
+      // Only ids that are still on the cart: Shopify refuses an id it has already merged away.
+      const present = keys.filter((key) => current.lines.some((line) => line.id === key));
+      if (!present.length) return;
+      const befores = present.map((key) => linesRef.current.find((line) => line.key === key));
+      const next = await removeCartLines(current.id, present, localeRef.current);
+      commit(next);
+      befores.forEach((before) => trackQuantityChange(before, 0, next.id, Boolean(deliveryRef.current)));
+    });
+  }, [commit, enqueue, updateQuantity]);
+
   const updateNote = useCallback((key: string, note: string, card?: { signedAs: string; anonymous: boolean }) => {
     const next = note.trim().slice(0, NOTE_LIMIT);
     void enqueue('note', async () => {
@@ -530,6 +547,7 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
     addItem,
     updateQuantity,
     removeItem,
+    removeItems,
     updateNote,
     delivery,
     setDelivery,
@@ -671,6 +689,7 @@ function usePreviewCart(products: Product[]): ShopCart {
     addItem,
     updateQuantity,
     removeItem: (key) => updateQuantity(key, 0),
+    removeItems: (keys) => keys.forEach((key) => updateQuantity(key, 0)),
     updateNote: (key, note, card) => setSaved((current) => {
       const line = current.find((item) => item.key === key);
       const next = note.trim();
