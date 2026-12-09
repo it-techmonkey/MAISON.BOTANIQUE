@@ -418,7 +418,7 @@ Set **`NEXT_PUBLIC_WHATSAPP_NUMBER`** (digits, international format, e.g. `9715X
 
 ## 17. Welcome offer (a free Ferrero Rocher with the first order)
 
-The offer is a box of Ferrero Rocher Moments, free with a first order (owner, 7 December 2026; it replaced AED 10 off). The same box is sold in the bag as an add-on for AED 25. Struck prices carry their own "NN% off" tag, and the side tab says "Free Ferrero + up to 64% off".
+The offer is a box of Ferrero Rocher Moments, free with a first order (owner, 7 December 2026; it replaced AED 10 off). The same box is sold in the bag as an add-on for AED 25. Struck prices carry their own "NN% off" tag, and the side tab says "Free Ferrero + up to 65% off".
 
 The offer ribbon above the header and the pop-up on arrival ask for a WhatsApp number or an email. The sign-up is saved in Shopify as a newsletter customer: an email is subscribed to email marketing, a WhatsApp number to SMS marketing, and both are tagged `newsletter`. The visitor then sees the code. In the bag the visitor sees "Your welcome gift: Free" with a button that adds the box. Two things must exist in Shopify first, or the bag will say the offer could not be applied:
 

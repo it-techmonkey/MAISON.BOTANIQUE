@@ -2,7 +2,7 @@ import { percentLabel } from './discount';
 
 export const YEAR_END_SALE_PATH = '/year-end-sale';
 export const YEAR_END_SALE_LABEL = { en: 'Year End Sale', ar: 'تخفيضات نهاية العام' } as const;
-export const YEAR_END_SALE_MAX_DISCOUNT = 64;
+export const YEAR_END_SALE_MAX_DISCOUNT = 65;
 export const YEAR_END_SALE_OFFER = {
   en: `Up to ${percentLabel(YEAR_END_SALE_MAX_DISCOUNT, false)} off`,
   ar: `خصم يصل إلى ${percentLabel(YEAR_END_SALE_MAX_DISCOUNT, true)}`,

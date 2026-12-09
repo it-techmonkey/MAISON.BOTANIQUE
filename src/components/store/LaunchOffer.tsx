@@ -48,7 +48,7 @@ const COPY = {
     cta: 'Get my code', sending: 'Sending…', no: 'No thanks', invalidPhone: 'Enter a UAE mobile number, for example 50 123 4567.', invalidEmail: 'Enter a valid email address.', needConsent: 'Tick the box so we can send your code.',
     doneTitle: 'Your code is ready', doneSub: 'Add the Ferrero Rocher to your bag and it is free. Your details have been saved.',
     copy: 'Copy code', copied: 'Copied', shop: 'Start shopping', terms: 'One per customer · First order only.',
-    tab: 'Free Ferrero + up to 64% off', close: 'Close',
+    tab: 'Free Ferrero + up to 65% off', close: 'Close',
   },
   ar: {
     eyebrow: 'هدية الترحيب', title: 'علبة فيريرو روشيه مجانية مع طلبك الأول', sub: 'سجّل لتحصل على علبة فيريرو روشيه موميتس هدية مع طلبك الأول.',
@@ -57,7 +57,7 @@ const COPY = {
     cta: 'احصل على الرمز', sending: 'جارٍ الإرسال…', no: 'لا، شكراً', invalidPhone: 'أدخل رقم هاتف إماراتياً، مثل 50 123 4567.', invalidEmail: 'أدخل بريداً إلكترونياً صحيحاً.', needConsent: 'ضع علامة في المربع لنرسل لك الرمز.',
     doneTitle: 'رمزك جاهز', doneSub: 'أضف فيريرو روشيه إلى حقيبتك لتحصل عليها مجاناً. تم حفظ بياناتك.',
     copy: 'انسخ الرمز', copied: 'تم النسخ', shop: 'ابدأ التسوق', terms: 'علبة واحدة لكل عميل · للطلب الأول فقط.',
-    tab: 'فيريرو مجاناً + حتى ٦٤٪', close: 'إغلاق',
+    tab: 'فيريرو مجاناً + حتى ٦٥٪', close: 'إغلاق',
   },
 };
 
