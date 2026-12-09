@@ -26,17 +26,60 @@ test('the bag offers the Ferrero as an add-on for AED 25, and adding it makes it
   await expect(bag.locator('.ll-cart-line')).toHaveCount(2);
 });
 
-test('with the welcome code the Ferrero is shown as the welcome gift, Free with the AED 25 struck', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ code: 'MAISONGIFT', savedDetails: true, channel: 'email', dismissedAt: Date.now() })));
+const WITH_CODE = () => localStorage.setItem('mb-launch-offer-v1', JSON.stringify({ code: 'MAISONGIFT', savedDetails: true, channel: 'email', dismissedAt: Date.now() }));
+
+test('with the welcome code and the box ticked, the Ferrero is added to the bag for the shopper', async ({ page }) => {
+  await page.addInitScript(WITH_CODE);
   await openProduct(page);
   await addToBag(page);
   const bag = await openBag(page);
-  const card = bag.locator('.bag-gift');
-  await expect(card).toHaveClass(/is-free/);
-  await expect(card).toContainText('Your welcome gift');
-  await expect(card.locator('.bag-gift__price strong')).toHaveText('Free');
-  await expect(card.locator('.bag-gift__price s')).toContainText('25');
-  await expect(bag.locator('.bag-welcome')).toContainText('add the Ferrero Rocher below');
+  await expect(bag.locator('.ll-cart-line', { hasText: 'Ferrero Rocher Moments' })).toBeVisible();
+  await expect(bag.locator('.ll-cart-line')).toHaveCount(2);
+  await expect(bag.locator('.bag-welcome input[type="checkbox"]')).toBeChecked();
+  await expect(bag.locator('.bag-gift')).toHaveCount(0); // already in the bag, so not offered again
+});
+
+test('taking the free Ferrero out unticks the box, and it is not put back; ticking again adds it', async ({ page }) => {
+  await page.addInitScript(WITH_CODE);
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  const line = bag.locator('.ll-cart-line', { hasText: 'Ferrero Rocher Moments' });
+  const box = bag.locator('.bag-welcome input[type="checkbox"]');
+  await expect(line).toBeVisible();
+  await line.locator('.ll-remove').click();
+  await expect(line).toHaveCount(0);
+  await expect(box).not.toBeChecked();
+  await expect(bag.locator('.bag-gift')).toBeVisible(); // offered again at AED 25, not forced
+  await page.waitForTimeout(800);
+  await expect(line).toHaveCount(0); // nothing puts it back
+  await box.check();
+  await expect(line).toBeVisible();
+});
+
+test('removing the flower takes the Ferrero out with it, and it returns with the next flower while the box is ticked', async ({ page }) => {
+  await page.addInitScript(WITH_CODE);
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  await expect(bag.locator('.ll-cart-line')).toHaveCount(2);
+  await bag.locator('.ll-cart-line', { hasNotText: 'Ferrero Rocher Moments' }).locator('.ll-remove').click();
+  await expect(bag.locator('.ll-cart-line')).toHaveCount(0); // never a bag with only the box
+  await expect(bag.locator('.bag-welcome input[type="checkbox"]')).toBeChecked();
+  await page.keyboard.press('Escape');
+  await addToBag(page);
+  const again = await openBag(page);
+  await expect(again.locator('.ll-cart-line', { hasText: 'Ferrero Rocher Moments' })).toBeVisible();
+});
+
+test('without the welcome code, a paid Ferrero leaves the bag when the last flower does (it can not be ordered alone)', async ({ page }) => {
+  await openProduct(page);
+  await addToBag(page);
+  const bag = await openBag(page);
+  await bag.locator('.bag-gift').getByRole('button', { name: 'Add' }).click();
+  await expect(bag.locator('.ll-cart-line')).toHaveCount(2);
+  await bag.locator('.ll-cart-line', { hasNotText: 'Ferrero Rocher Moments' }).locator('.ll-remove').click();
+  await expect(bag.locator('.ll-cart-line')).toHaveCount(0);
 });
 
 test('the old AED 10 code is dropped from the browser, and the offer is not advertised as AED 10', async ({ page }) => {

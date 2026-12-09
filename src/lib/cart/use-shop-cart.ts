@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { attachCartToCustomer, clearAttachedCart, getAccountStatus, writeCartCookie } from '@/lib/account/client';
+import { isAddonProduct } from '@/lib/addon-products';
 import { deliveryRangeFor } from '@/lib/seasonal';
 import {
   DELIVERY_DATE_KEY, DELIVERY_TIME_KEY, checkSchedule, deliveryNote, dubaiNow, findSlot, scheduleAttributes, scheduleFromAttributes,
@@ -431,7 +432,13 @@ function useShopifyCart(products: Product[], locale: Locale): ShopCart {
 
   const checkoutUrl = useCallback(async (checkoutLocale: Locale, withOffer = true) => {
     await queue.current; // a gift note saved a moment ago must reach the cart first
-    await applyWelcomeOffer(withOffer);
+    // The Ferrero box is an add-on: a bag with only the box is never sent to checkout. The welcome code works only with
+    // a flower or gift AND the box in the bag; otherwise it is taken off the cart instead of failing the checkout.
+    const bagLines = linesRef.current;
+    const hasMain = bagLines.some((line) => !isAddonProduct(line.handle));
+    const hasGift = bagLines.some((line) => isAddonProduct(line.handle));
+    if (hasGift && !hasMain) throw new Error('The Ferrero Rocher box can only be ordered with a flower or gift');
+    await applyWelcomeOffer(withOffer && hasMain && hasGift);
     const current = cartRef.current;
     if (!current) return null;
     // No checkout URL is handed out without a delivery date and time that can
