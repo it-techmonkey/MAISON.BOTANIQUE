@@ -431,7 +431,7 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
   .ll-cart-totals > div { align-items: baseline; margin-bottom: 2px; font-size: 13px; }
   .ll-cart-totals > div:not(:first-child) { font-size: 12px; }
   .ll-cart-totals strong { font-size: 18px; line-height: 1.2; }
-  .ll-cart-footer .ll-cart-totals > .ll-cart-fee-note, .ll-cart-footer .ll-cart-totals > .ll-cart-min-note { order: 3; margin: 3px 0 0; font-size: 11px; line-height: 1.4; text-wrap: balance; }
+  .ll-cart-footer .ll-cart-totals > .ll-cart-fee-note { order: 3; margin: 3px 0 0; font-size: 11px; line-height: 1.4; text-wrap: balance; }
   .ll-cart-footer .ll-shop-primary { min-height: 46px; margin-top: 10px; gap: 10px; padding-inline: 16px; font-size: 12px; letter-spacing: .02em; }
   .ll-cart-footer .ll-shop-primary svg { width: 20px; height: 20px; }
   .ll-cart-footer .ll-shop-primary span { text-wrap: balance; }
@@ -500,8 +500,8 @@ a.ll-shop-primary { text-decoration: none; box-sizing: border-box; }
 .dl-picker { margin-top: 20px; }
 
 /* Bag: delivery fee note and discounted subtotal */
-.ll-cart-totals > .ll-cart-fee-note, .ll-cart-totals > .ll-cart-min-note { display: block; margin: -4px 0 11px; color: #625b5b; font-size: 12px; line-height: 1.5; }
-.ll-cart-fee-note .money, .ll-cart-min-note .money { white-space: nowrap; }
+.ll-cart-totals > .ll-cart-fee-note { display: block; margin: -4px 0 11px; color: #625b5b; font-size: 12px; line-height: 1.5; }
+.ll-cart-fee-note .money { white-space: nowrap; }
 .ll-cart-was { margin-inline-end: 6px; color: #625b5b; font-size: 14px; font-weight: 400; }
 .bag-welcome .bag-welcome-hint { margin-top: 2px; color: #625b5b; font-size: 12px; }
 

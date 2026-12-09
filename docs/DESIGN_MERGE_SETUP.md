@@ -28,7 +28,7 @@ Money bouquet cash value must be collected separately from the online arrangemen
 
 ## Delivery
 
-Delivery is free in Dubai and AED 65 elsewhere in the UAE, for orders of AED 250 or more (owner, 9 December 2026; it was AED 35 with no minimum, earlier AED 35 / AED 65, and JVC's special free delivery was removed on 4 November 2026). The website says so, and Shopify checkout shipping must charge the same. Verify that a Dubai address (for example Marina) shows free delivery and another emirate AED 65 (and no rate under AED 250) before release, and that no other free-shipping rate or automatic discount exists.
+Delivery is free in Dubai and AED 65 elsewhere in the UAE, with no minimum order (owner, 9 December 2026; it was AED 35, earlier AED 35 / AED 65, and JVC's special free delivery was removed on 4 November 2026). The website says so, and Shopify checkout shipping must charge the same. Verify that a Dubai address (for example Marina) shows free delivery and another emirate AED 65 (and no rate under AED 250) before release, and that no other free-shipping rate or automatic discount exists.
 
 Approved picker rules: 9am–noon, noon–3pm, 3–6pm, 6–9pm; one-hour lead (revised 23 October 2026); daily; up to 60 days ahead. Same-day delivery is offered across the whole UAE; only the fee differs (AED 35 Dubai, AED 65 elsewhere).
 
