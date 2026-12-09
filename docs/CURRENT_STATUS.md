@@ -32,6 +32,9 @@ This cleanup preserves that newer application baseline.
   total quantity (the first box free, the rest AED 25 each); + and - act on the paid line, and - on the last box removes it and unticks
   the box. The welcome code is re-applied only when the cart, the code or "gift in the bag" changes, never because Shopify gave the
   lines new ids (that loop left the bag stuck on "Updating your bag").
+  The same applies to a flower: with the welcome code on, Shopify also splits a flower of quantity 2 into two lines (the one that
+  "buys" the free gift, and the rest), so the bag groups lines of the same item (same size, personalisation and note) into one row.
+  + and - act on one line, Remove and a gift note act on all of them.
   Speed (9 December 2026): fewer sequential Shopify calls. The welcome code and buyer details go in one request, the delivery
   attributes and note in one, a click on Checkout skips calls that change nothing and reuses the cart's checkout link, and rapid
   taps on + / - are combined into one update.
