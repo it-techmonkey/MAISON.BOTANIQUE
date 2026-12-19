@@ -19,7 +19,7 @@ import type { EnquiryKind } from '@/lib/enquiry';
 import { dubaiNow, windowLabel, type DeliverySchedule, type ScheduleProblem } from '@/lib/delivery';
 import { CART_ATTRIBUTE_DISTINCT_ID, CART_ATTRIBUTE_SESSION_ID, isPostHogEnabled } from './config';
 import { publishCartViewed, publishProductViewed, publishSearchViewed } from './shopify';
-import { metaCheckout, metaProduct, metaWhatsAppChat, metaWhatsAppOrder } from './meta-pixel';
+import { metaCartAttributes, metaCheckout, metaProduct, metaWhatsAppChat, metaWhatsAppOrder } from './meta-pixel';
 import { savedVisitSource, sourceCartAttributes } from './source';
 
 type Properties = Record<string, unknown>;
@@ -184,11 +184,13 @@ export function trackCartError(operation: string) {
 
 /** The hidden cart attributes that tie a Shopify order back to its source and to this PostHog visitor and session. */
 export function analyticsCartAttributes(): Array<{ key: string; value: string }> {
-  if (!isPostHogEnabled || !posthog.__loaded) return sourceCartAttributes();
+  // Meta's IDs go on whatever the consent, and with or without PostHog.
+  const base = [...sourceCartAttributes(), ...metaCartAttributes()];
+  if (!isPostHogEnabled || !posthog.__loaded) return base;
   const distinctId = posthog.get_distinct_id();
   const sessionId = posthog.get_session_id();
   return [
-    ...sourceCartAttributes(),
+    ...base,
     ...(distinctId ? [{ key: CART_ATTRIBUTE_DISTINCT_ID, value: distinctId }] : []),
     ...(sessionId ? [{ key: CART_ATTRIBUTE_SESSION_ID, value: sessionId }] : []),
   ];

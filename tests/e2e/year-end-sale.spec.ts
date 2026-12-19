@@ -43,6 +43,7 @@ test('the sale page overlays the offer on the floral cover and shows every produ
   await expect(page.locator('.sale-grid')).toHaveCount(1);
   const hero = page.getByRole('region', { name: 'Year End Sale' });
   await expect(hero.getByText('Up to 65% off', { exact: true })).toBeVisible();
+  await expect(hero.getByText('Free same-day delivery in Dubai.', { exact: true })).toBeVisible();
   const cover = hero.getByRole('img', { name: /roses with white orchids/ });
   await expect(cover).toBeVisible();
   await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

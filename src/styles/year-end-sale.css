@@ -10,6 +10,7 @@
 .section--top.sale-route { padding-top: calc(var(--chrome) + 14px); }
 .sale.sale--page .fd-copy { max-width: 720px; }
 .sale.sale--page h1 { max-width: none; }
+.sale-delivery { margin-top: 6px; }
 .sale.sale--page .fd-tagline { max-width: none; }
 .sale.sale-hero {
   display: grid;

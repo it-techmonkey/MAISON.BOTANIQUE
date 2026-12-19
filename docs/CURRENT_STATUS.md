@@ -40,6 +40,10 @@ This cleanup preserves that newer application baseline.
   taps on + / - are combined into one update.
 - Year End Sale: up to 65% off selected flowers and gifts, with three of the six 51-rose bouquets in the home hero.
   The campaign runs until 31 December, Dubai time (`src/lib/year-end-sale.ts`). The welcome offer runs as usual.
+- Meta click ID (19 December 2026): the cart carries Meta's `_fbc`, `_fbp` and `_fbclid` as hidden attributes, and the checkout link carries `fbclid`,
+  whatever the cookie consent says (owner decision), because checkout is on another domain and Meta counted none of the recent sales. They are only
+  stored on the order; nothing is sent to Meta from this. Purchase still comes from Shopify's Facebook & Instagram channel; if Meta still misses
+  sales, the next step is a server-side Purchase from the paid-order webhook (needs matching event IDs to avoid counting twice).
 - Diwali, the toran products and the hamper builder were removed on 1 December 2026; old links redirect.
 - Prices end in 9 (5 where they already did), 7 December 2026; marigold pieces rose AED 30 too. The Halloween pieces and the Alam flag boxes are hidden once their delivery window ends (Shopify Draft, redirect to `/shop`); `/flag-day` redirects to the sale page.
 - Prices show the new UAE Dirham sign instead of the letters AED (PR #6).

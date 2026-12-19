@@ -15,7 +15,7 @@ globalThis.document = {
 globalThis.sessionStorage = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
 globalThis.fetch = async (path, options) => { server.push({ path, ...options, body: JSON.parse(options.body) }); };
 
-const { metaTrack, metaProduct, metaCheckout, setMetaConsent, rememberMetaClickId, withMetaClickId, metaContentId } = await import('../src/lib/analytics/meta-pixel.ts');
+const { metaTrack, metaProduct, metaCheckout, setMetaConsent, rememberMetaClickId, withMetaClickId, metaCartAttributes, metaContentId } = await import('../src/lib/analytics/meta-pixel.ts');
 const { metaServerEvent } = await import('../src/lib/analytics/meta-capi.ts');
 
 const product = { id: 'aimee', name: 'Aimée', currencyCode: 'AED', sizes: [] };
@@ -30,7 +30,8 @@ test('Meta events wait for consent, then load the pixel once and send in order',
   metaProduct('ViewContent', product, { price: 100, variantId: null }, 1);
   assert.equal(window.fbq, undefined);
   assert.equal(server.length, 0);
-  assert.equal(withMetaClickId('https://shop.maisonbotaniqueflowers.com/cart/c/1'), 'https://shop.maisonbotaniqueflowers.com/cart/c/1');
+  // The click ID is kept for the checkout link and the cart before consent is known.
+  assert.equal(withMetaClickId('https://shop.maisonbotaniqueflowers.com/cart/c/1'), 'https://shop.maisonbotaniqueflowers.com/cart/c/1?fbclid=AbC-123');
 
   setMetaConsent(true);
   metaCheckout([{ quantity: 2, size: grand }, { quantity: 1, size: null }], 1180, 'AED');
@@ -87,6 +88,24 @@ test('Meta events are dropped when marketing is not allowed', () => {
   metaTrack('PageView');
   assert.equal(window.fbq.queue.length, sent);
   assert.equal(server.length, copies);
-  assert.equal(withMetaClickId('https://shop.maisonbotaniqueflowers.com/c'), 'https://shop.maisonbotaniqueflowers.com/c');
   assert.equal(metaContentId('gid://shopify/ProductVariant/42'), '42');
+});
+
+test('Meta IDs go on the cart whatever the consent says, and only the ones that are known', () => {
+  for (const consent of [null, false, true]) {
+    setMetaConsent(consent);
+    assert.equal(withMetaClickId('https://shop.maisonbotaniqueflowers.com/c'), 'https://shop.maisonbotaniqueflowers.com/c?fbclid=AbC-123');
+    const attributes = Object.fromEntries(metaCartAttributes().map(({ key, value }) => [key, value]));
+    assert.deepEqual(Object.keys(attributes), ['_fbc', '_fbp', '_fbclid']);
+    assert.match(attributes._fbc, /^fb\.1\.\d+\.AbC-123$/);
+    assert.equal(attributes._fbp, 'fb.1.1700000000000.987654');
+    assert.equal(attributes._fbclid, 'AbC-123');
+  }
+  // The pixel's own _fbc cookie wins; with no ad click and no cookie nothing is sent, so an older value on the cart stays.
+  document.cookie = '_fbc=fb.1.1700000001111.FromCookie; _fbp=fb.1.1700000000000.987654';
+  assert.equal(metaCartAttributes().find(({ key }) => key === '_fbc').value, 'fb.1.1700000001111.FromCookie');
+  document.cookie = 'other=1';
+  storage.clear();
+  assert.deepEqual(metaCartAttributes(), []);
+  assert.equal(withMetaClickId('https://shop.maisonbotaniqueflowers.com/c'), 'https://shop.maisonbotaniqueflowers.com/c');
 });
