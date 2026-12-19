@@ -22,6 +22,7 @@ function EventCopy({ page = false }: { page?: boolean }) {
       <Title id="sale-title">{YEAR_END_SALE_LABEL[locale]}</Title>
       <p className="fd-tagline">{YEAR_END_SALE_OFFER[locale]}</p>
       <p className="fd-line">{t('On selected flowers and gifts.', 'على زهور وهدايا مختارة.')}</p>
+      {page && <p className="fd-line sale-delivery">{t('Free same-day delivery in Dubai.', 'توصيل مجاني في اليوم نفسه في دبي.')}</p>}
       {page
         ? <a className="sale-cta" href="#sale-products">{shopSale}</a>
         : <Link className="sale-cta" href={YEAR_END_SALE_PATH}>{shopSale}</Link>}
