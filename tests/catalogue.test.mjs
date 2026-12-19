@@ -123,3 +123,12 @@ test('one shared set of delivery fees: free in Dubai, AED 65 elsewhere with no m
   assert.doesNotMatch(FREE_DELIVERY.sentence.en + FREE_DELIVERY.withOthers.en, /AED 250|AED 499|minimum/i);
   assert.match(FREE_DELIVERY.withOthers.en, /AED 65/);
 });
+
+test('a Shopify card photo has a 720 px step between the 480 and full-size files, local ones keep two', async () => {
+  const { cardImageSrcSet } = await import('../src/lib/product-image.ts');
+  assert.equal(
+    cardImageSrcSet({ imageSmall: 'https://cdn/x_480x.webp', imageMedium: 'https://cdn/x_720x.webp', image: 'https://cdn/x_1200x.webp' }),
+    'https://cdn/x_480x.webp 480w, https://cdn/x_720x.webp 720w, https://cdn/x_1200x.webp 1200w',
+  );
+  assert.equal(cardImageSrcSet({ imageSmall: '/collection/a-480.webp', image: '/collection/a-960.webp' }), '/collection/a-480.webp 480w, /collection/a-960.webp 960w');
+});
