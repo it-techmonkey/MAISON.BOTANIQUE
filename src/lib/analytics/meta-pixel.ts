@@ -11,6 +11,10 @@
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '';
 const FBCLID_KEY = 'mb_fbclid';
 const FBCLID_AT_KEY = 'mb_fbclid_at';
+/** Cart attribute names for Meta's IDs; the order webhook reads them back. */
+export const META_ATTRIBUTE_FBC = '_fbc';
+export const META_ATTRIBUTE_FBP = '_fbp';
+export const META_ATTRIBUTE_FBCLID = '_fbclid';
 const MAX_PENDING = 20;
 const SERVER_PATH = '/api/meta-events';
 /** Not Meta standard events: the pixel needs `trackCustom` for these. */
@@ -135,15 +139,39 @@ export function rememberMetaClickId() {
   } catch { /* storage blocked */ }
 }
 
-/** Adds the ad click ID to the Shopify checkout URL so its Purchase links back to the ad. */
+/** The ad click ID kept for this visit, or null. */
+function savedClickId() {
+  try { return sessionStorage.getItem(FBCLID_KEY); } catch { return null; }
+}
+
+/**
+ * Adds the ad click ID to the Shopify checkout URL so its Purchase links back to the ad. Like the cart attributes
+ * below it is sent whatever the marketing consent says: it is only the ID in the visitor's own link, and nothing is
+ * sent to Meta from here.
+ */
 export function withMetaClickId(url: string) {
-  if (!PIXEL_ID || !allowed) return url;
-  let fbclid: string | null = null;
-  try { fbclid = sessionStorage.getItem(FBCLID_KEY); } catch { /* storage blocked */ }
+  const fbclid = PIXEL_ID ? savedClickId() : null;
   if (!fbclid) return url;
   const next = new URL(url);
   next.searchParams.set('fbclid', fbclid);
   return next.toString();
+}
+
+/**
+ * Hidden cart attributes (Shopify hides keys starting with `_` at checkout) that carry Meta's click ID and browser ID
+ * to the order, whichever way marketing consent is set. Checkout is on another domain, so without them the order
+ * cannot be tied back to the ad. A value that is not known is left out, so an earlier one on the cart is kept.
+ */
+export function metaCartAttributes(): Array<{ key: string; value: string }> {
+  if (!PIXEL_ID || typeof window === 'undefined') return [];
+  const fbp = cookie('_fbp');
+  const fbc = clickCookie();
+  const fbclid = savedClickId();
+  return [
+    ...(fbc ? [{ key: META_ATTRIBUTE_FBC, value: fbc }] : []),
+    ...(fbp ? [{ key: META_ATTRIBUTE_FBP, value: fbp }] : []),
+    ...(fbclid ? [{ key: META_ATTRIBUTE_FBCLID, value: fbclid }] : []),
+  ];
 }
 
 /** Shopify variant GID → the numeric ID Shopify's Meta catalogue uses. */
