@@ -6,6 +6,7 @@ import { trackProductClicked, trackProductListViewed } from '@/lib/analytics/tra
 import { FLAGDAY_HANDLES, FLAG_DAY_DATE, pick, seasonalExpired } from '@/lib/seasonal';
 import { useDubaiNow } from '@/lib/use-today';
 import type { Product } from '@/lib/types';
+import { cardImageSrcSet } from '@/lib/product-image';
 import Money from './Money';
 import SaleTag from './SaleTag';
 import { useStore } from './StoreProvider';
@@ -28,7 +29,7 @@ export function Piece({ product, index, onOpen }: { product: Product; index: num
   return (
     <article className="mbc-piece">
       <a className="mbc-frame" href={href} onClick={open} aria-label={name}>
-        <img src={product.imageSmall} srcSet={`${product.imageSmall} 480w, ${product.image} 960w`} sizes="(max-width: 760px) 50vw, 26vw"
+        <img src={product.imageSmall} srcSet={cardImageSrcSet(product)} sizes="(max-width: 760px) 50vw, 26vw"
           alt={ar ? name : product.imageAlt} width="480" height="480" loading="lazy" decoding="async" />
       </a>
       <div className="mbc-cap">

@@ -4,6 +4,7 @@ import { useEffect, useRef, type MouseEvent } from 'react';
 import { trackProductClicked } from '@/lib/analytics/track';
 import { HALLOWEEN_HANDLES, REAL_PUMPKIN_HANDLES, pick, seasonalExpired } from '@/lib/seasonal';
 import type { Product } from '@/lib/types';
+import { cardImageSrcSet } from '@/lib/product-image';
 import Money from './Money';
 import PumpkinMark from './PumpkinMark';
 import SaleTag from './SaleTag';
@@ -60,7 +61,7 @@ function SeasonCard({ product, index, onOpen }: { product: Product; index: numbe
   return (
     <article className="mbc-piece">
       <a className="mbc-frame" href={href} onClick={open} aria-label={name}>
-        <img src={product.imageSmall} srcSet={`${product.imageSmall} 480w, ${product.image} 960w`} sizes="(max-width: 760px) 60vw, 22vw"
+        <img src={product.imageSmall} srcSet={cardImageSrcSet(product)} sizes="(max-width: 760px) 60vw, 22vw"
           alt={ar ? name : product.imageAlt} width="480" height="480" loading="lazy" decoding="async" />
         <span className="mbc-badge sea-badge">{t('Halloween', 'هالوين')}</span>
       </a>

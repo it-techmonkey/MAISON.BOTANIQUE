@@ -59,6 +59,7 @@ const PRODUCT_FIELDS = `#graphql
     featuredImage {
       url(transform: { maxWidth: 1200 })
       small: url(transform: { maxWidth: 480 })
+      medium: url(transform: { maxWidth: 720 })
       altText
     }
     variants(first: 50) {
@@ -137,7 +138,7 @@ interface ShopifyProduct {
   vendor: string;
   tags: string[];
   availableForSale: boolean;
-  featuredImage: { url: string; small: string; altText: string | null } | null;
+  featuredImage: { url: string; small: string; medium: string; altText: string | null } | null;
   variants: { nodes: ShopifyVariant[] };
   metafields: Array<{ key: string; value: string } | null>;
 }
@@ -307,6 +308,7 @@ function mapShopifyProduct(product: ShopifyProduct): Product | null {
     occasions: tagValues(product.tags, 'occasion:'),
     image: product.featuredImage?.url || PLACEHOLDER_IMAGE,
     imageSmall: product.featuredImage?.small || product.featuredImage?.url || PLACEHOLDER_IMAGE,
+    imageMedium: product.featuredImage?.medium || undefined,
     imageAlt: product.featuredImage?.altText || product.title,
     price: cheapest.price,
     compareAtPrice: cheapest.compareAtPrice,

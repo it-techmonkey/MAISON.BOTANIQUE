@@ -69,6 +69,8 @@ export interface Product {
   image: string;
   /** About 480 px wide, for cards and thumbnails. */
   imageSmall: string;
+  /** About 720 px wide, so a phone's card does not download the full-size photo. Shopify photos only. */
+  imageMedium?: string;
   imageAlt: string;
   /** Lowest size price, shown on cards. */
   price: number;

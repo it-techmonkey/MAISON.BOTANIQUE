@@ -7,6 +7,7 @@ import type { Product } from '@/lib/types';
 import { useStore } from './StoreProvider';
 import { isMostLoved } from '@/lib/most-loved';
 import { SHOW_COLLECTION_EVENT, occasionHash, type ShowCollectionDetail } from '@/lib/site';
+import { cardImageSrcSet } from '@/lib/product-image';
 import SaleTag from './SaleTag';
 import Money from './Money';
 
@@ -149,7 +150,7 @@ function Piece({ product, index, t, ar, onOpen }: { product: Product; index: num
   return (
     <article className="mbc-piece">
       <a className="mbc-frame" href={href} onClick={openSheet} aria-label={name}>
-        <img src={product.imageSmall} srcSet={`${product.imageSmall} 480w, ${product.image} 960w`}
+        <img src={product.imageSmall} srcSet={cardImageSrcSet(product)}
           sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw"
           alt={ar ? name : product.imageAlt} width="480" height="480"
           loading={index < 4 ? 'eager' : 'lazy'} fetchPriority={index < 4 ? 'high' : 'auto'} decoding="async" />
