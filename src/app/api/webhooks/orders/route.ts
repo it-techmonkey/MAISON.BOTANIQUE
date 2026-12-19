@@ -3,6 +3,7 @@ import { CART_ATTRIBUTE_DISTINCT_ID, CART_ATTRIBUTE_SESSION_ID, POSTHOG_HOSTS, P
 import { DELIVERY_DATE_KEY, DELIVERY_TIME_KEY } from '@/lib/delivery';
 import { DELIVERY_DATE_ATTRIBUTE, GIFT_NOTE_ATTRIBUTE } from '@/lib/shopify/cart';
 import { stableEventUuid, verifyShopifyWebhook } from '@/lib/shopify/webhook';
+import { META_ATTRIBUTE_FBC, META_ATTRIBUTE_FBCLID, META_ATTRIBUTE_FBP } from '@/lib/analytics/meta-pixel';
 import { NO_VALUE, SOURCE_ATTRIBUTES } from '@/lib/analytics/source';
 
 // Shopify webhook target for order and refund topics, which records the order
@@ -153,6 +154,9 @@ function orderProperties(order: OrderPayload) {
       const value = attributes.get(key);
       return [`order${key}`, value && value !== NO_VALUE ? value : null];
     })),
+    // Whether Meta's click ID and browser ID reached the order (the IDs themselves are not recorded here).
+    meta_click_id_on_order: Boolean(attributes.get(META_ATTRIBUTE_FBC) || attributes.get(META_ATTRIBUTE_FBCLID)),
+    meta_browser_id_on_order: Boolean(attributes.get(META_ATTRIBUTE_FBP)),
     landing_site: order.landing_site ?? null,
     referring_site: order.referring_site ?? null,
     order_source: order.source_name ?? null,
